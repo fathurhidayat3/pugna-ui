@@ -53,7 +53,8 @@
     "watch:css": "sass --watch --load-path=src/styles src/styles/index.scss dist/pugna.css",
     "test": "node node_modules/vitest/vitest.mjs run",
     "test:watch": "node node_modules/vitest/vitest.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:docs-index": "node scripts/build-docs-index.mjs"
   },
   "devDependencies": {
     "happy-dom": "^15.11.7",

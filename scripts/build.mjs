@@ -63,6 +63,12 @@ async function main() {
   console.log("\n> declarations");
   runNode("node_modules/typescript/bin/tsc", "tsc", ["-p", "tsconfig.json"]);
   console.log("  dist/*.d.ts");
+
+  // The docs search index is derived from the documentation HTML, so it goes
+  // stale silently whenever a page gains or loses a section. Building it here
+  // means it cannot drift from the pages it describes.
+  console.log("\n> docs index");
+  runNode("scripts/build-docs-index.mjs", "build:docs-index");
 }
 
 main()

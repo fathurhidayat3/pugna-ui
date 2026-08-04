@@ -72,6 +72,21 @@
       color: var(--pg-primary-subtle-text);
       font-weight: var(--pg-weight-semibold);
     }
+
+    /**
+     * The section currently in view, for navigation that links to anchors
+     * within a long page. `location` is ARIA's value for a position within a
+     * set, as opposed to `page` for the document itself — so the two can both
+     * be present and mean different things.
+     *
+     * Weaker than the current page on purpose: the reader is still ON the
+     * current page, and the section is a finer-grained hint within it.
+     */
+    &[aria-current="location"] {
+      background: var(--pg-primary-ghost-bg-hover);
+      color: var(--pg-text-default);
+      font-weight: var(--pg-weight-semibold);
+    }
   }
 
   .pg-nav__icon {

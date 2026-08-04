@@ -6,3 +6,7 @@ node_modules/
 dist/
 
 package-lock.json
+# Generated from the docs HTML by scripts/build-docs-index.mjs. Committed
+# deliberately: the preview is served as static files, so the index has to be
+# present without running a build first.
+!preview/_search-index.json

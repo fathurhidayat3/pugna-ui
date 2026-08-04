@@ -236,3 +236,119 @@
     }
   }
 }
+
+/**
+ * Intentional component overrides — deliberately UNLAYERED.
+ *
+ * Unlayered styles beat every layer regardless of specificity, which is the
+ * mechanism ADR-0003 describes for a consumer overriding Pugna. The search
+ * palette is a modal that has to sit near the top of the viewport rather than
+ * centred, and `.pg-modal { margin: auto }` would otherwise win on layer order
+ * alone. Keeping these few rules separate makes the override deliberate
+ * instead of the accident the layer split exists to prevent.
+ */
+.docs-search {
+  --pg-modal-width: 34rem;
+  align-self: start;
+  margin: 12vh auto auto;
+  padding: 0;
+}
+
+@layer docs {
+  /* ---------------------------------------------------------------- *
+   * Search
+   * ---------------------------------------------------------------- */
+  .docs-kbd {
+    padding: 0.0625rem 0.3125rem;
+    border: 1px solid var(--pg-border-default);
+    border-radius: var(--pg-radius-xs);
+    background: var(--pg-surface-subtle);
+    color: var(--pg-text-subtle);
+    font-family: var(--pg-font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+  }
+
+  .docs-search__open {
+    gap: var(--pg-space-2);
+  }
+
+  @media (max-width: 48rem) {
+    /* The label and shortcut hint go before the control does. */
+    .docs-search__open-label,
+    .docs-search__open .docs-kbd {
+      display: none;
+    }
+  }
+
+  .docs-search__field {
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-3);
+    padding: var(--pg-space-4);
+    border-block-end: 1px solid var(--pg-border-subtle);
+    color: var(--pg-text-subtle);
+  }
+
+  .docs-search__field > svg {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    flex-shrink: 0;
+  }
+
+  .docs-search__input {
+    flex: 1;
+    min-inline-size: 0;
+    border: 0;
+    background: none;
+    color: var(--pg-text-default);
+    font-size: var(--pg-text-md);
+
+    &:focus {
+      outline: none;
+    }
+
+    /* The browser's own clear button duplicates Escape and sits oddly here. */
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  .docs-search__results {
+    max-block-size: min(24rem, 50dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--pg-space-2);
+  }
+
+  .docs-search__hit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: var(--pg-space-2) var(--pg-space-3);
+    border-radius: var(--pg-radius-sm);
+    text-decoration: none;
+
+    &[aria-selected="true"] {
+      background: var(--pg-primary-subtle-bg);
+    }
+  }
+
+  .docs-search__title {
+    color: var(--pg-text-default);
+    font-size: var(--pg-text-sm);
+    font-weight: var(--pg-weight-semibold);
+  }
+
+  .docs-search__context {
+    color: var(--pg-text-muted);
+    font-size: var(--pg-text-xs);
+  }
+
+  .docs-search__empty {
+    padding: var(--pg-space-6);
+    text-align: center;
+    color: var(--pg-text-muted);
+    font-size: var(--pg-text-sm);
+  }
+}
