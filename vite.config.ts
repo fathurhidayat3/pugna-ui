@@ -21,7 +21,7 @@ export default defineConfig({
   },
   test: {
     environment: "happy-dom",
-    include: ["src/core/**/*.test.ts"],
+    include: ["src/core/**/*.test.ts", "tests/**/*.test.ts"],
     // Worker threads rather than forked processes: this machine intermittently
     // fails to spawn child processes with EBUSY, which took the whole run down
     // before a single test was collected. Threads need no spawn.

@@ -51,8 +51,8 @@
     "build": "node scripts/build.mjs",
     "dev": "vite",
     "watch:css": "sass --watch --load-path=src/styles src/styles/index.scss dist/pugna.css",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "node node_modules/vitest/vitest.mjs run",
+    "test:watch": "node node_modules/vitest/vitest.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

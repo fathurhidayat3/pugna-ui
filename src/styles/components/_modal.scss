@@ -13,6 +13,19 @@
     --pg-modal-gutter: var(--pg-space-6);
 
     margin: auto;
+
+    /**
+     * `flex-direction` lives here, not in [open], and that placement is load
+     * bearing. `display` is transitioned with allow-discrete, so on close it
+     * stays `flex` until the animation finishes — but flex-direction is not a
+     * transitioned property, so declaring it in [open] made it snap back to
+     * `row` the instant the dialog closed. The header, body and footer then
+     * relaid out side by side, the body's `flex: 1` started sizing width
+     * instead of height, and the dialog lurched to its full max height on the
+     * way out. It is inert here until display actually becomes flex.
+     */
+    flex-direction: column;
+
     inline-size: min(var(--pg-modal-width), calc(100vw - var(--pg-space-8)));
     max-block-size: calc(100dvh - var(--pg-space-10));
     padding: 0;
@@ -37,7 +50,6 @@
 
     &[open] {
       display: flex;
-      flex-direction: column;
       opacity: 1;
       scale: 1;
       translate: 0 0;
