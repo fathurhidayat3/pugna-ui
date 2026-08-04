@@ -11,7 +11,7 @@
   <style>
     /* Preview page chrome only — not part of the design system. */
     body { padding: 0; }
-    .wrap { max-width: 72rem; margin: 0 auto; padding: var(--pg-space-8) var(--pg-space-6) var(--pg-space-24); }
+    .wrap { max-width: 72rem; margin: 0 auto; padding: var(--pg-space-6) var(--pg-space-6) var(--pg-space-24); }
     header {
       position: sticky; top: 0; z-index: 50;
       background: color-mix(in oklab, var(--pg-surface-canvas) 85%, transparent);
@@ -25,6 +25,9 @@
                   letter-spacing: var(--pg-tracking-wider); text-transform: uppercase;
                   color: var(--pg-text-subtle); }
     section { margin-top: var(--pg-space-12); }
+    /* The first section already has the wrapper's top padding; without this it
+       also picked up the section margin, stacking to 5rem under the sticky bar. */
+    section:first-of-type { margin-top: 0; }
     h2 { font-size: var(--pg-text-xl); margin-bottom: var(--pg-space-1); }
     .lede { color: var(--pg-text-muted); font-size: var(--pg-text-sm); margin-bottom: var(--pg-space-5); }
     .panel { background: var(--pg-surface-default); border: 1px solid var(--pg-border-subtle);

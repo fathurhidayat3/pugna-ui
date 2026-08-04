@@ -55,9 +55,6 @@
     "test:watch": "node node_modules/vitest/vitest.mjs",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {
-    "@floating-ui/dom": "^1.6.13"
-  },
   "devDependencies": {
     "happy-dom": "^15.11.7",
     "sass": "^1.83.0",
