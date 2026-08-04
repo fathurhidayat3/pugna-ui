@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Button — Pugna</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <link rel="stylesheet" href="./_docs.css">
+</head>
+<body>
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+  <div class="pg-app">
+    <div class="pg-app__scrim" aria-hidden="true"></div>
+    <aside class="pg-app__sidebar" data-docs-sidebar></aside>
+
+    <div class="pg-app__main">
+      <header class="pg-app__header" data-docs-header></header>
+      <main class="pg-app__content" id="content" tabindex="-1">
+
+        <div class="docs-prose">
+          <p class="docs-lede">
+            Buttons combine three independent axes — variant, intent, and size. An intent class
+            assigns colour tokens; a variant class decides which of them to paint with.
+            <code>.pg-btn</code> on its own is a solid, primary, medium button.
+          </p>
+        </div>
+
+        <section class="docs-section" id="button">
+          <h2>Button</h2>
+
+          <h3>Variants</h3>
+          <p>Four levels of emphasis. Solid for the one action you want taken, outline and subtle for supporting actions, ghost for dense toolbars.</p>
+          <div class="docs-specimen">
+            <button class="pg-btn">Solid</button>
+            <button class="pg-btn pg-btn--subtle">Subtle</button>
+            <button class="pg-btn pg-btn--outline">Outline</button>
+            <button class="pg-btn pg-btn--ghost">Ghost</button>
+          </div>
+          <div class="docs-code"><code>&lt;button class="pg-btn"&gt;Solid&lt;/button&gt;
+&lt;button class="pg-btn pg-btn--subtle"&gt;Subtle&lt;/button&gt;
+&lt;button class="pg-btn pg-btn--outline"&gt;Outline&lt;/button&gt;
+&lt;button class="pg-btn pg-btn--ghost"&gt;Ghost&lt;/button&gt;</code></div>
+
+          <h3>Intents</h3>
+          <p>Intents carry meaning, not colour. They follow the active theme, so a primary button is lime in Default and pink in Candy without any of these classes changing.</p>
+          <div class="docs-specimen">
+            <button class="pg-btn pg-btn--primary">Primary</button>
+            <button class="pg-btn pg-btn--accent">Accent</button>
+            <button class="pg-btn pg-btn--success">Success</button>
+            <button class="pg-btn pg-btn--warning">Warning</button>
+            <button class="pg-btn pg-btn--danger">Danger</button>
+            <button class="pg-btn pg-btn--neutral">Neutral</button>
+          </div>
+
+          <h3>Variant × intent</h3>
+          <p>The two axes compose, which is why there are eleven rule blocks instead of twenty-eight.</p>
+          <div class="docs-specimen docs-specimen--stack">
+            <div style="display:flex;gap:var(--pg-space-3);flex-wrap:wrap">
+              <button class="pg-btn pg-btn--danger">Solid</button>
+              <button class="pg-btn pg-btn--subtle pg-btn--danger">Subtle</button>
+              <button class="pg-btn pg-btn--outline pg-btn--danger">Outline</button>
+              <button class="pg-btn pg-btn--ghost pg-btn--danger">Ghost</button>
+            </div>
+            <div style="display:flex;gap:var(--pg-space-3);flex-wrap:wrap">
+              <button class="pg-btn pg-btn--success">Solid</button>
+              <button class="pg-btn pg-btn--subtle pg-btn--success">Subtle</button>
+              <button class="pg-btn pg-btn--outline pg-btn--success">Outline</button>
+              <button class="pg-btn pg-btn--ghost pg-btn--success">Ghost</button>
+            </div>
+          </div>
+
+          <h3>Sizes</h3>
+          <div class="docs-specimen">
+            <button class="pg-btn pg-btn--sm">Small</button>
+            <button class="pg-btn">Medium</button>
+            <button class="pg-btn pg-btn--lg">Large</button>
+          </div>
+
+          <h3>States</h3>
+          <p>
+            Disabled uses the real <code>disabled</code> attribute rather than a class, so a
+            button that looks unavailable actually is. v1 used a <code>.btn-disabled</code>
+            class that changed only the appearance and left the button clickable.
+          </p>
+          <div class="docs-specimen">
+            <button class="pg-btn" disabled>Disabled</button>
+            <button class="pg-btn" data-pg-loading>Loading</button>
+            <button class="pg-btn pg-btn--outline pg-btn--neutral" aria-disabled="true">aria-disabled</button>
+          </div>
+
+          <h3>Icons</h3>
+          <p>Pugna bundles no icon set. Pass any SVG; it sizes to the label beside it.</p>
+          <div class="docs-specimen">
+            <button class="pg-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              New invoice
+            </button>
+            <button class="pg-btn pg-btn--icon pg-btn--outline pg-btn--neutral" aria-label="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg>
+            </button>
+            <button class="pg-btn pg-btn--icon pg-btn--round pg-btn--ghost pg-btn--neutral" aria-label="More">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+            </button>
+          </div>
+          <div class="docs-note">
+            <p>An icon-only button needs an <code>aria-label</code>. A tooltip is not a substitute — it supplements a name, it does not provide one.</p>
+          </div>
+
+          <h3>Groups</h3>
+          <div class="docs-specimen">
+            <div class="pg-btn-group">
+              <button class="pg-btn pg-btn--outline pg-btn--neutral" aria-pressed="true">Day</button>
+              <button class="pg-btn pg-btn--outline pg-btn--neutral">Week</button>
+              <button class="pg-btn pg-btn--outline pg-btn--neutral">Month</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section" id="menu">
+          <h2>Menu</h2>
+          <p>
+            A dropdown of actions. The menu is a native popover, so it renders in the top layer
+            and cannot be clipped by an ancestor with <code>overflow: hidden</code> — the reason
+            v1's dropdown was cut in half inside cards and table wrappers.
+          </p>
+
+          <div class="docs-specimen">
+            <button class="pg-btn" data-pg-menu="#menu-actions">Actions</button>
+            <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-menu="#menu-export" data-pg-placement="bottom-end">
+              Export
+            </button>
+            <small id="menu-result" style="color:var(--pg-text-muted)"></small>
+          </div>
+          <div class="docs-code"><code>&lt;button class="pg-btn" data-pg-menu="#actions"&gt;Actions&lt;/button&gt;
+
+&lt;div class="pg-menu" id="actions" role="menu"&gt;
+  &lt;button class="pg-menu__item" role="menuitem" data-pg-value="rename"&gt;Rename&lt;/button&gt;
+  &lt;hr class="pg-menu__separator"&gt;
+  &lt;button class="pg-menu__item" role="menuitem" data-pg-intent="danger"&gt;Delete&lt;/button&gt;
+&lt;/div&gt;</code></div>
+
+          <h3>Keyboard</h3>
+          <p>
+            Arrow keys move through items, Home and End jump to the ends, typing letters jumps to
+            matching items and cycles through repeats, Tab closes, and Escape closes and returns
+            focus to the trigger.
+          </p>
+
+          <h3>Reacting to a selection</h3>
+          <div class="docs-code"><code>menu.addEventListener("pg:menu:select", (event) =&gt; {
+  console.log(event.detail.value);
+});</code></div>
+        </section>
+
+        <div class="pg-menu" id="menu-actions" role="menu">
+          <p class="pg-menu__label">Invoice</p>
+          <button class="pg-menu__item" role="menuitem" data-pg-value="rename">Rename<span class="pg-menu__trailing">⌘R</span></button>
+          <button class="pg-menu__item" role="menuitem" data-pg-value="duplicate">Duplicate</button>
+          <button class="pg-menu__item" role="menuitem" data-pg-value="archive">Archive</button>
+          <hr class="pg-menu__separator">
+          <button class="pg-menu__item" role="menuitem" data-pg-intent="danger" data-pg-value="delete">Delete</button>
+        </div>
+
+        <div class="pg-menu" id="menu-export" role="menu">
+          <button class="pg-menu__item" role="menuitem" data-pg-value="csv">Export CSV</button>
+          <button class="pg-menu__item" role="menuitem" data-pg-value="pdf">Export PDF</button>
+          <button class="pg-menu__item" role="menuitem" aria-disabled="true">Export XLSX</button>
+        </div>
+
+        <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./_shell.js"></script>
+  <script type="module">
+    const result = document.getElementById("menu-result");
+    document.addEventListener("pg:menu:select", (event) => {
+      result.textContent = `selected: ${event.detail.value ?? event.detail.item.textContent.trim()}`;
+    });
+  </script>
+</body>
+</html>

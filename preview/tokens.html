@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokens — Pugna</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <link rel="stylesheet" href="./_docs.css">
+</head>
+<body>
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+  <div class="pg-app">
+    <div class="pg-app__scrim" aria-hidden="true"></div>
+    <aside class="pg-app__sidebar" data-docs-sidebar></aside>
+
+    <div class="pg-app__main">
+      <header class="pg-app__header" data-docs-header></header>
+      <main class="pg-app__content" id="content" tabindex="-1">
+
+        <div class="docs-prose">
+          <p class="docs-lede">
+            Tokens come in two tiers. Primitives hold raw values and mean nothing; semantic tokens
+            name a job. Component styles read only the semantic tier, which is what makes theming
+            and dark mode a remapping rather than a rewrite.
+          </p>
+        </div>
+
+        <section class="docs-section" id="import">
+          <h2>Tokens on their own</h2>
+          <p>If you want Pugna's colour system, spacing and type scale without any component styles:</p>
+          <div class="docs-code"><code>import "pugna/tokens.css";</code></div>
+        </section>
+
+        <section class="docs-section" id="space">
+          <h2>Space</h2>
+          <p>
+            A 4px grid, expressed in rem so it respects the reader's font settings. v1 used
+            arbitrary values — <code>4px 7px</code>, <code>7px 10px</code>, <code>10px 15px</code>
+            — which is why its controls never quite lined up.
+          </p>
+          <div class="docs-specimen docs-specimen--stack" id="space-scale"></div>
+        </section>
+
+        <section class="docs-section" id="type">
+          <h2>Type</h2>
+          <p>
+            Sizes are pixel-clean rather than a strict geometric ratio. At 12–14px a 1.2 ratio
+            lands on fractional pixels and small UI text renders muddy, so the effective ratio
+            widens from about 1.125 in the body range to 1.25 at display sizes.
+          </p>
+          <div class="docs-specimen docs-specimen--stack" id="type-scale"></div>
+
+          <h3>Weights</h3>
+          <div class="docs-specimen">
+            <span style="font-weight:var(--pg-weight-normal)">Normal 400</span>
+            <span style="font-weight:var(--pg-weight-medium)">Medium 500</span>
+            <span style="font-weight:var(--pg-weight-semibold)">Semibold 600</span>
+            <span style="font-weight:var(--pg-weight-bold)">Bold 700</span>
+          </div>
+        </section>
+
+        <section class="docs-section" id="radius">
+          <h2>Radius</h2>
+          <p>
+            v1 mixed 2px, 3px, 4px and 50% ad hoc. The scale is nudged up overall — softer corners
+            carry the friendly character the original design was built on.
+          </p>
+          <div class="docs-specimen" id="radius-scale"></div>
+        </section>
+
+        <section class="docs-section" id="elevation">
+          <h2>Elevation</h2>
+          <p>
+            Layered shadows tinted with the theme's own neutral rather than pure black. A tinted
+            shadow is what makes a soft interface read as considered instead of dirty. In the dark
+            scheme they flatten, and surfaces step up in lightness instead — shadows do not read
+            without light.
+          </p>
+          <div class="docs-specimen docs-specimen--grid" id="elevation-scale"></div>
+        </section>
+
+        <section class="docs-section" id="motion">
+          <h2>Motion</h2>
+          <p>
+            Four durations and four easings. Every duration collapses to zero under
+            <code>prefers-reduced-motion</code>, wholesale — so no component has to remember to
+            check.
+          </p>
+          <div class="docs-specimen docs-specimen--stack" id="motion-scale"></div>
+          <div class="docs-code"><code>@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pg-duration-fast: 0ms;
+    --pg-duration-base: 0ms;
+    --pg-duration-slow: 0ms;
+    --pg-duration-slower: 0ms;
+  }
+}</code></div>
+        </section>
+
+        <section class="docs-section" id="density">
+          <h2>Density</h2>
+          <p>
+            A scalar applied to control padding and height only — never to colour, radius, or type,
+            so a compact table still looks like Pugna. Set it on any subtree to make just that
+            region compact.
+          </p>
+          <div class="docs-specimen docs-specimen--stack">
+            <div>
+              <span class="docs-label">Comfortable (default)</span>
+              <div style="display:flex;gap:var(--pg-space-3);align-items:center;margin-block-start:var(--pg-space-2)">
+                <button class="pg-btn">Save</button>
+                <input class="pg-input" style="inline-size:12rem" placeholder="Search" aria-label="Search comfortable">
+              </div>
+            </div>
+            <div style="--pg-density:0.85">
+              <span class="docs-label">Compact</span>
+              <div style="display:flex;gap:var(--pg-space-3);align-items:center;margin-block-start:var(--pg-space-2)">
+                <button class="pg-btn">Save</button>
+                <input class="pg-input" style="inline-size:12rem" placeholder="Search" aria-label="Search compact">
+              </div>
+            </div>
+          </div>
+          <div class="docs-code"><code>&lt;div style="--pg-density: 0.85"&gt;…&lt;/div&gt;</code></div>
+        </section>
+
+        <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./_shell.js"></script>
+  <script type="module">
+    const row = (label, sample) => `
+      <div style="display:flex;align-items:center;gap:var(--pg-space-4);min-inline-size:0">
+        <code style="inline-size:11rem;flex-shrink:0;font-size:var(--pg-text-xs);color:var(--pg-text-muted)">${label}</code>
+        ${sample}
+      </div>`;
+
+    document.getElementById("space-scale").innerHTML =
+      ["1", "2", "3", "4", "5", "6", "8", "10", "12", "16"]
+        .map((step) => row(`--pg-space-${step}`,
+          `<span style="block-size:.75rem;inline-size:var(--pg-space-${step});
+                        background:var(--pg-primary-solid-bg);border-radius:2px"></span>`))
+        .join("");
+
+    document.getElementById("type-scale").innerHTML =
+      ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"]
+        .map((size) => row(`--pg-text-${size}`,
+          `<span style="font-size:var(--pg-text-${size});color:var(--pg-text-default);
+                        white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pugna admin</span>`))
+        .join("");
+
+    document.getElementById("radius-scale").innerHTML =
+      ["xs", "sm", "md", "lg", "xl", "2xl"]
+        .map((size) => `
+          <div style="text-align:center">
+            <div style="inline-size:4rem;block-size:4rem;background:var(--pg-primary-subtle-bg);
+                        border:1px solid var(--pg-primary-border);
+                        border-radius:var(--pg-radius-${size})"></div>
+            <code style="font-size:var(--pg-text-xs);color:var(--pg-text-muted)">${size}</code>
+          </div>`)
+        .join("");
+
+    document.getElementById("elevation-scale").innerHTML =
+      ["xs", "sm", "md", "lg", "xl"]
+        .map((level) => `
+          <div style="padding:var(--pg-space-5);border-radius:var(--pg-radius-md);
+                      background:var(--pg-surface-default);box-shadow:var(--pg-shadow-${level});
+                      text-align:center">
+            <code style="font-size:var(--pg-text-xs);color:var(--pg-text-muted)">shadow-${level}</code>
+          </div>`)
+        .join("");
+
+    document.getElementById("motion-scale").innerHTML =
+      [["fast", "120ms"], ["base", "180ms"], ["slow", "260ms"], ["slower", "400ms"]]
+        .map(([name, value]) => row(`--pg-duration-${name}`,
+          `<span style="font-size:var(--pg-text-sm);color:var(--pg-text-default);
+                        font-variant-numeric:tabular-nums">${value}</span>`))
+        .join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field — Pugna</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <link rel="stylesheet" href="./_docs.css">
+</head>
+<body>
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+  <div class="pg-app">
+    <div class="pg-app__scrim" aria-hidden="true"></div>
+    <aside class="pg-app__sidebar" data-docs-sidebar></aside>
+
+    <div class="pg-app__main">
+      <header class="pg-app__header" data-docs-header></header>
+      <main class="pg-app__content" id="content" tabindex="-1">
+
+        <div class="docs-prose">
+          <p class="docs-lede">
+            Form controls are real form controls. Every label is a real
+            <code>&lt;label for&gt;</code>, validation styling uses <code>:user-invalid</code>, and
+            checkboxes are checkboxes — so form participation, autofill, and assistive-technology
+            semantics all come from the browser.
+          </p>
+        </div>
+
+        <section class="docs-section" id="field">
+          <h2>Field</h2>
+          <p>The wrapper that gives a control its label, help text, error, and any addons.</p>
+
+          <div class="docs-specimen docs-specimen--grid">
+            <div class="pg-field">
+              <label class="pg-field__label" for="f-name">Full name</label>
+              <div class="pg-field__control">
+                <input class="pg-input" id="f-name" type="text" autocomplete="name">
+              </div>
+            </div>
+
+            <div class="pg-field">
+              <label class="pg-field__label" for="f-email">
+                Email <span class="pg-field__required" aria-hidden="true">*</span>
+              </label>
+              <div class="pg-field__control">
+                <input class="pg-input" id="f-email" type="email" required aria-describedby="f-email-help">
+              </div>
+              <p class="pg-field__help" id="f-email-help">We only use this for sign-in.</p>
+            </div>
+
+            <div class="pg-field">
+              <label class="pg-field__label" for="f-bad">Invalid</label>
+              <div class="pg-field__control">
+                <input class="pg-input" id="f-bad" value="not-an-email" aria-invalid="true" aria-describedby="f-bad-err">
+              </div>
+              <p class="pg-field__error" id="f-bad-err">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.5v.5"/></svg>
+                Enter a valid email address.
+              </p>
+            </div>
+
+            <div class="pg-field">
+              <label class="pg-field__label" for="f-site">Website</label>
+              <div class="pg-field__control">
+                <span class="pg-field__addon">https://</span>
+                <input class="pg-input" id="f-site" type="text" placeholder="example.com">
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-field"&gt;
+  &lt;label class="pg-field__label" for="email"&gt;Email&lt;/label&gt;
+  &lt;div class="pg-field__control"&gt;
+    &lt;input class="pg-input" id="email" type="email" aria-describedby="email-help"&gt;
+  &lt;/div&gt;
+  &lt;p class="pg-field__help" id="email-help"&gt;We only use this for sign-in.&lt;/p&gt;
+&lt;/div&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              Errors use <code>aria-invalid</code>, and native constraint validation is styled with
+              <code>:user-invalid</code> rather than <code>:invalid</code> — so an empty required
+              field is not painted red before it has been touched.
+            </p>
+          </div>
+
+          <h3>Floating labels</h3>
+          <p>
+            Pure CSS, driven by <code>:placeholder-shown</code> and <code>:autofill</code>. It needs
+            no JavaScript and works with JS disabled. The control needs
+            <code>placeholder=" "</code> so the browser can tell empty from filled.
+          </p>
+
+          <div class="docs-specimen docs-specimen--grid">
+            <div class="pg-field pg-field--floating">
+              <div class="pg-field__control">
+                <input class="pg-input" id="ff-name" type="text" placeholder=" " autocomplete="name">
+                <label class="pg-field__label" for="ff-name">Full name</label>
+              </div>
+            </div>
+
+            <div class="pg-field pg-field--floating">
+              <div class="pg-field__control">
+                <input class="pg-input" id="ff-pw" type="password" placeholder=" " autocomplete="current-password">
+                <label class="pg-field__label" for="ff-pw">Password</label>
+                <span class="pg-field__affix" data-pg-affix="end">
+                  <button type="button" class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+                          aria-controls="ff-pw" data-pg-password-toggle>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-field pg-field--floating"&gt;
+  &lt;div class="pg-field__control"&gt;
+    &lt;input class="pg-input" id="name" placeholder=" "&gt;
+    &lt;label class="pg-field__label" for="name"&gt;Full name&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></div>
+          <p>
+            The label sits after the control so a sibling selector can react to its state.
+            <code>for</code> and <code>id</code> keep them associated regardless of order, so this
+            costs nothing in accessibility.
+          </p>
+        </section>
+
+        <section class="docs-section" id="inputs">
+          <h2>Text inputs</h2>
+
+          <div class="docs-specimen docs-specimen--grid">
+            <div class="pg-field">
+              <label class="pg-field__label" for="i-sm">Small</label>
+              <div class="pg-field__control"><input class="pg-input pg-input--sm" id="i-sm" placeholder="Small"></div>
+            </div>
+            <div class="pg-field">
+              <label class="pg-field__label" for="i-md">Medium</label>
+              <div class="pg-field__control"><input class="pg-input" id="i-md" placeholder="Medium"></div>
+            </div>
+            <div class="pg-field">
+              <label class="pg-field__label" for="i-lg">Large</label>
+              <div class="pg-field__control"><input class="pg-input pg-input--lg" id="i-lg" placeholder="Large"></div>
+            </div>
+            <div class="pg-field">
+              <label class="pg-field__label" for="i-role">Select</label>
+              <div class="pg-field__control">
+                <select class="pg-select" id="i-role">
+                  <option>Owner</option><option>Admin</option><option>Member</option>
+                </select>
+              </div>
+              <p class="pg-field__help">A native select — keeps type-ahead and the mobile picker.</p>
+            </div>
+            <div class="pg-field">
+              <label class="pg-field__label" for="i-note">Textarea</label>
+              <div class="pg-field__control"><textarea class="pg-textarea" id="i-note" rows="2" placeholder="Notes"></textarea></div>
+            </div>
+            <div class="pg-field">
+              <label class="pg-field__label" for="i-dis">Disabled</label>
+              <div class="pg-field__control"><input class="pg-input" id="i-dis" value="Read only" disabled></div>
+            </div>
+          </div>
+          <div class="docs-note">
+            <p>
+              v1 replaced <code>&lt;select&gt;</code> with a 40&nbsp;kB library that rebuilt the
+              listbox out of divs. The native element keeps keyboard type-ahead, the platform's
+              mobile picker, and form participation for nothing.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="choice">
+          <h2>Choice controls</h2>
+          <p>
+            Checkbox, radio, and switch all style the real <code>&lt;input&gt;</code> with
+            <code>appearance: none</code>. Focus, keyboard activation, the indeterminate state, and
+            form submission are the platform's.
+          </p>
+
+          <div class="docs-specimen docs-specimen--grid">
+            <div class="pg-choice-group">
+              <div class="pg-choice">
+                <input class="pg-checkbox" type="checkbox" id="c1" checked>
+                <label for="c1">Email notifications
+                  <span class="pg-choice__description">Sent when someone mentions you.</span>
+                </label>
+              </div>
+              <div class="pg-choice">
+                <input class="pg-checkbox" type="checkbox" id="c2">
+                <label for="c2">Indeterminate</label>
+              </div>
+              <div class="pg-choice">
+                <input class="pg-checkbox" type="checkbox" id="c3" disabled>
+                <label for="c3">Disabled</label>
+              </div>
+            </div>
+
+            <div class="pg-choice-group">
+              <div class="pg-choice">
+                <input class="pg-radio" type="radio" name="plan" id="r1" checked>
+                <label for="r1">Monthly</label>
+              </div>
+              <div class="pg-choice">
+                <input class="pg-radio" type="radio" name="plan" id="r2">
+                <label for="r2">Yearly</label>
+              </div>
+              <div class="pg-choice">
+                <input class="pg-switch" type="checkbox" id="s1" checked>
+                <label for="s1">Public profile</label>
+              </div>
+              <div class="pg-choice">
+                <input class="pg-switch" type="checkbox" id="s2">
+                <label for="s2">Beta features</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-choice"&gt;
+  &lt;input class="pg-checkbox" type="checkbox" id="notify" checked&gt;
+  &lt;label for="notify"&gt;Email notifications
+    &lt;span class="pg-choice__description"&gt;Sent when someone mentions you.&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></div>
+        </section>
+
+        <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./_shell.js"></script>
+  <script type="module">
+    // `indeterminate` is a property, not an attribute; it cannot be set in HTML.
+    document.getElementById("c2").indeterminate = true;
+  </script>
+</body>
+</html>

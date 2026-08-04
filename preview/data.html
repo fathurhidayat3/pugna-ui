@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table — Pugna</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <link rel="stylesheet" href="./_docs.css">
+</head>
+<body>
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+  <div class="pg-app">
+    <div class="pg-app__scrim" aria-hidden="true"></div>
+    <aside class="pg-app__sidebar" data-docs-sidebar></aside>
+
+    <div class="pg-app__main">
+      <header class="pg-app__header" data-docs-header></header>
+      <main class="pg-app__content" id="content" tabindex="-1">
+
+        <div class="docs-prose">
+          <p class="docs-lede">
+            Components for presenting information: tables and lists for records, badges for status,
+            and tabs and accordions for splitting content up.
+          </p>
+        </div>
+
+        <section class="docs-section" id="table">
+          <h2>Table</h2>
+          <p>
+            A real <code>&lt;table&gt;</code>, wrapped so it can scroll sideways on narrow screens
+            rather than squashing columns into unreadable slivers.
+          </p>
+
+          <div class="pg-table-wrap">
+            <table class="pg-table pg-table--hoverable">
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Customer</th>
+                  <th>Status</th>
+                  <th data-pg-numeric>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>INV-2026-101</td><td>Aksara Studio</td>
+                  <td><span class="pg-badge pg-badge--success">Paid</span></td>
+                  <td data-pg-numeric>3.450.000</td>
+                </tr>
+                <tr>
+                  <td>INV-2026-102</td><td>Bumi Logistik</td>
+                  <td><span class="pg-badge pg-badge--warning">Pending</span></td>
+                  <td data-pg-numeric>6.900.000</td>
+                </tr>
+                <tr>
+                  <td>INV-2026-103</td><td>Cendana Group</td>
+                  <td><span class="pg-badge pg-badge--danger">Overdue</span></td>
+                  <td data-pg-numeric>10.350.000</td>
+                </tr>
+                <tr>
+                  <td>INV-2026-104</td><td>Dwipa Karya</td>
+                  <td><span class="pg-badge pg-badge--info">Draft</span></td>
+                  <td data-pg-numeric>13.800.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-table-wrap"&gt;
+  &lt;table class="pg-table pg-table--hoverable"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Invoice&lt;/th&gt;&lt;th data-pg-numeric&gt;Amount&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;INV-2026-101&lt;/td&gt;&lt;td data-pg-numeric&gt;3.450.000&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></div>
+
+          <p>
+            <code>data-pg-numeric</code> right-aligns a column and switches it to tabular figures,
+            so digits line up down the column. That is a correctness matter in a financial table,
+            not a stylistic one.
+          </p>
+
+          <h3>Variants</h3>
+          <div class="docs-specimen docs-specimen--stack">
+            <span class="docs-label">Striped, compact, bordered</span>
+            <div class="pg-table-wrap">
+              <table class="pg-table pg-table--striped pg-table--compact pg-table--bordered">
+                <thead><tr><th>Region</th><th data-pg-numeric>Q1</th><th data-pg-numeric>Q2</th></tr></thead>
+                <tbody>
+                  <tr><td>Jakarta</td><td data-pg-numeric>1.204</td><td data-pg-numeric>1.388</td></tr>
+                  <tr><td>Bandung</td><td data-pg-numeric>842</td><td data-pg-numeric>901</td></tr>
+                  <tr><td>Surabaya</td><td data-pg-numeric>1.033</td><td data-pg-numeric>987</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3>Empty state</h3>
+          <div class="pg-table-wrap">
+            <table class="pg-table">
+              <thead><tr><th>Invoice</th><th>Customer</th><th data-pg-numeric>Amount</th></tr></thead>
+              <tbody>
+                <tr><td class="pg-table__empty" colspan="3">No invoices match these filters.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="docs-section" id="list">
+          <h2>List</h2>
+          <p>For records that are not tabular — notifications, search results, settings rows.</p>
+
+          <ul class="pg-list pg-list--bordered">
+            <li class="pg-list__item">
+              <div class="pg-list__content">
+                <p class="pg-list__title">Aksara Studio</p>
+                <p class="pg-list__meta">Invoice paid · 2 hours ago</p>
+              </div>
+              <div class="pg-list__actions">
+                <span class="pg-badge pg-badge--success">Paid</span>
+              </div>
+            </li>
+            <li class="pg-list__item">
+              <div class="pg-list__content">
+                <p class="pg-list__title">Bumi Logistik</p>
+                <p class="pg-list__meta">Awaiting payment · yesterday</p>
+              </div>
+              <div class="pg-list__actions">
+                <button class="pg-btn pg-btn--sm pg-btn--outline pg-btn--neutral">Remind</button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="docs-section" id="badge">
+          <h2>Badge</h2>
+          <p>
+            A compact status or count. v1 offered <code>badge-blue</code>,
+            <code>badge-green</code> and <code>badge-red</code> — colours, not meanings. Naming a
+            badge for its hue makes it un-themeable and tells a reader nothing, so these are named
+            for intent.
+          </p>
+
+          <div class="docs-specimen">
+            <span class="pg-badge">Neutral</span>
+            <span class="pg-badge pg-badge--primary">Primary</span>
+            <span class="pg-badge pg-badge--success">Paid</span>
+            <span class="pg-badge pg-badge--warning">Pending</span>
+            <span class="pg-badge pg-badge--danger">Overdue</span>
+            <span class="pg-badge pg-badge--info">Draft</span>
+          </div>
+
+          <div class="docs-specimen">
+            <span class="docs-label">Solid, outline, pill, with dot</span>
+            <span class="pg-badge pg-badge--solid pg-badge--danger">Solid</span>
+            <span class="pg-badge pg-badge--outline pg-badge--success">Outline</span>
+            <span class="pg-badge pg-badge--pill pg-badge--info">Pill</span>
+            <span class="pg-badge pg-badge--success"><span class="pg-badge__dot"></span>Active</span>
+            <span class="pg-badge pg-badge--count pg-badge--solid pg-badge--danger">12</span>
+          </div>
+
+          <div class="docs-note">
+            <p>
+              The status dot is meant to sit beside a text label, not replace one. Colour on its own
+              is never a sufficient signal.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="tabs">
+          <h2>Tabs</h2>
+          <p>
+            Implements the authoring practices' keyboard model: arrow keys move between tabs, Home
+            and End jump to the ends, and only the selected tab is in the tab order so Tab moves
+            straight into the panel.
+          </p>
+
+          <div class="pg-tabs">
+            <div class="pg-tabs__list" role="tablist" aria-label="Invoice details">
+              <button class="pg-tabs__tab" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="true">Summary</button>
+              <button class="pg-tabs__tab" role="tab" id="tab-items" aria-controls="panel-items">Line items</button>
+              <button class="pg-tabs__tab" role="tab" id="tab-history" aria-controls="panel-history">History</button>
+            </div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary" tabindex="0">
+              <p>Issued 4 August 2026, due in 30 days.</p>
+            </div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-items" aria-labelledby="tab-items" tabindex="0" hidden>
+              <p>Three line items totalling Rp 3.450.000.</p>
+            </div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history" tabindex="0" hidden>
+              <p>Sent, viewed, and paid — all within two days.</p>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-tabs"&gt;
+  &lt;div class="pg-tabs__list" role="tablist" aria-label="Invoice details"&gt;
+    &lt;button class="pg-tabs__tab" role="tab" id="tab-1"
+            aria-controls="panel-1" aria-selected="true"&gt;Summary&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="pg-tabs__panel" role="tabpanel" id="panel-1"
+       aria-labelledby="tab-1" tabindex="0"&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></div>
+
+          <h3>Pills</h3>
+          <div class="pg-tabs pg-tabs--pills">
+            <div class="pg-tabs__list" role="tablist" aria-label="Range">
+              <button class="pg-tabs__tab" role="tab" id="tab-d" aria-controls="panel-d" aria-selected="true">Day</button>
+              <button class="pg-tabs__tab" role="tab" id="tab-w" aria-controls="panel-w">Week</button>
+              <button class="pg-tabs__tab" role="tab" id="tab-m" aria-controls="panel-m">Month</button>
+            </div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-d" aria-labelledby="tab-d" tabindex="0"><p>Today's figures.</p></div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-w" aria-labelledby="tab-w" tabindex="0" hidden><p>This week's figures.</p></div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-m" aria-labelledby="tab-m" tabindex="0" hidden><p>This month's figures.</p></div>
+          </div>
+        </section>
+
+        <section class="docs-section" id="accordion">
+          <h2>Accordion</h2>
+          <p>
+            Native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>. No JavaScript at
+            all: open and close, keyboard operation, the expanded state exposed to assistive
+            technology, and in-page find are the platform's. The exclusive behaviour below uses the
+            native <code>name</code> attribute.
+          </p>
+
+          <div class="pg-accordion">
+            <details class="pg-accordion__item" name="faq" open>
+              <summary class="pg-accordion__trigger">Does this need JavaScript?
+                <svg class="pg-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+              </summary>
+              <div class="pg-accordion__panel">No. There is no Accordion behavior in the library.</div>
+            </details>
+            <details class="pg-accordion__item" name="faq">
+              <summary class="pg-accordion__trigger">Why does opening one close the others?
+                <svg class="pg-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+              </summary>
+              <div class="pg-accordion__panel">They share a <code>name</code>, which makes the group exclusive. Remove it and they open independently.</div>
+            </details>
+            <details class="pg-accordion__item" name="faq">
+              <summary class="pg-accordion__trigger">Is the height animated?
+                <svg class="pg-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+              </summary>
+              <div class="pg-accordion__panel">Where the browser supports it. Elsewhere it opens instantly, which is correct behaviour rather than a broken state — so it is not worth JavaScript that measures heights and fights the platform.</div>
+            </details>
+          </div>
+        </section>
+
+        <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./_shell.js"></script>
+</body>
+</html>

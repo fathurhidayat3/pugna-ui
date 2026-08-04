@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alert — Pugna</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <link rel="stylesheet" href="./_docs.css">
+</head>
+<body>
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+  <div class="pg-app">
+    <div class="pg-app__scrim" aria-hidden="true"></div>
+    <aside class="pg-app__sidebar" data-docs-sidebar></aside>
+
+    <div class="pg-app__main">
+      <header class="pg-app__header" data-docs-header></header>
+      <main class="pg-app__content" id="content" tabindex="-1">
+
+        <div class="docs-prose">
+          <p class="docs-lede">
+            Three ways of telling someone something: an Alert stays on the page, a Toast passes
+            through, and a Tooltip appears on demand. None of them uses colour as the only signal.
+          </p>
+        </div>
+
+        <section class="docs-section" id="alert">
+          <h2>Alert</h2>
+          <p>
+            An inline message about the state of something on the page. The intent tints the
+            surface and adds a leading rule, and the message text carries the meaning too —
+            roughly one man in twelve cannot tell v1's red and green alerts apart by hue.
+          </p>
+
+          <div class="docs-specimen docs-specimen--stack">
+            <div class="pg-alert pg-alert--info" role="status">
+              <svg class="pg-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.5"/></svg>
+              <div class="pg-alert__content">
+                <p class="pg-alert__title">Scheduled maintenance</p>
+                <p class="pg-alert__message">Reporting will be unavailable on Sunday from 02:00 to 04:00.</p>
+              </div>
+            </div>
+
+            <div class="pg-alert pg-alert--success" role="status">
+              <svg class="pg-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 7"/></svg>
+              <div class="pg-alert__content"><p class="pg-alert__message">Invoice sent to Aksara Studio.</p></div>
+            </div>
+
+            <div class="pg-alert pg-alert--danger" role="alert">
+              <svg class="pg-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5m0 3v.5"/></svg>
+              <div class="pg-alert__content">
+                <p class="pg-alert__title">Payment failed</p>
+                <p class="pg-alert__message">The card ending 4419 was declined.</p>
+                <div class="pg-alert__actions">
+                  <button class="pg-btn pg-btn--sm pg-btn--danger">Update card</button>
+                  <button class="pg-btn pg-btn--sm pg-btn--ghost pg-btn--danger">Dismiss</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pg-alert pg-alert--warning pg-alert--dismissible" role="status">
+              <svg class="pg-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.5v.5"/></svg>
+              <div class="pg-alert__content"><p class="pg-alert__message">Two invoices are overdue. This alert can be dismissed.</p></div>
+              <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-alert__dismiss" data-pg-dismiss aria-label="Dismiss">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-alert pg-alert--danger" role="alert"&gt;
+  &lt;svg class="pg-alert__icon"&gt;…&lt;/svg&gt;
+  &lt;div class="pg-alert__content"&gt;
+    &lt;p class="pg-alert__title"&gt;Payment failed&lt;/p&gt;
+    &lt;p class="pg-alert__message"&gt;The card ending 4419 was declined.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              Pugna does not set the role. Use <code>role="alert"</code> only for something that
+              has just gone wrong and must interrupt; use <code>role="status"</code> for a passive
+              update. An alert rendered on page load with <code>role="alert"</code> is announced
+              immediately and out of context.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="toast">
+          <h2>Toast</h2>
+          <p>
+            Transient notifications stacked in a corner. Pugna owns the region, the timers, the
+            pause-on-hover and the stack limit — but not the markup: <code>show()</code> takes a
+            node you built.
+          </p>
+
+          <div class="docs-specimen">
+            <button class="pg-btn" id="toast-success">Show toast</button>
+            <button class="pg-btn pg-btn--outline pg-btn--neutral" id="toast-sticky">Sticky</button>
+            <button class="pg-btn pg-btn--ghost pg-btn--neutral" id="toast-many">Show 6 (limit 4)</button>
+          </div>
+          <div class="docs-code"><code>import { Toaster } from "pugna";
+
+const toaster = Toaster.attach(document.getElementById("toasts"), {
+  duration: 4000,
+  limit: 4,
+});
+
+toaster.show(myToastElement);
+toaster.show(myToastElement, { duration: 0 }); // stays until dismissed</code></div>
+          <p>
+            Hover the stack to hold the timers. Past the limit the <em>oldest</em> is trimmed, so
+            the newest notification — the one most likely being waited for — is never the one
+            thrown away.
+          </p>
+          <div class="docs-note">
+            <p>
+              The region must be in the document before anything is added to it. A live region
+              created and populated in the same frame is not announced by most screen readers,
+              which is why "the toast is silent" bugs are so hard to track down.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="tooltip">
+          <h2>Tooltip</h2>
+          <p>
+            Shown on hover <em>and</em> on keyboard focus. A tooltip that only answers the pointer
+            is invisible to anyone navigating by keyboard, which is the usual way this component
+            fails.
+          </p>
+
+          <div class="docs-specimen">
+            <button class="pg-btn pg-btn--icon pg-btn--outline pg-btn--neutral" aria-label="Delete" data-pg-tooltip="#tip-delete">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+            </button>
+            <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-tooltip="#tip-right" data-pg-placement="right">Placed right</button>
+            <button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-tooltip="#tip-flip" data-pg-placement="top">Tab to me</button>
+          </div>
+          <div class="docs-code"><code>&lt;button class="pg-btn" aria-label="Delete" data-pg-tooltip="#tip"&gt;…&lt;/button&gt;
+&lt;div class="pg-tooltip" id="tip" role="tooltip"&gt;Delete this invoice&lt;/div&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              The tooltip is wired with <code>aria-describedby</code>, so it supplements the
+              trigger's name rather than replacing it. An icon-only button still needs its own
+              <code>aria-label</code> — when the tooltip is hidden it contributes nothing.
+            </p>
+          </div>
+        </section>
+
+        <div class="pg-tooltip" id="tip-delete" role="tooltip">Delete this invoice</div>
+        <div class="pg-tooltip" id="tip-right" role="tooltip">Flips to the other side when there is no room</div>
+        <div class="pg-tooltip" id="tip-flip" role="tooltip">Keyboard focus opens this too</div>
+
+        <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
+      </main>
+    </div>
+  </div>
+
+  <div class="pg-toast-region" id="toasts" role="region" aria-live="polite" aria-label="Notifications"></div>
+
+  <script type="module" src="./_shell.js"></script>
+  <script type="module">
+    import { Toaster } from "../dist/pugna.js";
+
+    const toaster = Toaster.attach(document.getElementById("toasts"), { duration: 4000, limit: 4 });
+    let n = 0;
+
+    function build(title, message, intent) {
+      const el = document.createElement("div");
+      el.className = `pg-toast pg-toast--${intent}`;
+      el.innerHTML = `
+        <div class="pg-toast__content">
+          <p class="pg-toast__title"></p>
+          <p class="pg-toast__message"></p>
+        </div>
+        <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+                data-pg-dismiss="toast" aria-label="Dismiss">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>`;
+      el.querySelector(".pg-toast__title").textContent = title;
+      el.querySelector(".pg-toast__message").textContent = message;
+      return el;
+    }
+
+    document.getElementById("toast-success").addEventListener("click", () =>
+      toaster.show(build(`Invoice #${++n} saved`, "Hover the stack to pause the timer.", "success")));
+    document.getElementById("toast-sticky").addEventListener("click", () =>
+      toaster.show(build("Needs attention", "This one stays until dismissed.", "warning"), { duration: 0 }));
+    document.getElementById("toast-many").addEventListener("click", () => {
+      for (let i = 0; i < 6; i++) {
+        toaster.show(build(`Batch ${i + 1}`, "Oldest are trimmed first.", "info"), { duration: 0 });
+      }
+    });
+  </script>
+</body>
+</html>

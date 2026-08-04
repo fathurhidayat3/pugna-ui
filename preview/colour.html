@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colour &amp; themes — Pugna</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <link rel="stylesheet" href="./_docs.css">
+</head>
+<body>
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+  <div class="pg-app">
+    <div class="pg-app__scrim" aria-hidden="true"></div>
+    <aside class="pg-app__sidebar" data-docs-sidebar></aside>
+
+    <div class="pg-app__main">
+      <header class="pg-app__header" data-docs-header></header>
+      <main class="pg-app__content" id="content" tabindex="-1">
+
+        <div class="docs-prose">
+          <p class="docs-lede">
+            Five themes, two colour schemes, one stylesheet. Every colour is generated in OKLCH
+            from a hue measured off the original palette, and every pairing the library ships is
+            checked against WCAG at build time.
+          </p>
+        </div>
+
+        <section class="docs-section" id="themes">
+          <h2>Themes</h2>
+          <p>
+            A theme decides which hues the system uses. It says nothing about light or dark — those
+            are independent. Switch theme and scheme from the header; the choice is remembered
+            across these pages.
+          </p>
+          <div class="docs-code"><code>&lt;html data-pg-theme="candy" data-pg-scheme="dark"&gt;</code></div>
+          <p>
+            Both are ordinary attributes, so a subtree can run a different theme or scheme from the
+            page — a dark sidebar on a light app costs one attribute.
+          </p>
+        </section>
+
+        <section class="docs-section" id="ramps">
+          <h2>Ramps</h2>
+          <p>
+            Each theme produces eleven steps from one hue, with a shared lightness and chroma
+            curve. A new theme costs three numbers. These update live as you change theme.
+          </p>
+
+          <h3>Primary</h3>
+          <div class="docs-ramp" id="ramp-primary"></div>
+          <h3>Accent</h3>
+          <div class="docs-ramp" id="ramp-accent"></div>
+          <h3>Neutral</h3>
+          <div class="docs-ramp" id="ramp-neutral"></div>
+
+          <h3>Status</h3>
+          <p>Status colours are theme-independent: danger has to read as danger in every theme.</p>
+          <div class="docs-ramp" id="ramp-danger"></div>
+          <div class="docs-ramp" id="ramp-warning"></div>
+          <div class="docs-ramp" id="ramp-success"></div>
+          <div class="docs-ramp" id="ramp-info"></div>
+        </section>
+
+        <section class="docs-section" id="semantic">
+          <h2>Semantic tokens</h2>
+          <p>
+            Component styles never read a ramp step. They read a token that names a job, and
+            switching theme or scheme remaps that layer — which is why no component style changes
+            between light and dark.
+          </p>
+
+          <div class="docs-specimen docs-specimen--grid" id="semantic-swatches"></div>
+
+          <div class="docs-code"><code>/* What a component is allowed to use */
+background: var(--pg-surface-default);
+color: var(--pg-text-muted);
+border-color: var(--pg-border-strong);
+
+/* What it is not */
+background: var(--pg-primary-500);
+color: #434738;</code></div>
+        </section>
+
+        <section class="docs-section" id="contrast">
+          <h2>Contrast is enforced, not hoped for</h2>
+          <p>
+            The token generator verifies every pairing the stylesheet ships — solid fills, subtle
+            fills, link text, interactive borders, focus rings — in both schemes across all five
+            themes, and fails the build if one drops below its WCAG target.
+          </p>
+          <p>
+            This is not theoretical. v1 rendered <code>.btn-primary</code> as white text on the
+            theme's primary in all five themes, giving between 1.69:1 and 3.13:1. Every one of them
+            failed AA, on the most-used control in the system.
+          </p>
+
+          <div class="docs-specimen docs-specimen--stack">
+            <span class="docs-label">v1 — white on the theme primary</span>
+            <div style="display:flex;gap:var(--pg-space-2);flex-wrap:wrap">
+              <span style="padding:.5rem .75rem;border-radius:.375rem;background:#b5d43c;color:#fff;font-size:.875rem;font-weight:600">Default 1.69:1</span>
+              <span style="padding:.5rem .75rem;border-radius:.375rem;background:#5bd3c7;color:#fff;font-size:.875rem;font-weight:600">Mint 1.81:1</span>
+              <span style="padding:.5rem .75rem;border-radius:.375rem;background:#ffa939;color:#fff;font-size:.875rem;font-weight:600">Comfort 1.91:1</span>
+              <span style="padding:.5rem .75rem;border-radius:.375rem;background:#eb6e3d;color:#fff;font-size:.875rem;font-weight:600">Sport 3.07:1</span>
+              <span style="padding:.5rem .75rem;border-radius:.375rem;background:#f752a7;color:#fff;font-size:.875rem;font-weight:600">Candy 3.13:1</span>
+            </div>
+            <span class="docs-label">v2 — the on-colour is a token</span>
+            <div style="display:flex;gap:var(--pg-space-2);flex-wrap:wrap">
+              <button class="pg-btn">Primary</button>
+              <button class="pg-btn pg-btn--accent">Accent</button>
+              <button class="pg-btn pg-btn--success">Success</button>
+              <button class="pg-btn pg-btn--warning">Warning</button>
+              <button class="pg-btn pg-btn--danger">Danger</button>
+            </div>
+          </div>
+        </section>
+
+        <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./_shell.js"></script>
+  <script type="module">
+    const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+
+    /** Reads a token off the document so the swatches follow the live theme. */
+    const token = (name) =>
+      getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+    function paintRamp(id, ramp) {
+      const host = document.getElementById(id);
+      if (!host) return;
+      host.innerHTML = STEPS.map((step) => {
+        // Steps past the midpoint are dark, so the label flips to stay legible.
+        const ink = step >= 600 ? "var(--pg-neutral-0)" : "var(--pg-neutral-1000)";
+        return `<div class="docs-swatch"
+          style="background:var(--pg-${ramp}-${step});color:${ink}"
+          title="--pg-${ramp}-${step}">${step}</div>`;
+      }).join("");
+    }
+
+    const SEMANTIC = [
+      ["--pg-surface-canvas", "Page backdrop"],
+      ["--pg-surface-default", "Card surface"],
+      ["--pg-surface-subtle", "Sunken / subtle"],
+      ["--pg-text-default", "Body text"],
+      ["--pg-text-muted", "Muted text — still 4.5:1"],
+      ["--pg-border-subtle", "Decorative border"],
+      ["--pg-border-strong", "Interactive border"],
+      ["--pg-primary-solid-bg", "Primary fill"],
+    ];
+
+    function paintSemantic() {
+      const host = document.getElementById("semantic-swatches");
+      if (!host) return;
+      host.innerHTML = SEMANTIC.map(([name, label]) => `
+        <div style="display:flex;align-items:center;gap:var(--pg-space-3);min-inline-size:0">
+          <span style="inline-size:2.5rem;block-size:2.5rem;border-radius:var(--pg-radius-sm);
+                       background:var(${name});border:1px solid var(--pg-border-subtle);flex-shrink:0"></span>
+          <span style="min-inline-size:0">
+            <code style="font-size:var(--pg-text-xs)">${name}</code>
+            <span style="display:block;font-size:var(--pg-text-xs);color:var(--pg-text-muted)">${label}</span>
+          </span>
+        </div>`).join("");
+    }
+
+    function paintAll() {
+      for (const ramp of ["primary", "accent", "neutral", "danger", "warning", "success", "info"]) {
+        paintRamp(`ramp-${ramp}`, ramp);
+      }
+      paintSemantic();
+    }
+
+    paintAll();
+    // Swatches are custom-property references, so a theme change repaints them
+    // with no work here; this only keeps the resolved values in sync if the
+    // markup is ever regenerated.
+    new MutationObserver(paintAll).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-pg-theme", "data-pg-scheme"],
+    });
+  </script>
+</body>
+</html>

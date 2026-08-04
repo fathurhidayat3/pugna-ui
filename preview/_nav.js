@@ -1,0 +1,82 @@
+/**
+ * The documentation's information architecture — one source of truth.
+ *
+ * Both the sidebar and the previous/next footer links are generated from this,
+ * so a page can never exist without a way to reach it. The shape is
+ * deliberately plain data: when the docs move to a static site generator, this
+ * file moves across unchanged.
+ *
+ * Components are grouped by WHAT THEY ARE FOR, not by how they render. Menu,
+ * Tooltip, Modal and Drawer all use the top layer, but a reader looking for a
+ * dropdown is thinking "I need an action", not "I need something in the top
+ * layer". The one exception is Overlays, which earns its place because Modal
+ * and Drawer genuinely are the same thing at different geometry.
+ */
+
+export const nav = [
+  {
+    label: "Foundations",
+    items: [
+      { label: "Overview", href: "index.html" },
+      { label: "Colour & themes", href: "colour.html" },
+      { label: "Tokens", href: "tokens.html" },
+    ],
+  },
+  {
+    label: "Layout",
+    items: [
+      { label: "App shell", href: "layout.html" },
+      { label: "Card", href: "layout.html#card" },
+    ],
+  },
+  {
+    label: "Actions",
+    items: [
+      { label: "Button", href: "actions.html" },
+      { label: "Menu", href: "actions.html#menu" },
+    ],
+  },
+  {
+    label: "Forms",
+    items: [
+      { label: "Field", href: "forms.html" },
+      { label: "Text inputs", href: "forms.html#inputs" },
+      { label: "Choice controls", href: "forms.html#choice" },
+    ],
+  },
+  {
+    label: "Data display",
+    items: [
+      { label: "Table", href: "data.html" },
+      { label: "Badge", href: "data.html#badge" },
+      { label: "Tabs", href: "data.html#tabs" },
+      { label: "Accordion", href: "data.html#accordion" },
+    ],
+  },
+  {
+    label: "Feedback",
+    items: [
+      { label: "Alert", href: "feedback.html" },
+      { label: "Toast", href: "feedback.html#toast" },
+      { label: "Tooltip", href: "feedback.html#tooltip" },
+    ],
+  },
+  {
+    label: "Overlays",
+    items: [
+      { label: "Modal", href: "overlays.html" },
+      { label: "Drawer", href: "overlays.html#drawer" },
+    ],
+  },
+  {
+    label: "Patterns",
+    items: [{ label: "Admin dashboard", href: "app.html" }],
+  },
+];
+
+/** Every page, flattened and de-duplicated, in reading order. */
+export const pages = nav.flatMap((group) =>
+  group.items
+    .filter((item) => !item.href.includes("#"))
+    .map((item) => ({ ...item, group: group.label }))
+);

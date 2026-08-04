@@ -3,144 +3,185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pugna v2 — overlays</title>
+  <title>Modal — Pugna</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../dist/pugna.css">
-  <style>
-    body { padding: var(--pg-space-8); max-inline-size: 60rem; margin-inline: auto; }
-    section { margin-block-end: var(--pg-space-8); }
-    h2 { font-size: var(--pg-text-lg); margin-block-end: var(--pg-space-3); }
-    .row { display: flex; gap: var(--pg-space-3); flex-wrap: wrap; align-items: center; }
-    .panel { padding: var(--pg-space-4); border: 1px solid var(--pg-border-subtle); border-radius: var(--pg-radius-md); }
-  </style>
+  <link rel="stylesheet" href="./_docs.css">
 </head>
 <body>
-  <h1>Overlays</h1>
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+  <div class="pg-app">
+    <div class="pg-app__scrim" aria-hidden="true"></div>
+    <aside class="pg-app__sidebar" data-docs-sidebar></aside>
 
-  <section>
-    <h2>Menu</h2>
-    <div class="panel row">
-      <button class="pg-btn" data-pg-menu="#m1">Actions</button>
-      <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-menu="#m2" data-pg-placement="bottom-end">Aligned end</button>
-      <small id="menu-log"></small>
-    </div>
+    <div class="pg-app__main">
+      <header class="pg-app__header" data-docs-header></header>
+      <main class="pg-app__content" id="content" tabindex="-1">
 
-    <div class="pg-menu" id="m1" role="menu">
-      <p class="pg-menu__label">Invoice</p>
-      <button class="pg-menu__item" role="menuitem" data-pg-value="rename">Rename<span class="pg-menu__trailing">⌘R</span></button>
-      <button class="pg-menu__item" role="menuitem" data-pg-value="duplicate">Duplicate</button>
-      <button class="pg-menu__item" role="menuitem" data-pg-value="archive">Archive</button>
-      <hr class="pg-menu__separator">
-      <button class="pg-menu__item" role="menuitem" data-pg-intent="danger" data-pg-value="delete">Delete</button>
-    </div>
-
-    <div class="pg-menu" id="m2" role="menu">
-      <button class="pg-menu__item" role="menuitem">Export CSV</button>
-      <button class="pg-menu__item" role="menuitem">Export PDF</button>
-      <button class="pg-menu__item" role="menuitem" aria-disabled="true">Export XLSX</button>
-    </div>
-  </section>
-
-  <section>
-    <h2>Tooltip</h2>
-    <div class="panel row">
-      <button class="pg-btn pg-btn--icon pg-btn--ghost pg-btn--neutral" aria-label="Delete" data-pg-tooltip="#t1">
-        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
-      </button>
-      <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-tooltip="#t2" data-pg-placement="right">Placed right</button>
-    </div>
-    <div class="pg-tooltip" id="t1" role="tooltip">Delete this invoice</div>
-    <div class="pg-tooltip" id="t2" role="tooltip">Flips to the other side when there is no room</div>
-  </section>
-
-  <section>
-    <h2>Toast</h2>
-    <div class="panel row">
-      <button class="pg-btn" id="toast-info">Show toast</button>
-      <button class="pg-btn pg-btn--outline pg-btn--neutral" id="toast-sticky">Sticky toast</button>
-      <button class="pg-btn pg-btn--ghost pg-btn--neutral" id="toast-many">Show 6 (limit 4)</button>
-    </div>
-  </section>
-
-  <section>
-    <h2>Drawer</h2>
-    <div class="panel row">
-      <button class="pg-btn" data-pg-modal="#d1">Open drawer</button>
-    </div>
-    <dialog class="pg-modal pg-drawer pg-drawer--end" id="d1" aria-labelledby="d1-title">
-      <div class="pg-modal__header">
-        <h2 class="pg-modal__title" id="d1-title">Filters</h2>
-        <button class="pg-btn pg-btn--icon pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal" aria-label="Close">
-          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="pg-modal__body">
-        <p>Same <code>&lt;dialog&gt;</code> and the same Modal behavior as a centred modal — only the geometry differs.</p>
-      </div>
-      <div class="pg-modal__footer">
-        <button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal">Reset</button>
-        <button class="pg-btn" data-pg-dismiss="modal">Apply</button>
-      </div>
-    </dialog>
-  </section>
-
-  <section>
-    <h2>Accordion</h2>
-    <div class="pg-accordion">
-      <details class="pg-accordion__item" name="faq">
-        <summary class="pg-accordion__trigger">Does this need JavaScript?
-          <svg class="pg-accordion__chevron" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
-        </summary>
-        <div class="pg-accordion__panel">No. Native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>, so keyboard support and the expanded state are the platform's.</div>
-      </details>
-      <details class="pg-accordion__item" name="faq">
-        <summary class="pg-accordion__trigger">Why is only one open at a time?
-          <svg class="pg-accordion__chevron" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
-        </summary>
-        <div class="pg-accordion__panel">The shared <code>name</code> attribute makes it exclusive — also native.</div>
-      </details>
-    </div>
-  </section>
-
-  <div class="pg-toast-region" id="toasts" role="region" aria-live="polite" aria-label="Notifications"></div>
-
-  <script type="module">
-    import { autoInit, Toaster } from "../dist/pugna.js";
-    autoInit();
-
-    const log = document.getElementById("menu-log");
-    document.addEventListener("pg:menu:select", (e) =>
-      log.textContent = `selected: ${e.detail.value ?? e.detail.item.textContent.trim()}`);
-
-    const toaster = Toaster.attach(document.getElementById("toasts"), { duration: 4000, limit: 4 });
-    let n = 0;
-
-    function build(title, message, intent) {
-      const el = document.createElement("div");
-      el.className = `pg-toast pg-toast--${intent}`;
-      el.innerHTML = `
-        <div class="pg-toast__content">
-          <p class="pg-toast__title"></p>
-          <p class="pg-toast__message"></p>
+        <div class="docs-prose">
+          <p class="docs-lede">
+            Modal and Drawer are the same component at different geometry: one native
+            <code>&lt;dialog&gt;</code>, one behavior, two stylesheets. Focus containment, focus
+            restore, the top layer, and Escape all come from the platform.
+          </p>
         </div>
-        <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
-                data-pg-dismiss="toast" aria-label="Dismiss">
-          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>`;
-      el.querySelector(".pg-toast__title").textContent = title;
-      el.querySelector(".pg-toast__message").textContent = message;
-      return el;
-    }
 
-    document.getElementById("toast-info").addEventListener("click", () =>
-      toaster.show(build(`Invoice #${++n} saved`, "Hover to pause the timer.", "success")));
-    document.getElementById("toast-sticky").addEventListener("click", () =>
-      toaster.show(build("Needs attention", "This one stays until dismissed.", "warning"), { duration: 0 }));
-    document.getElementById("toast-many").addEventListener("click", () => {
-      for (let i = 0; i < 6; i++) toaster.show(build(`Batch ${i + 1}`, "Oldest are trimmed first.", "info"), { duration: 0 });
+        <section class="docs-section" id="modal">
+          <h2>Modal</h2>
+
+          <div class="docs-specimen">
+            <button class="pg-btn" data-pg-modal="#demo-modal">Open modal</button>
+            <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-modal="#guard-modal">Guarded close</button>
+            <small id="modal-log" style="color:var(--pg-text-muted)"></small>
+          </div>
+          <div class="docs-code"><code>&lt;button class="pg-btn" data-pg-modal="#confirm"&gt;Delete&lt;/button&gt;
+
+&lt;dialog class="pg-modal" id="confirm" aria-labelledby="confirm-title"&gt;
+  &lt;div class="pg-modal__header"&gt;
+    &lt;h2 class="pg-modal__title" id="confirm-title"&gt;Delete project&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class="pg-modal__body"&gt;…&lt;/div&gt;
+  &lt;div class="pg-modal__footer"&gt;
+    &lt;button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal"&gt;Cancel&lt;/button&gt;
+    &lt;button class="pg-btn pg-btn--danger"&gt;Delete&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></div>
+
+          <h3>Why a native dialog</h3>
+          <p>
+            <code>showModal()</code> traps focus, makes the rest of the page inert, restores focus
+            on close, and stacks above every z-index in the app. v1 built an overlay div appended
+            to <code>&lt;body&gt;</code> and had none of those — a keyboard user could tab straight
+            out of the dialog into the page behind it.
+          </p>
+
+          <h3>Refusing to close</h3>
+          <p>
+            <code>pg:modal:request-close</code> fires before closing from Escape, a backdrop click,
+            or a dismiss control. Cancel it to keep the dialog open — for an unsaved form, say.
+            The <code>reason</code> tells you which path asked.
+          </p>
+          <div class="docs-code"><code>modal.element.addEventListener("pg:modal:request-close", (event) =&gt; {
+  if (event.detail.reason !== "dismiss" &amp;&amp; formIsDirty) {
+    event.preventDefault();
+  }
+});</code></div>
+
+          <h3>Sizes</h3>
+          <div class="docs-specimen">
+            <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-modal="#sm-modal">Small</button>
+            <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-modal="#demo-modal">Default</button>
+            <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-modal="#lg-modal">Large</button>
+          </div>
+        </section>
+
+        <section class="docs-section" id="drawer">
+          <h2>Drawer</h2>
+          <p>
+            A panel entering from an edge. There is no Drawer behavior — it is
+            <code>Modal.attach</code> with drawer classes, so it inherits the same focus handling
+            and close negotiation.
+          </p>
+
+          <div class="docs-specimen">
+            <button class="pg-btn" data-pg-modal="#drawer-end">From the end</button>
+            <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-modal="#drawer-start">From the start</button>
+            <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-modal="#drawer-bottom">From the bottom</button>
+          </div>
+          <div class="docs-code"><code>&lt;dialog class="pg-modal pg-drawer pg-drawer--end"&gt;…&lt;/dialog&gt;</code></div>
+          <div class="docs-note">
+            <p>
+              Below 30rem the side drawers become full width. A panel that covers most of a phone
+              screen anyway reads better as a sheet than as something sliding in from the side.
+            </p>
+          </div>
+        </section>
+
+        <dialog class="pg-modal" id="demo-modal" aria-labelledby="demo-modal-title">
+          <div class="pg-modal__header">
+            <div>
+              <h2 class="pg-modal__title" id="demo-modal-title">Delete project</h2>
+              <p class="pg-modal__description">This removes the project and all of its data. It cannot be undone.</p>
+            </div>
+            <button class="pg-btn pg-btn--icon pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal" aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="pg-modal__body">
+            <p>Tab around: focus cannot leave the dialog, and it returns to the trigger when this closes.</p>
+          </div>
+          <div class="pg-modal__footer">
+            <button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal">Cancel</button>
+            <button class="pg-btn pg-btn--danger" data-pg-dismiss="modal">Delete project</button>
+          </div>
+        </dialog>
+
+        <dialog class="pg-modal pg-modal--sm" id="sm-modal" aria-labelledby="sm-title">
+          <div class="pg-modal__header"><h2 class="pg-modal__title" id="sm-title">Small</h2></div>
+          <div class="pg-modal__body"><p>24rem wide.</p></div>
+          <div class="pg-modal__footer"><button class="pg-btn" data-pg-dismiss="modal">Close</button></div>
+        </dialog>
+
+        <dialog class="pg-modal pg-modal--lg" id="lg-modal" aria-labelledby="lg-title">
+          <div class="pg-modal__header"><h2 class="pg-modal__title" id="lg-title">Large</h2></div>
+          <div class="pg-modal__body"><p>44rem wide. Only the body scrolls, so the footer actions stay reachable however long the content is.</p></div>
+          <div class="pg-modal__footer"><button class="pg-btn" data-pg-dismiss="modal">Close</button></div>
+        </dialog>
+
+        <dialog class="pg-modal pg-modal--sm" id="guard-modal" aria-labelledby="guard-title">
+          <div class="pg-modal__header"><h2 class="pg-modal__title" id="guard-title">Unsaved changes</h2></div>
+          <div class="pg-modal__body">
+            <p>Escape and backdrop clicks are refused twice here. The Discard button reports reason <code>dismiss</code> and always closes.</p>
+          </div>
+          <div class="pg-modal__footer"><button class="pg-btn pg-btn--neutral" data-pg-dismiss="modal">Discard</button></div>
+        </dialog>
+
+        <dialog class="pg-modal pg-drawer pg-drawer--end" id="drawer-end" aria-labelledby="de-title">
+          <div class="pg-modal__header">
+            <h2 class="pg-modal__title" id="de-title">Filters</h2>
+            <button class="pg-btn pg-btn--icon pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal" aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="pg-modal__body"><p>Same dialog, same behavior, different geometry.</p></div>
+          <div class="pg-modal__footer">
+            <button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal">Reset</button>
+            <button class="pg-btn" data-pg-dismiss="modal">Apply</button>
+          </div>
+        </dialog>
+
+        <dialog class="pg-modal pg-drawer pg-drawer--start" id="drawer-start" aria-labelledby="ds-title">
+          <div class="pg-modal__header"><h2 class="pg-modal__title" id="ds-title">Navigation</h2></div>
+          <div class="pg-modal__body"><p>Entering from the inline start edge.</p></div>
+          <div class="pg-modal__footer"><button class="pg-btn" data-pg-dismiss="modal">Close</button></div>
+        </dialog>
+
+        <dialog class="pg-modal pg-drawer pg-drawer--bottom" id="drawer-bottom" aria-labelledby="db-title">
+          <div class="pg-drawer__handle"></div>
+          <div class="pg-modal__header"><h2 class="pg-modal__title" id="db-title">Quick actions</h2></div>
+          <div class="pg-modal__body"><p>A bottom sheet, which is the shape most phone interactions want.</p></div>
+          <div class="pg-modal__footer"><button class="pg-btn" data-pg-dismiss="modal">Close</button></div>
+        </dialog>
+
+        <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./_shell.js"></script>
+  <script type="module">
+    const log = document.getElementById("modal-log");
+    let refusals = 0;
+    document.getElementById("guard-modal").addEventListener("pg:modal:request-close", (event) => {
+      if (event.detail.reason === "dismiss") return;
+      if (refusals < 2) {
+        refusals++;
+        event.preventDefault();
+        log.textContent = `refused close (${event.detail.reason}) — attempt ${refusals} of 2`;
+      } else {
+        refusals = 0;
+      }
     });
-
-    window.__toaster = toaster;
   </script>
 </body>
 </html>

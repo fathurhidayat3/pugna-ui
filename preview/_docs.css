@@ -1,0 +1,238 @@
+/**
+ * Documentation chrome only.
+ *
+ * Everything here is presentation for the docs site itself — specimen frames,
+ * code samples, prose measure. None of it ships in the library, and none of it
+ * restyles a Pugna component: if something looks wrong on these pages, the fix
+ * belongs in src/styles, not in this file.
+ *
+ * Written in a layer below Pugna's so a stray docs rule can never quietly
+ * override a component it is supposed to be demonstrating.
+ */
+
+@layer docs, pugna;
+
+@layer docs {
+  .docs-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Prose
+   * ---------------------------------------------------------------- */
+  .docs-prose {
+    max-inline-size: 46rem;
+  }
+
+  .docs-lede {
+    font-size: var(--pg-text-lg);
+    line-height: var(--pg-leading-normal);
+    color: var(--pg-text-muted);
+    text-wrap: pretty;
+    margin-block-end: var(--pg-space-6);
+  }
+
+  .docs-section {
+    /* Anchored headings must not hide under the sticky header. */
+    scroll-margin-block-start: var(--pg-space-16);
+    margin-block-end: var(--pg-space-12);
+  }
+
+  .docs-section > h2 {
+    font-size: var(--pg-text-2xl);
+    margin-block-end: var(--pg-space-2);
+  }
+
+  .docs-section > h3 {
+    font-size: var(--pg-text-lg);
+    margin-block: var(--pg-space-8) var(--pg-space-2);
+  }
+
+  .docs-section p {
+    max-inline-size: 46rem;
+    color: var(--pg-text-muted);
+    line-height: var(--pg-leading-normal);
+    text-wrap: pretty;
+  }
+
+  .docs-note {
+    padding: var(--pg-space-4);
+    border-inline-start: 3px solid var(--pg-accent-border);
+    background: var(--pg-accent-subtle-bg);
+    color: var(--pg-accent-subtle-text);
+    border-radius: var(--pg-radius-sm);
+    font-size: var(--pg-text-sm);
+    margin-block: var(--pg-space-4);
+  }
+
+  .docs-note p {
+    color: inherit;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Specimens
+   * ---------------------------------------------------------------- */
+  .docs-specimen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--pg-space-3);
+
+    padding: var(--pg-space-6);
+    border: 1px solid var(--pg-border-subtle);
+    border-radius: var(--pg-radius-md);
+    background: var(--pg-surface-default);
+    margin-block: var(--pg-space-4);
+  }
+
+  .docs-specimen--stack {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .docs-specimen--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    align-items: start;
+  }
+
+  /* A specimen followed by its code joins into one block. */
+  .docs-specimen:has(+ .docs-code) {
+    margin-block-end: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .docs-specimen + .docs-code {
+    margin-block-start: 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-block-start: 0;
+  }
+
+  .docs-label {
+    inline-size: 100%;
+    font-size: var(--pg-text-xs);
+    font-weight: var(--pg-weight-bold);
+    letter-spacing: var(--pg-tracking-wider);
+    text-transform: uppercase;
+    color: var(--pg-text-subtle);
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Code
+   * ---------------------------------------------------------------- */
+  .docs-code {
+    position: relative;
+    margin-block: var(--pg-space-4);
+    padding: var(--pg-space-4);
+    padding-inline-end: var(--pg-space-12);
+
+    border: 1px solid var(--pg-border-subtle);
+    border-radius: var(--pg-radius-md);
+    background: var(--pg-surface-sunken);
+
+    overflow-x: auto;
+  }
+
+  .docs-code code {
+    font-family: var(--pg-font-mono);
+    font-size: var(--pg-text-xs);
+    line-height: var(--pg-leading-relaxed);
+    color: var(--pg-text-default);
+    white-space: pre;
+    tab-size: 2;
+  }
+
+  .docs-code__copy {
+    position: absolute;
+    inset-block-start: var(--pg-space-2);
+    inset-inline-end: var(--pg-space-2);
+  }
+
+  .docs-code__copy[data-docs-copied] {
+    color: var(--pg-success-text);
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Pager
+   * ---------------------------------------------------------------- */
+  .docs-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--pg-space-4);
+    margin-block-start: var(--pg-space-16);
+    padding-block-start: var(--pg-space-6);
+    border-block-start: 1px solid var(--pg-border-subtle);
+  }
+
+  .docs-pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pg-space-1);
+
+    padding: var(--pg-space-3) var(--pg-space-4);
+    border: 1px solid var(--pg-border-subtle);
+    border-radius: var(--pg-radius-md);
+    text-decoration: none;
+    min-inline-size: 12rem;
+
+    &:hover {
+      border-color: var(--pg-border-strong);
+      background: var(--pg-surface-subtle);
+    }
+  }
+
+  .docs-pager__link--next {
+    text-align: end;
+    margin-inline-start: auto;
+  }
+
+  .docs-pager__dir {
+    font-size: var(--pg-text-xs);
+    color: var(--pg-text-subtle);
+  }
+
+  .docs-pager__label {
+    font-weight: var(--pg-weight-semibold);
+    color: var(--pg-text-default);
+  }
+
+  .docs-version {
+    font-size: var(--pg-text-xs);
+    color: var(--pg-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Swatches, used by the colour page
+   * ---------------------------------------------------------------- */
+  .docs-ramp {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    border-radius: var(--pg-radius-sm);
+    overflow: hidden;
+    margin-block-end: var(--pg-space-3);
+  }
+
+  .docs-swatch {
+    aspect-ratio: 1 / 1.4;
+    display: grid;
+    place-items: end center;
+    padding-block-end: var(--pg-space-1);
+    font-size: 0.625rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 40rem) {
+    .docs-swatch {
+      font-size: 0;
+    }
+  }
+}

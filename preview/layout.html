@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App shell — Pugna</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <link rel="stylesheet" href="./_docs.css">
+</head>
+<body>
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+  <div class="pg-app">
+    <div class="pg-app__scrim" aria-hidden="true"></div>
+    <aside class="pg-app__sidebar" data-docs-sidebar></aside>
+
+    <div class="pg-app__main">
+      <header class="pg-app__header" data-docs-header></header>
+      <main class="pg-app__content" id="content" tabindex="-1">
+
+        <div class="docs-prose">
+          <p class="docs-lede">
+            The admin frame — sidebar, header, content, footer — and the Surface primitive that
+            everything else sits on. These docs are built with them, so what you are reading is
+            the component.
+          </p>
+        </div>
+
+        <section class="docs-section" id="app-shell">
+          <h2>App shell</h2>
+          <p>
+            The sidebar has two modes, and the stylesheet decides which is active. On wide screens
+            it collapses to an icon rail; on narrow screens it becomes a drawer over the content.
+            The behavior reads the current mode from a custom property, so the breakpoint lives in
+            exactly one place.
+          </p>
+
+          <div class="docs-code"><code>&lt;div class="pg-app"&gt;
+  &lt;div class="pg-app__scrim" aria-hidden="true"&gt;&lt;/div&gt;
+
+  &lt;aside class="pg-app__sidebar"&gt;
+    &lt;div class="pg-app__sidebar-header"&gt;
+      &lt;a class="pg-app__brand" href="/"&gt;Pugna Admin&lt;/a&gt;
+      &lt;button data-pg-sidebar-toggle aria-label="Toggle navigation"&gt;…&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="pg-app__sidebar-body"&gt;
+      &lt;nav class="pg-nav" aria-label="Main"&gt;…&lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/aside&gt;
+
+  &lt;div class="pg-app__main"&gt;
+    &lt;header class="pg-app__header"&gt;…&lt;/header&gt;
+    &lt;main class="pg-app__content" id="content" tabindex="-1"&gt;…&lt;/main&gt;
+    &lt;footer class="pg-app__footer"&gt;…&lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></div>
+
+          <p>
+            Try the toggle in the header. Narrow the window past 64rem and the same control opens a
+            drawer instead — with the main column marked <code>inert</code>, which removes it from
+            the tab order and the accessibility tree in one attribute rather than through a
+            hand-rolled focus trap.
+          </p>
+
+          <div class="docs-note">
+            <p>
+              v1 hard-coded <code>window.innerWidth &gt; 575.98</code> in its script while the
+              stylesheet carried the same number separately, leaving the two free to disagree.
+            </p>
+          </div>
+
+          <h3>Navigation</h3>
+          <p>
+            Expandable groups are <code>&lt;button aria-expanded&gt;</code>, and the current page
+            carries <code>aria-current="page"</code>. v1 used
+            <code>&lt;a href="javascript:;"&gt;</code>, which announces as a link that goes nowhere,
+            and marked the current page with a class assistive technology cannot see.
+          </p>
+          <div class="docs-code"><code>&lt;nav class="pg-nav" aria-label="Main"&gt;
+  &lt;p class="pg-nav__section-label" id="nav-main"&gt;Main&lt;/p&gt;
+  &lt;ul class="pg-nav__list" aria-labelledby="nav-main"&gt;
+    &lt;li&gt;&lt;a class="pg-nav__item" href="/" aria-current="page"&gt;
+      &lt;span class="pg-nav__label"&gt;Dashboard&lt;/span&gt;
+    &lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></div>
+          <p>
+            In rail mode the labels are clipped visually but kept in the accessibility tree, so a
+            purely cosmetic collapse does not remove information from screen-reader users.
+          </p>
+
+          <div class="docs-specimen">
+            <a class="pg-btn" href="app.html">See the full dashboard pattern</a>
+          </div>
+        </section>
+
+        <section class="docs-section" id="card">
+          <h2>Card</h2>
+          <p>
+            The Surface primitive. v1 shipped <code>.box</code> and <code>.card</code> with
+            byte-identical base styles and diverging anatomy; they were one concept, and this is it.
+          </p>
+
+          <div class="docs-specimen docs-specimen--grid">
+            <div class="pg-card">
+              <div class="pg-card__header">
+                <h3 class="pg-card__title">Revenue
+                  <span class="pg-card__subtitle">Last 30 days</span>
+                </h3>
+                <div class="pg-card__actions">
+                  <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral" aria-label="More">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="pg-card__body">
+                <p style="font-size:var(--pg-text-2xl);font-weight:700;font-variant-numeric:tabular-nums;color:var(--pg-text-default)">Rp 48,2 jt</p>
+                <span class="pg-badge pg-badge--success"><span class="pg-badge__dot"></span>+12.4%</span>
+              </div>
+            </div>
+
+            <div class="pg-card pg-card--raised">
+              <div class="pg-card__header"><h3 class="pg-card__title">Raised</h3></div>
+              <div class="pg-card__body"><p>A deeper elevation, no border.</p></div>
+              <div class="pg-card__footer pg-card__footer--actions">
+                <button class="pg-btn pg-btn--sm pg-btn--ghost pg-btn--neutral">Cancel</button>
+                <button class="pg-btn pg-btn--sm">Save</button>
+              </div>
+            </div>
+
+            <div class="pg-card pg-card--inverse">
+              <div class="pg-card__header"><h3 class="pg-card__title">Inverse</h3></div>
+              <div class="pg-card__body"><p>v1's <code>box--dark</code>.</p></div>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-card"&gt;
+  &lt;div class="pg-card__header"&gt;
+    &lt;h3 class="pg-card__title"&gt;Revenue&lt;/h3&gt;
+    &lt;div class="pg-card__actions"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="pg-card__body"&gt;…&lt;/div&gt;
+  &lt;div class="pg-card__footer"&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              The card has no outer margin. v1 baked <code>margin: 1rem 0</code> into it, which
+              fought every layout that wanted to space cards itself. Spacing is the parent's job.
+            </p>
+          </div>
+        </section>
+
+        <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./_shell.js"></script>
+</body>
+</html>
