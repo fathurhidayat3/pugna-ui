@@ -178,6 +178,138 @@
     </section>
 
     <section>
+      <h2>Fields</h2>
+      <p class="lede">Every label is a real <code>&lt;label for&gt;</code>. The floating animation is pure CSS via <code>:placeholder-shown</code> and <code>:autofill</code> &mdash; it needs no JavaScript and survives with JS disabled, replacing 51 lines of v1 script that faked the association with <code>previousSibling</code>.</p>
+      <div class="grid2">
+        <fieldset class="pg-fieldset panel">
+          <legend class="pg-fieldset__legend">Floating labels</legend>
+
+          <div class="pg-field pg-field--floating">
+            <div class="pg-field__control">
+              <input class="pg-input" id="f-name" type="text" placeholder=" " autocomplete="name">
+              <label class="pg-field__label" for="f-name">Full name</label>
+            </div>
+          </div>
+
+          <div class="pg-field pg-field--floating">
+            <div class="pg-field__control">
+              <input class="pg-input" id="f-email" type="email" placeholder=" "
+                     aria-describedby="f-email-help" autocomplete="email">
+              <label class="pg-field__label" for="f-email">Email address</label>
+            </div>
+            <p class="pg-field__help" id="f-email-help">We only use this for sign-in.</p>
+          </div>
+
+          <div class="pg-field pg-field--floating">
+            <div class="pg-field__control">
+              <input class="pg-input" id="f-pw" type="password" placeholder=" " autocomplete="current-password">
+              <label class="pg-field__label" for="f-pw">Password</label>
+              <span class="pg-field__affix" data-pg-affix="end">
+                <button type="button" class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+                        aria-controls="f-pw" data-pg-password-toggle>
+                  <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </span>
+            </div>
+            <p class="pg-field__help">The toggle is a real button: Tab to it, press Enter, and it reports <code>aria-pressed</code>.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="pg-fieldset panel">
+          <legend class="pg-fieldset__legend">States, addons, sizes</legend>
+
+          <div class="pg-field">
+            <label class="pg-field__label" for="f-site">
+              Website <span class="pg-field__required" aria-hidden="true">*</span>
+            </label>
+            <div class="pg-field__control">
+              <span class="pg-field__addon">https://</span>
+              <input class="pg-input" id="f-site" type="text" placeholder="example.com">
+            </div>
+          </div>
+
+          <div class="pg-field">
+            <label class="pg-field__label" for="f-bad">Invalid state</label>
+            <div class="pg-field__control">
+              <input class="pg-input" id="f-bad" type="text" value="not-an-email"
+                     aria-invalid="true" aria-describedby="f-bad-err">
+            </div>
+            <p class="pg-field__error" id="f-bad-err">
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.5v.5"/></svg>
+              Enter a valid email address.
+            </p>
+          </div>
+
+          <div class="pg-field">
+            <label class="pg-field__label" for="f-role">Role</label>
+            <div class="pg-field__control">
+              <select class="pg-select" id="f-role">
+                <option>Owner</option><option>Admin</option><option>Member</option>
+              </select>
+            </div>
+            <p class="pg-field__help">A native select &mdash; keeps type-ahead and the mobile picker. v1 replaced this with a 40kB library.</p>
+          </div>
+
+          <div class="pg-field">
+            <label class="pg-field__label" for="f-note">Notes</label>
+            <div class="pg-field__control">
+              <textarea class="pg-textarea" id="f-note" placeholder=" " rows="2"></textarea>
+            </div>
+          </div>
+
+          <div class="pg-field">
+            <label class="pg-field__label" for="f-dis">Disabled</label>
+            <div class="pg-field__control">
+              <input class="pg-input" id="f-dis" value="Read only value" disabled>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="panel" style="margin-top:var(--pg-space-4)">
+        <div class="grid2">
+          <div class="pg-choice-group">
+            <div class="pg-choice">
+              <input class="pg-checkbox" type="checkbox" id="c1" checked>
+              <label for="c1">Email notifications
+                <span class="pg-choice__description">Sent when someone mentions you.</span>
+              </label>
+            </div>
+            <div class="pg-choice">
+              <input class="pg-checkbox" type="checkbox" id="c2">
+              <label for="c2">Partially selected (indeterminate)</label>
+            </div>
+            <div class="pg-choice">
+              <input class="pg-checkbox" type="checkbox" id="c3" disabled>
+              <label for="c3">Disabled</label>
+            </div>
+          </div>
+
+          <div class="pg-choice-group">
+            <div class="pg-choice">
+              <input class="pg-radio" type="radio" name="plan" id="r1" checked>
+              <label for="r1">Monthly</label>
+            </div>
+            <div class="pg-choice">
+              <input class="pg-radio" type="radio" name="plan" id="r2">
+              <label for="r2">Yearly</label>
+            </div>
+            <div class="pg-choice">
+              <input class="pg-switch" type="checkbox" id="s1" checked>
+              <label for="s1">Public profile</label>
+            </div>
+            <div class="pg-choice">
+              <input class="pg-switch" type="checkbox" id="s2">
+              <label for="s2">Beta features</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>Modal</h2>
       <p class="lede">A native <code>&lt;dialog&gt;</code>. Focus containment, focus restore, Esc, and top-layer stacking come from the platform; the Behavior adds scroll locking, backdrop-click, dismiss triggers, and a cancelable close.</p>
       <div class="panel">
@@ -245,8 +377,11 @@
   <script type="module">
     import { autoInit } from "../dist/pugna.js";
 
-    // One call wires every dialog and trigger on the page — the no-build path.
+    // One call wires every dialog, trigger, and password toggle — the no-build path.
     autoInit();
+
+    // `indeterminate` is a property, not an attribute; it cannot be set in HTML.
+    document.getElementById("c2").indeterminate = true;
 
     const log = document.getElementById("modal-log");
     const say = (msg) => { log.textContent = msg; };

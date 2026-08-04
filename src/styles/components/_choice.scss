@@ -1,0 +1,192 @@
+/**
+ * Checkbox, radio, and switch.
+ *
+ * All three style the real `<input>` via `appearance: none` rather than hiding
+ * it behind a decorated span. v1 built `.pgn-checkbox`, `.pgn-radio` and
+ * `.pgn-switch` out of extra elements, which meant reimplementing focus,
+ * keyboard activation, and the indeterminate state by hand — and losing them
+ * wherever the reimplementation was incomplete.
+ */
+
+@layer pugna.components {
+  /* A row: control plus its label, aligned on the first line of text. */
+  .pg-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pg-space-3);
+    min-inline-size: 0;
+
+    /* The whole row is the hit target via the label's `for`. */
+    > label {
+      font-size: var(--pg-text-sm);
+      line-height: var(--pg-leading-snug);
+      color: var(--pg-text-default);
+      cursor: pointer;
+      min-inline-size: 0;
+    }
+
+    &:has(:disabled) > label {
+      color: var(--pg-text-subtle);
+      cursor: not-allowed;
+    }
+  }
+
+  .pg-choice__description {
+    display: block;
+    margin-block-start: var(--pg-space-1);
+    font-size: var(--pg-text-xs);
+    color: var(--pg-text-muted);
+  }
+
+  .pg-checkbox,
+  .pg-radio {
+    --pg-choice-size: 1.125rem;
+
+    appearance: none;
+    flex-shrink: 0;
+    inline-size: var(--pg-choice-size);
+    block-size: var(--pg-choice-size);
+    /* Optically centres the control against the cap height of the first line
+       rather than the line box, which sits it too low. */
+    margin-block-start: calc((var(--pg-leading-snug) * 1em - var(--pg-choice-size)) / 2);
+
+    background: var(--pg-surface-default);
+    border: 1px solid var(--pg-border-strong);
+    cursor: pointer;
+
+    transition:
+      background-color var(--pg-duration-fast) var(--pg-ease-standard),
+      border-color var(--pg-duration-fast) var(--pg-ease-standard);
+
+    &:hover:not(:disabled) {
+      border-color: var(--pg-primary-border);
+    }
+
+    &:checked,
+    &:indeterminate {
+      background-color: var(--pg-primary-solid-bg);
+      border-color: var(--pg-primary-solid-bg);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  /* The glyph is a mask rather than a background image, so it is painted in
+     the on-color token — near-white in the light scheme, near-black in dark.
+     A hard-coded white tick would vanish on the dark scheme's bright fill. */
+  .pg-checkbox {
+    border-radius: var(--pg-radius-xs);
+    display: grid;
+    place-items: center;
+  }
+
+  /* Glyphs are drawn on a pseudo-element; `appearance: none` makes the input a
+     normal box, so this is well supported. The wrapper below guarantees a
+     fallback tick colour for engines that skip it. */
+  .pg-checkbox::before,
+  .pg-radio::before {
+    content: "";
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    scale: 0;
+    transition: scale var(--pg-duration-fast) var(--pg-ease-emphasized);
+    background-color: var(--pg-primary-solid-text);
+  }
+
+  .pg-checkbox::before {
+    mask: var(--pg-icon-check) center / 0.75rem 0.75rem no-repeat;
+    -webkit-mask: var(--pg-icon-check) center / 0.75rem 0.75rem no-repeat;
+  }
+
+  .pg-checkbox:indeterminate::before {
+    mask: var(--pg-icon-dash) center / 0.625rem 0.625rem no-repeat;
+    -webkit-mask: var(--pg-icon-dash) center / 0.625rem 0.625rem no-repeat;
+    scale: 1;
+  }
+
+  .pg-checkbox:checked::before,
+  .pg-radio:checked::before {
+    scale: 1;
+  }
+
+  .pg-radio {
+    border-radius: var(--pg-radius-full);
+    display: grid;
+    place-items: center;
+
+    &::before {
+      border-radius: var(--pg-radius-full);
+      mask: radial-gradient(circle at center, #000 0 30%, transparent 31%);
+      -webkit-mask: radial-gradient(circle at center, #000 0 30%, transparent 31%);
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Switch
+   *
+   * The thumb is a background-image so no pseudo-element is required, which
+   * keeps it working even where ::before on a form control is unreliable.
+   * ------------------------------------------------------------------ */
+  .pg-switch {
+    --pg-switch-height: 1.25rem;
+    --pg-switch-width: 2.25rem;
+    --pg-switch-thumb: calc(var(--pg-switch-height) - 4px);
+
+    appearance: none;
+    flex-shrink: 0;
+    inline-size: var(--pg-switch-width);
+    block-size: var(--pg-switch-height);
+    margin-block-start: calc((var(--pg-leading-snug) * 1em - var(--pg-switch-height)) / 2);
+
+    border: 0;
+    border-radius: var(--pg-radius-full);
+    background-color: var(--pg-neutral-400);
+    cursor: pointer;
+
+    background-image: radial-gradient(
+      closest-side circle,
+      var(--pg-neutral-0) 100%,
+      transparent 100%
+    );
+    background-size: var(--pg-switch-thumb) var(--pg-switch-thumb);
+    background-position: 2px center;
+    background-repeat: no-repeat;
+
+    transition:
+      background-color var(--pg-duration-base) var(--pg-ease-standard),
+      background-position var(--pg-duration-base) var(--pg-ease-emphasized);
+
+    &:hover:not(:disabled) {
+      background-color: var(--pg-neutral-500);
+    }
+
+    &:checked {
+      background-color: var(--pg-primary-solid-bg);
+      background-position: calc(100% - 2px) center;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Groups
+   * ------------------------------------------------------------------ */
+  .pg-choice-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pg-space-3);
+  }
+
+  .pg-choice-group--inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: var(--pg-space-6);
+  }
+}

@@ -1,0 +1,261 @@
+/**
+ * Field — the wrapper that gives a control its label, help text, and error.
+ *
+ * Anatomy:
+ *   .pg-field
+ *     .pg-field__label      <label for>  — a real association, always
+ *     .pg-field__control    holds the control and any addons
+ *     .pg-field__help       <p id> referenced by aria-describedby
+ *     .pg-field__error      <p id> referenced by aria-describedby
+ *
+ * v1's floating label was a bare <label> placed after the input with no `for`
+ * attribute, focused by a click handler that walked `previousSibling`. A screen
+ * reader announced no label at all, and the sibling walk hit a whitespace text
+ * node whenever the markup was indented. Both are fixed by using the platform's
+ * label association and doing the float in CSS.
+ */
+
+@layer pugna.components {
+  .pg-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pg-space-2);
+    min-inline-size: 0;
+  }
+
+  .pg-field__label {
+    font-size: var(--pg-text-sm);
+    font-weight: var(--pg-weight-semibold);
+    color: var(--pg-text-default);
+    line-height: var(--pg-leading-snug);
+
+    /* The label row can carry an action — v1 added buttons here too. */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pg-space-3);
+  }
+
+  /* Marks required fields visually. The authoritative signal is the control's
+     `required` attribute, which this only annotates. */
+  .pg-field__required {
+    color: var(--pg-danger-text);
+    margin-inline-start: var(--pg-space-1);
+  }
+
+  .pg-field__control {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-inline-size: 0;
+  }
+
+  .pg-field__help,
+  .pg-field__error {
+    margin: 0;
+    font-size: var(--pg-text-xs);
+    line-height: var(--pg-leading-snug);
+  }
+
+  .pg-field__help {
+    color: var(--pg-text-muted);
+  }
+
+  .pg-field__error {
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-1);
+    color: var(--pg-danger-text);
+    font-weight: var(--pg-weight-medium);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Addons — leading/trailing content fused to the control.
+   * ------------------------------------------------------------------ */
+  .pg-field__addon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: var(--pg-space-3);
+    background: var(--pg-surface-subtle);
+    border: 1px solid var(--pg-border-default);
+    color: var(--pg-text-muted);
+    font-size: var(--pg-text-sm);
+    white-space: nowrap;
+
+    &:first-child {
+      border-inline-end: 0;
+      border-start-start-radius: var(--pg-radius-sm);
+      border-end-start-radius: var(--pg-radius-sm);
+    }
+    &:last-child {
+      border-inline-start: 0;
+      border-start-end-radius: var(--pg-radius-sm);
+      border-end-end-radius: var(--pg-radius-sm);
+    }
+  }
+
+  .pg-field__control:has(.pg-field__addon:first-child) .pg-input {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .pg-field__control:has(.pg-field__addon:last-child) .pg-input {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  /**
+   * An affix sits INSIDE the control's box — a search icon, a password toggle.
+   * Unlike an addon it does not take its own border, so the control still reads
+   * as one field.
+   */
+  .pg-field__affix {
+    position: absolute;
+    inset-block: 0;
+    display: inline-flex;
+    align-items: center;
+    color: var(--pg-text-subtle);
+    pointer-events: none;
+
+    &[data-pg-affix="end"] {
+      inset-inline-end: var(--pg-space-2);
+    }
+    &[data-pg-affix="start"] {
+      inset-inline-start: var(--pg-space-2);
+    }
+
+    /* Interactive affixes opt back in. */
+    &:has(button),
+    button {
+      pointer-events: auto;
+    }
+  }
+
+  .pg-field__control:has(.pg-field__affix[data-pg-affix="start"]) .pg-input {
+    padding-inline-start: var(--pg-space-8);
+  }
+  .pg-field__control:has(.pg-field__affix[data-pg-affix="end"]) .pg-input {
+    padding-inline-end: var(--pg-space-8);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Floating label
+   *
+   * Entirely CSS. The control needs `placeholder=" "` so `:placeholder-shown`
+   * can tell empty from filled; `:autofill` covers the browser filling the
+   * field without ever firing an input event, which v1 chased with a 100ms
+   * setTimeout.
+   * ------------------------------------------------------------------ */
+  .pg-field--floating {
+    gap: var(--pg-space-1);
+
+    .pg-field__control {
+      /* Room for the label to sit above the value. */
+      --pg-input-padding-block-start: var(--pg-space-5);
+    }
+
+    .pg-field__label {
+      position: absolute;
+      inset-inline-start: var(--pg-space-3);
+      inset-block-start: 50%;
+      translate: 0 -50%;
+      transform-origin: left center;
+
+      display: block;
+      max-inline-size: calc(100% - var(--pg-space-6));
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      font-weight: var(--pg-weight-normal);
+      color: var(--pg-text-subtle);
+      pointer-events: none;
+
+      transition:
+        translate var(--pg-duration-fast) var(--pg-ease-standard),
+        scale var(--pg-duration-fast) var(--pg-ease-standard),
+        color var(--pg-duration-fast) var(--pg-ease-standard);
+    }
+
+    /* Label lives after the control in the DOM so a sibling combinator can
+       react to the control's state. `for`/`id` keeps them associated
+       regardless of order, so this costs nothing in accessibility. */
+    .pg-input:focus ~ .pg-field__label,
+    .pg-input:not(:placeholder-shown) ~ .pg-field__label,
+    .pg-input:autofill ~ .pg-field__label,
+    .pg-select ~ .pg-field__label,
+    .pg-textarea:focus ~ .pg-field__label,
+    .pg-textarea:not(:placeholder-shown) ~ .pg-field__label {
+      inset-block-start: var(--pg-space-2);
+      translate: 0 0;
+      scale: 0.8;
+    }
+
+    .pg-input:focus ~ .pg-field__label,
+    .pg-textarea:focus ~ .pg-field__label {
+      color: var(--pg-primary-text);
+    }
+
+    .pg-input:user-invalid ~ .pg-field__label,
+    .pg-input[aria-invalid="true"] ~ .pg-field__label {
+      color: var(--pg-danger-text);
+    }
+
+    .pg-textarea {
+      --pg-input-padding-block-start: var(--pg-space-6);
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Horizontal layout — label beside the control rather than above it.
+   * ------------------------------------------------------------------ */
+  .pg-field--horizontal {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--pg-space-4);
+
+    > .pg-field__label {
+      flex: 0 0 var(--pg-field-label-width, 10rem);
+      padding-block-start: var(--pg-space-2);
+    }
+
+    > .pg-field__control {
+      flex: 1;
+      min-inline-size: 0;
+    }
+
+    /* Stack on narrow containers. A container query, not a media query: a
+       field inside a narrow dashboard column must stack even on a wide
+       viewport, which v1's single 575.98px breakpoint could not express. */
+    @container (max-width: 30rem) {
+      flex-direction: column;
+      gap: var(--pg-space-2);
+
+      > .pg-field__label {
+        flex-basis: auto;
+        padding-block-start: 0;
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Field groups
+   * ------------------------------------------------------------------ */
+  .pg-fieldset {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--pg-space-5);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .pg-fieldset__legend {
+    padding: 0;
+    margin-block-end: var(--pg-space-1);
+    font-size: var(--pg-text-md);
+    font-weight: var(--pg-weight-bold);
+  }
+}

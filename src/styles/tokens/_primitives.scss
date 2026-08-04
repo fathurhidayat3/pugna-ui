@@ -171,6 +171,17 @@ $containers: (
   /* Focus ring geometry; the colour is semantic. */
   --pg-focus-ring-width: 2px;
   --pg-focus-ring-offset: 2px;
+
+  /* ---------------------------------------------------------------- *
+   * Control glyphs
+   *
+   * Used as CSS masks so they are painted with a colour token rather than
+   * baked in. This is the only way a checkbox tick can be near-white in the
+   * light scheme and near-black in dark without shipping two images. Pugna
+   * bundles no icon set beyond these — consumer icons go in slots.
+   * ---------------------------------------------------------------- */
+  --pg-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M3 8.5l3.5 3.5L13 4.5'/%3E%3C/svg%3E");
+  --pg-icon-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' d='M3.5 8h9'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {

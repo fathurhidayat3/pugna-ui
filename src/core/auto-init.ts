@@ -1,5 +1,6 @@
 import { Bindings, assertBrowser, type Behavior } from "./internal/bindings.js";
 import { Modal } from "./modal.js";
+import { PasswordToggle } from "./password-toggle.js";
 
 /**
  * Attaches Behaviors declaratively, for consumers with no build step and no
@@ -18,6 +19,7 @@ import { Modal } from "./modal.js";
  * skipped and the two paths drift apart.
  */
 const attached = new WeakMap<HTMLDialogElement, Modal>();
+const attachedToggles = new WeakSet<Element>();
 
 export interface AutoInitResult {
   behaviors: Behavior[];
@@ -49,6 +51,24 @@ export function autoInit(scope?: ParentNode): AutoInitResult {
       modal.detach();
       attached.delete(dialog);
     });
+  }
+
+  for (const button of root.querySelectorAll<HTMLButtonElement>(
+    "button[data-pg-password-toggle]"
+  )) {
+    if (attachedToggles.has(button)) continue;
+    try {
+      const toggle = PasswordToggle.attach(button);
+      attachedToggles.add(button);
+      behaviors.push(toggle);
+      bindings.add(() => {
+        toggle.detach();
+        attachedToggles.delete(button);
+      });
+    } catch (error) {
+      // One misconfigured toggle must not abort the whole scan.
+      console.warn("Pugna:", (error as Error).message, button);
+    }
   }
 
   // Delegated, so triggers added to the DOM later still work without rescanning.

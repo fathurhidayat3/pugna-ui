@@ -1,0 +1,176 @@
+/**
+ * Text controls — input, textarea, and the native select.
+ *
+ * These style the real elements rather than wrapping them in decorated divs,
+ * so form participation, validation, autofill, and assistive-technology
+ * semantics all come from the platform.
+ */
+
+@layer pugna.components {
+  .pg-input,
+  .pg-textarea,
+  .pg-select {
+    --pg-input-height: var(--pg-control-height-md);
+    --pg-input-padding-inline: var(--pg-space-3);
+    --pg-input-padding-block-start: 0;
+    --pg-input-font-size: var(--pg-text-sm);
+    --pg-input-radius: var(--pg-radius-sm);
+    --pg-input-border: var(--pg-border-default);
+
+    inline-size: 100%;
+    min-inline-size: 0;
+    flex: 1;
+
+    padding-inline: var(--pg-input-padding-inline);
+    padding-block-start: var(--pg-input-padding-block-start);
+
+    background: var(--pg-surface-default);
+    border: 1px solid var(--pg-input-border);
+    border-radius: var(--pg-input-radius);
+
+    color: var(--pg-text-default);
+    font-family: inherit;
+    font-size: var(--pg-input-font-size);
+
+    transition:
+      border-color var(--pg-duration-fast) var(--pg-ease-standard),
+      box-shadow var(--pg-duration-fast) var(--pg-ease-standard),
+      background-color var(--pg-duration-fast) var(--pg-ease-standard);
+
+    &::placeholder {
+      color: var(--pg-text-subtle);
+    }
+
+    &:hover:not(:disabled, [readonly]) {
+      --pg-input-border: var(--pg-border-strong);
+    }
+
+    &:focus {
+      --pg-input-border: var(--pg-primary-border);
+      outline: none; /* replaced by the ring below, which follows the border */
+      box-shadow: 0 0 0 var(--pg-focus-ring-width)
+        color-mix(in oklab, var(--pg-primary-border) 35%, transparent);
+    }
+
+    /* Server-driven errors use aria-invalid. `:user-invalid` covers native
+       constraint validation and — unlike `:invalid` — only applies after the
+       user has actually interacted, so a fresh empty required field is not
+       painted red on first paint. */
+    &[aria-invalid="true"],
+    &:user-invalid {
+      --pg-input-border: var(--pg-danger-border);
+
+      &:focus {
+        box-shadow: 0 0 0 var(--pg-focus-ring-width)
+          color-mix(in oklab, var(--pg-danger-border) 35%, transparent);
+      }
+    }
+
+    &:disabled {
+      background: var(--pg-surface-subtle);
+      color: var(--pg-text-subtle);
+      cursor: not-allowed;
+    }
+
+    &[readonly] {
+      background: var(--pg-surface-subtle);
+    }
+
+    /* Chrome paints its own autofill background, which ignores the theme. The
+       inset shadow is the only way to override it; v1 hard-coded white here,
+       which turned into white-on-white text as soon as a dark theme existed. */
+    &:autofill,
+    &:-webkit-autofill {
+      -webkit-text-fill-color: var(--pg-text-default);
+      box-shadow: 0 0 0 100px var(--pg-surface-default) inset;
+      caret-color: var(--pg-text-default);
+    }
+  }
+
+  .pg-input,
+  .pg-select {
+    block-size: var(--pg-input-height);
+  }
+
+  .pg-textarea {
+    min-block-size: calc(var(--pg-control-height-md) * 2);
+    padding-block: var(--pg-space-2);
+    padding-block-start: var(--pg-input-padding-block-start);
+    line-height: var(--pg-leading-normal);
+    resize: vertical;
+    /* Grows with content where supported, so a long value is not hidden
+       behind a scrollbar inside a two-row box. */
+    field-sizing: content;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Select — the native element, restyled.
+   *
+   * v1 replaced select with choices.js, a 40kB dependency that rebuilt the
+   * listbox in divs. A native select keeps keyboard type-ahead, the platform's
+   * mobile picker, and form participation for free. A custom combobox is a
+   * separate component for when search or multi-select is actually needed.
+   * ------------------------------------------------------------------ */
+  .pg-select {
+    appearance: none;
+    padding-inline-end: var(--pg-space-8);
+    cursor: pointer;
+
+    /* Chevron drawn as a background so no extra element is required. */
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - var(--pg-space-4)) center,
+      calc(100% - var(--pg-space-3)) center;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    color: var(--pg-text-default);
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    /* Option colours are UA-controlled on most platforms; setting them here
+       at least fixes the dark-scheme dropdown in engines that honour it. */
+    option {
+      background: var(--pg-surface-default);
+      color: var(--pg-text-default);
+    }
+  }
+
+  .pg-select[multiple] {
+    block-size: auto;
+    padding-inline-end: var(--pg-input-padding-inline);
+    background-image: none;
+    padding-block: var(--pg-space-1);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Sizes
+   * ------------------------------------------------------------------ */
+  .pg-input--sm,
+  .pg-textarea--sm,
+  .pg-select--sm {
+    --pg-input-height: var(--pg-control-height-sm);
+    --pg-input-padding-inline: var(--pg-space-2);
+    --pg-input-font-size: var(--pg-text-xs);
+    --pg-input-radius: var(--pg-radius-xs);
+  }
+
+  .pg-input--lg,
+  .pg-textarea--lg,
+  .pg-select--lg {
+    --pg-input-height: var(--pg-control-height-lg);
+    --pg-input-padding-inline: var(--pg-space-4);
+    --pg-input-font-size: var(--pg-text-md);
+    --pg-input-radius: var(--pg-radius-md);
+  }
+
+  /* Numeric inputs align right and use tabular figures so columns of them
+     line up — the same rule the table applies. */
+  .pg-input[type="number"],
+  .pg-input--numeric {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+}

@@ -9,6 +9,9 @@
 export { Modal } from "./modal.js";
 export type { ModalOptions, ModalCloseReason } from "./modal.js";
 
+export { PasswordToggle } from "./password-toggle.js";
+export type { PasswordToggleOptions } from "./password-toggle.js";
+
 export { autoInit } from "./auto-init.js";
 export type { AutoInitResult } from "./auto-init.js";
 
