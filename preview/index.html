@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pugna v2 — foundation preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <style>
+    /* Preview page chrome only — not part of the design system. */
+    body { padding: 0; }
+    .wrap { max-width: 72rem; margin: 0 auto; padding: var(--pg-space-8) var(--pg-space-6) var(--pg-space-24); }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in oklab, var(--pg-surface-canvas) 85%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--pg-border-subtle);
+    }
+    .bar { max-width: 72rem; margin: 0 auto; padding: var(--pg-space-4) var(--pg-space-6);
+           display: flex; flex-wrap: wrap; gap: var(--pg-space-6); align-items: center; }
+    .ctl { display: flex; gap: var(--pg-space-2); align-items: center; }
+    .ctl > span { font-size: var(--pg-text-xs); font-weight: 700;
+                  letter-spacing: var(--pg-tracking-wider); text-transform: uppercase;
+                  color: var(--pg-text-subtle); }
+    section { margin-top: var(--pg-space-12); }
+    h2 { font-size: var(--pg-text-xl); margin-bottom: var(--pg-space-1); }
+    .lede { color: var(--pg-text-muted); font-size: var(--pg-text-sm); margin-bottom: var(--pg-space-5); }
+    .panel { background: var(--pg-surface-default); border: 1px solid var(--pg-border-subtle);
+             border-radius: var(--pg-radius-lg); padding: var(--pg-space-6);
+             box-shadow: var(--pg-shadow-sm); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--pg-space-3); align-items: center; }
+    .row + .row { margin-top: var(--pg-space-4); }
+    .label { width: 5.5rem; flex-shrink: 0; font-size: var(--pg-text-xs);
+             color: var(--pg-text-subtle); font-weight: 600; }
+    .ramp { display: flex; border-radius: var(--pg-radius-md); overflow: hidden;
+            border: 1px solid var(--pg-border-subtle); }
+    .ramp div { flex: 1; height: 3rem; display: grid; place-items: center;
+                font-size: 0.625rem; font-weight: 700; }
+    .ramp + .ramp { margin-top: var(--pg-space-2); }
+    .grid2 { display: grid; gap: var(--pg-space-4); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <strong style="font-size:var(--pg-text-lg)">Pugna <span style="color:var(--pg-text-subtle);font-weight:400">v2 foundation</span></strong>
+
+      <div class="ctl">
+        <span>Theme</span>
+        <div class="pg-btn-group" id="themes">
+          <button class="pg-btn pg-btn--subtle pg-btn--neutral pg-btn--sm" data-theme="default" aria-pressed="true">Default</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--neutral pg-btn--sm" data-theme="comfort">Comfort</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--neutral pg-btn--sm" data-theme="candy">Candy</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--neutral pg-btn--sm" data-theme="sport">Sport</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--neutral pg-btn--sm" data-theme="mint">Mint</button>
+        </div>
+      </div>
+
+      <div class="ctl">
+        <span>Scheme</span>
+        <div class="pg-btn-group" id="schemes">
+          <button class="pg-btn pg-btn--subtle pg-btn--neutral pg-btn--sm" data-scheme="light" aria-pressed="true">Light</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--neutral pg-btn--sm" data-scheme="dark">Dark</button>
+        </div>
+      </div>
+
+      <div class="ctl">
+        <span>Density</span>
+        <div class="pg-btn-group" id="density">
+          <button class="pg-btn pg-btn--subtle pg-btn--neutral pg-btn--sm" data-density="1" aria-pressed="true">Comfortable</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--neutral pg-btn--sm" data-density="0.85">Compact</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section>
+      <h2>Variants &times; intents</h2>
+      <p class="lede">Intent classes assign local properties; variant classes decide what to paint. Every solid fill uses ramp step 700 with a verified on-color &mdash; the pairing v1 failed in all five themes.</p>
+      <div class="panel">
+        <div class="row"><span class="label">Solid</span>
+          <button class="pg-btn">Primary</button>
+          <button class="pg-btn pg-btn--accent">Accent</button>
+          <button class="pg-btn pg-btn--info">Info</button>
+          <button class="pg-btn pg-btn--success">Success</button>
+          <button class="pg-btn pg-btn--warning">Warning</button>
+          <button class="pg-btn pg-btn--danger">Danger</button>
+          <button class="pg-btn pg-btn--neutral">Neutral</button>
+        </div>
+        <div class="row"><span class="label">Subtle</span>
+          <button class="pg-btn pg-btn--subtle">Primary</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--accent">Accent</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--info">Info</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--success">Success</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--warning">Warning</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--danger">Danger</button>
+          <button class="pg-btn pg-btn--subtle pg-btn--neutral">Neutral</button>
+        </div>
+        <div class="row"><span class="label">Outline</span>
+          <button class="pg-btn pg-btn--outline">Primary</button>
+          <button class="pg-btn pg-btn--outline pg-btn--accent">Accent</button>
+          <button class="pg-btn pg-btn--outline pg-btn--info">Info</button>
+          <button class="pg-btn pg-btn--outline pg-btn--success">Success</button>
+          <button class="pg-btn pg-btn--outline pg-btn--warning">Warning</button>
+          <button class="pg-btn pg-btn--outline pg-btn--danger">Danger</button>
+          <button class="pg-btn pg-btn--outline pg-btn--neutral">Neutral</button>
+        </div>
+        <div class="row"><span class="label">Ghost</span>
+          <button class="pg-btn pg-btn--ghost">Primary</button>
+          <button class="pg-btn pg-btn--ghost pg-btn--accent">Accent</button>
+          <button class="pg-btn pg-btn--ghost pg-btn--info">Info</button>
+          <button class="pg-btn pg-btn--ghost pg-btn--success">Success</button>
+          <button class="pg-btn pg-btn--ghost pg-btn--warning">Warning</button>
+          <button class="pg-btn pg-btn--ghost pg-btn--danger">Danger</button>
+          <button class="pg-btn pg-btn--ghost pg-btn--neutral">Neutral</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="grid2">
+        <div>
+          <h2>Sizes &amp; shapes</h2>
+          <p class="lede">Height and padding scale with density; radius and type do not.</p>
+          <div class="panel">
+            <div class="row">
+              <button class="pg-btn pg-btn--sm">Small</button>
+              <button class="pg-btn">Medium</button>
+              <button class="pg-btn pg-btn--lg">Large</button>
+            </div>
+            <div class="row">
+              <button class="pg-btn pg-btn--icon pg-btn--subtle" aria-label="Add">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <button class="pg-btn pg-btn--icon pg-btn--round pg-btn--subtle" aria-label="Search">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </button>
+              <button class="pg-btn pg-btn--outline pg-btn--neutral">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                With icon
+              </button>
+            </div>
+            <div class="row"><button class="pg-btn pg-btn--block pg-btn--lg">Block</button></div>
+          </div>
+        </div>
+
+        <div>
+          <h2>States</h2>
+          <p class="lede">Hover is a color change, so opacity is free to mean disabled alone. In v1 both were opacity and looked identical.</p>
+          <div class="panel">
+            <div class="row">
+              <button class="pg-btn">Rest</button>
+              <button class="pg-btn" disabled>Disabled</button>
+              <button class="pg-btn" data-pg-loading>Loading</button>
+            </div>
+            <div class="row">
+              <button class="pg-btn pg-btn--outline">Rest</button>
+              <button class="pg-btn pg-btn--outline" disabled>Disabled</button>
+              <button class="pg-btn pg-btn--outline" data-pg-loading>Loading</button>
+            </div>
+            <div class="row">
+              <span class="label">Group</span>
+              <div class="pg-btn-group">
+                <button class="pg-btn pg-btn--subtle pg-btn--neutral" aria-pressed="true">Day</button>
+                <button class="pg-btn pg-btn--subtle pg-btn--neutral">Week</button>
+                <button class="pg-btn pg-btn--subtle pg-btn--neutral">Month</button>
+              </div>
+            </div>
+            <div class="row">
+              <small>Tab to any control to see the single system focus ring.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Modal</h2>
+      <p class="lede">A native <code>&lt;dialog&gt;</code>. Focus containment, focus restore, Esc, and top-layer stacking come from the platform; the Behavior adds scroll locking, backdrop-click, dismiss triggers, and a cancelable close.</p>
+      <div class="panel">
+        <div class="row">
+          <button class="pg-btn" data-pg-modal="#demo-modal">Open modal</button>
+          <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-modal="#guard-modal">Open guarded modal</button>
+          <small id="modal-log" style="margin-inline-start:auto"></small>
+        </div>
+        <div class="row">
+          <small>Tab inside: focus cannot escape. Esc and backdrop-click both close. The page behind does not scroll.</small>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="pg-modal" id="demo-modal" aria-labelledby="demo-modal-title">
+      <div class="pg-modal__header">
+        <div>
+          <h2 class="pg-modal__title" id="demo-modal-title">Delete project</h2>
+          <p class="pg-modal__description">This removes the project and all of its data. It cannot be undone.</p>
+        </div>
+        <button class="pg-btn pg-btn--icon pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal" aria-label="Close">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="pg-modal__body">
+        <p>Type the project name to confirm. Every control here is reachable by keyboard, and focus returns to the trigger when the dialog closes.</p>
+      </div>
+      <div class="pg-modal__footer">
+        <button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal">Cancel</button>
+        <button class="pg-btn pg-btn--danger" data-pg-dismiss="modal">Delete project</button>
+      </div>
+    </dialog>
+
+    <dialog class="pg-modal pg-modal--sm" id="guard-modal" aria-labelledby="guard-modal-title">
+      <div class="pg-modal__header">
+        <h2 class="pg-modal__title" id="guard-modal-title">Unsaved changes</h2>
+      </div>
+      <div class="pg-modal__body">
+        <p>This one cancels <code>pg:modal:request-close</code> when the reason is <code>escape</code> or <code>backdrop</code>, so those are refused twice before being allowed. The Discard button reports reason <code>dismiss</code> and is always let through.</p>
+      </div>
+      <div class="pg-modal__footer">
+        <button class="pg-btn pg-btn--neutral" data-pg-dismiss="modal">Discard</button>
+      </div>
+    </dialog>
+
+    <section>
+      <h2>Generated ramps</h2>
+      <p class="lede">Eleven steps per hue, built in OKLCH from one shared lightness curve, chroma-clipped to sRGB. Switch theme and scheme above &mdash; every step below is recomputed by the browser, not reloaded.</p>
+      <div class="panel" id="ramps"></div>
+    </section>
+
+    <section>
+      <h2>Surfaces &amp; elevation</h2>
+      <p class="lede">Shadows are layered and tinted with the theme's own neutral. In dark mode they shrink and surfaces step up in lightness instead, because shadow does not read without light.</p>
+      <div class="panel" style="display:flex;gap:var(--pg-space-4);flex-wrap:wrap">
+        <div style="background:var(--pg-surface-default);border-radius:var(--pg-radius-lg);padding:var(--pg-space-5);box-shadow:var(--pg-shadow-xs);flex:1;min-width:8rem"><small>shadow-xs</small></div>
+        <div style="background:var(--pg-surface-default);border-radius:var(--pg-radius-lg);padding:var(--pg-space-5);box-shadow:var(--pg-shadow-sm);flex:1;min-width:8rem"><small>shadow-sm</small></div>
+        <div style="background:var(--pg-surface-default);border-radius:var(--pg-radius-lg);padding:var(--pg-space-5);box-shadow:var(--pg-shadow-md);flex:1;min-width:8rem"><small>shadow-md</small></div>
+        <div style="background:var(--pg-surface-default);border-radius:var(--pg-radius-lg);padding:var(--pg-space-5);box-shadow:var(--pg-shadow-lg);flex:1;min-width:8rem"><small>shadow-lg</small></div>
+        <div style="background:var(--pg-surface-default);border-radius:var(--pg-radius-lg);padding:var(--pg-space-5);box-shadow:var(--pg-shadow-xl);flex:1;min-width:8rem"><small>shadow-xl</small></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { autoInit } from "../dist/pugna.js";
+
+    // One call wires every dialog and trigger on the page — the no-build path.
+    autoInit();
+
+    const log = document.getElementById("modal-log");
+    const say = (msg) => { log.textContent = msg; };
+
+    for (const type of ["pg:modal:open", "pg:modal:close"]) {
+      document.addEventListener(type, (e) =>
+        say(`${type} on #${e.target.id}`)
+      );
+    }
+
+    // Refuse Esc and backdrop twice, but always honour an explicit dismiss.
+    let refusals = 0;
+    document.getElementById("guard-modal").addEventListener("pg:modal:request-close", (e) => {
+      const { reason } = e.detail;
+      if (reason === "dismiss") return;
+      if (refusals < 2) {
+        refusals++;
+        e.preventDefault();
+        say(`refused close (${reason}), attempt ${refusals} of 2`);
+      } else {
+        refusals = 0;
+      }
+    });
+
+    const root = document.documentElement;
+    const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+
+    // Ramp swatches, rendered from the live custom properties so they always
+    // reflect whatever theme and scheme are active.
+    document.getElementById("ramps").innerHTML = ["primary", "accent", "neutral"]
+      .map((name) => `
+        <div style="margin-bottom:var(--pg-space-4)">
+          <div class="label" style="width:auto;margin-bottom:var(--pg-space-2)">--pg-${name}-*</div>
+          <div class="ramp">${steps.map((s) => `
+            <div style="background:var(--pg-${name}-${s});color:${s >= 500 ? "var(--pg-neutral-0)" : "var(--pg-neutral-1000)"}">${s}</div>
+          `).join("")}</div>
+        </div>`)
+      .join("");
+
+    const wire = (id, apply) => {
+      const group = document.getElementById(id);
+      group.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        for (const b of group.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === btn));
+        apply(btn.dataset);
+      });
+    };
+
+    wire("themes", (d) => root.setAttribute("data-pg-theme", d.theme));
+    wire("schemes", (d) => root.setAttribute("data-pg-scheme", d.scheme));
+    wire("density", (d) => root.style.setProperty("--pg-density", d.density));
+  </script>
+</body>
+</html>

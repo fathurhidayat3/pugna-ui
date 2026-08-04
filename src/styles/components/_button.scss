@@ -1,0 +1,290 @@
+/**
+ * Button.
+ *
+ * Three independent axes, per CONTEXT.md: Variant (solid/subtle/outline/ghost),
+ * Intent (primary/accent/status/neutral), and Size. They are combined rather
+ * than enumerated: an Intent class sets local custom properties, and a Variant
+ * class decides which of them to paint with. Seven intents and four variants
+ * cost eleven rule blocks instead of twenty-eight, and adding an intent later
+ * costs one.
+ *
+ * `.pg-btn` alone is a valid button — solid, primary, medium.
+ */
+
+@use "../tokens/primitives" as *;
+
+@layer pugna.components {
+  .pg-btn {
+    /* Defaults, overridden by the intent classes below. */
+    --pg-btn-solid-bg: var(--pg-primary-solid-bg);
+    --pg-btn-solid-bg-hover: var(--pg-primary-solid-bg-hover);
+    --pg-btn-solid-bg-active: var(--pg-primary-solid-bg-active);
+    --pg-btn-solid-text: var(--pg-primary-solid-text);
+    --pg-btn-subtle-bg: var(--pg-primary-subtle-bg);
+    --pg-btn-subtle-bg-hover: var(--pg-primary-subtle-bg-hover);
+    --pg-btn-subtle-text: var(--pg-primary-subtle-text);
+    --pg-btn-ghost-bg-hover: var(--pg-primary-ghost-bg-hover);
+    --pg-btn-ghost-bg-active: var(--pg-primary-ghost-bg-active);
+    --pg-btn-border: var(--pg-primary-border);
+    --pg-btn-text: var(--pg-primary-text);
+
+    --pg-btn-height: var(--pg-control-height-md);
+    --pg-btn-padding-x: var(--pg-control-padding-x-md);
+    --pg-btn-font-size: var(--pg-text-sm);
+    --pg-btn-radius: var(--pg-radius-sm);
+    --pg-btn-gap: var(--pg-space-2);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pg-btn-gap);
+
+    block-size: var(--pg-btn-height);
+    padding-inline: var(--pg-btn-padding-x);
+
+    border: 1px solid transparent;
+    border-radius: var(--pg-btn-radius);
+
+    font-size: var(--pg-btn-font-size);
+    font-weight: var(--pg-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+      background-color var(--pg-duration-fast) var(--pg-ease-standard),
+      border-color var(--pg-duration-fast) var(--pg-ease-standard),
+      color var(--pg-duration-fast) var(--pg-ease-standard),
+      box-shadow var(--pg-duration-fast) var(--pg-ease-standard),
+      translate var(--pg-duration-fast) var(--pg-ease-standard);
+
+    /* Icons sit optically with the label rather than on the text baseline. */
+    > svg {
+      inline-size: 1.15em;
+      block-size: 1.15em;
+      stroke-width: 2;
+    }
+
+    &:active:not(:disabled, [aria-disabled="true"], [data-pg-loading]) {
+      translate: 0 1px;
+    }
+
+    /* Disabled is expressed by real DOM state, so consumers cannot get it out
+       of sync with the element's actual behaviour. v1 used a `.btn-disabled`
+       class that changed only appearance, leaving the button clickable. */
+    &:disabled,
+    &[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.5;
+      /* No saturation filter here: v1 combined `opacity: .6` for disabled with
+         `opacity: .8` for hover, which made the two states nearly identical.
+         Hover is now a colour change, so opacity can mean disabled alone. */
+    }
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Intents — these only assign local properties, they paint nothing.
+   * ---------------------------------------------------------------- */
+  @each $intent in "primary", "accent", "info", "success", "warning", "danger" {
+    .pg-btn--#{$intent} {
+      --pg-btn-solid-bg: var(--pg-#{$intent}-solid-bg);
+      --pg-btn-solid-bg-hover: var(--pg-#{$intent}-solid-bg-hover);
+      --pg-btn-solid-bg-active: var(--pg-#{$intent}-solid-bg-active);
+      --pg-btn-solid-text: var(--pg-#{$intent}-solid-text);
+      --pg-btn-subtle-bg: var(--pg-#{$intent}-subtle-bg);
+      --pg-btn-subtle-bg-hover: var(--pg-#{$intent}-subtle-bg-hover);
+      --pg-btn-subtle-text: var(--pg-#{$intent}-subtle-text);
+      --pg-btn-ghost-bg-hover: var(--pg-#{$intent}-ghost-bg-hover);
+      --pg-btn-ghost-bg-active: var(--pg-#{$intent}-ghost-bg-active);
+      --pg-btn-border: var(--pg-#{$intent}-border);
+      --pg-btn-text: var(--pg-#{$intent}-text);
+    }
+  }
+
+  /* Neutral is not a ramp intent — it maps onto the surface tokens, so a
+     neutral button sits correctly on any background in either scheme. */
+  .pg-btn--neutral {
+    --pg-btn-solid-bg: var(--pg-surface-inverse);
+    --pg-btn-solid-bg-hover: var(--pg-neutral-800);
+    --pg-btn-solid-bg-active: var(--pg-neutral-700);
+    --pg-btn-solid-text: var(--pg-text-inverse);
+    --pg-btn-subtle-bg: var(--pg-surface-subtle);
+    --pg-btn-subtle-bg-hover: var(--pg-neutral-200);
+    --pg-btn-subtle-text: var(--pg-text-default);
+    --pg-btn-ghost-bg-hover: color-mix(in oklab, var(--pg-neutral-700) 10%, transparent);
+    --pg-btn-ghost-bg-active: color-mix(in oklab, var(--pg-neutral-700) 16%, transparent);
+    --pg-btn-border: var(--pg-border-strong);
+    --pg-btn-text: var(--pg-text-default);
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Variants — these paint, using whatever the intent assigned.
+   * ---------------------------------------------------------------- */
+  .pg-btn,
+  .pg-btn--solid {
+    background-color: var(--pg-btn-solid-bg);
+    color: var(--pg-btn-solid-text);
+
+    &:hover:not(:disabled, [aria-disabled="true"], [data-pg-loading]) {
+      background-color: var(--pg-btn-solid-bg-hover);
+    }
+    &:active:not(:disabled, [aria-disabled="true"], [data-pg-loading]) {
+      background-color: var(--pg-btn-solid-bg-active);
+    }
+  }
+
+  .pg-btn--subtle {
+    background-color: var(--pg-btn-subtle-bg);
+    color: var(--pg-btn-subtle-text);
+
+    &:hover:not(:disabled, [aria-disabled="true"], [data-pg-loading]) {
+      background-color: var(--pg-btn-subtle-bg-hover);
+    }
+  }
+
+  .pg-btn--outline {
+    background-color: transparent;
+    border-color: var(--pg-btn-border);
+    color: var(--pg-btn-text);
+
+    &:hover:not(:disabled, [aria-disabled="true"], [data-pg-loading]) {
+      background-color: var(--pg-btn-ghost-bg-hover);
+    }
+    &:active:not(:disabled, [aria-disabled="true"], [data-pg-loading]) {
+      background-color: var(--pg-btn-ghost-bg-active);
+    }
+  }
+
+  .pg-btn--ghost {
+    background-color: transparent;
+    color: var(--pg-btn-text);
+
+    &:hover:not(:disabled, [aria-disabled="true"], [data-pg-loading]) {
+      background-color: var(--pg-btn-ghost-bg-hover);
+    }
+    &:active:not(:disabled, [aria-disabled="true"], [data-pg-loading]) {
+      background-color: var(--pg-btn-ghost-bg-active);
+    }
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Sizes
+   * ---------------------------------------------------------------- */
+  .pg-btn--sm {
+    --pg-btn-height: var(--pg-control-height-sm);
+    --pg-btn-padding-x: var(--pg-control-padding-x-sm);
+    --pg-btn-font-size: var(--pg-text-xs);
+    --pg-btn-radius: var(--pg-radius-xs);
+    --pg-btn-gap: var(--pg-space-1);
+  }
+
+  .pg-btn--lg {
+    --pg-btn-height: var(--pg-control-height-lg);
+    --pg-btn-padding-x: var(--pg-control-padding-x-lg);
+    --pg-btn-font-size: var(--pg-text-md);
+    --pg-btn-radius: var(--pg-radius-md);
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Shape and layout modifiers
+   * ---------------------------------------------------------------- */
+  .pg-btn--block {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  /* Square by default; v1's icon button was always a circle, which forced a
+     pill shape onto toolbars that wanted square hit targets. */
+  .pg-btn--icon {
+    --pg-btn-padding-x: 0;
+    inline-size: var(--pg-btn-height);
+    aspect-ratio: 1;
+  }
+
+  .pg-btn--round {
+    --pg-btn-radius: var(--pg-radius-full);
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Loading
+   *
+   * The label stays in the DOM and keeps its width, so the button does not
+   * resize mid-interaction. aria-busy is the consumer's job; the Behavior
+   * sets it when it drives the state.
+   * ---------------------------------------------------------------- */
+  .pg-btn[data-pg-loading] {
+    cursor: progress;
+    color: transparent;
+    pointer-events: none;
+
+    > * {
+      visibility: hidden;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inline-size: 1em;
+      block-size: 1em;
+      border: 2px solid currentColor;
+      border-block-start-color: transparent;
+      border-radius: var(--pg-radius-full);
+      animation: pg-btn-spin var(--pg-duration-slower) linear infinite;
+      /* currentColor is transparent above, so the spinner reads the variant's
+         own foreground rather than guessing. */
+      color: var(--pg-btn-solid-text);
+    }
+  }
+
+  .pg-btn--subtle[data-pg-loading]::after { color: var(--pg-btn-subtle-text); }
+  .pg-btn--outline[data-pg-loading]::after,
+  .pg-btn--ghost[data-pg-loading]::after { color: var(--pg-btn-text); }
+
+  @keyframes pg-btn-spin {
+    to { rotate: 360deg; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pg-btn[data-pg-loading]::after {
+      animation-duration: 1200ms;
+    }
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Group
+   *
+   * Uses logical properties so it flips correctly in RTL, which v1's
+   * first-child/last-child border-radius could not.
+   * ---------------------------------------------------------------- */
+  .pg-btn-group {
+    display: inline-flex;
+
+    .pg-btn {
+      --pg-btn-radius: 0;
+
+      &:not(:first-child) {
+        margin-inline-start: -1px;
+      }
+      &:first-child {
+        border-start-start-radius: var(--pg-radius-sm);
+        border-end-start-radius: var(--pg-radius-sm);
+      }
+      &:last-child {
+        border-start-end-radius: var(--pg-radius-sm);
+        border-end-end-radius: var(--pg-radius-sm);
+      }
+      /* Raise the focused and active buttons so their ring and border are not
+         clipped by the neighbour overlapping them. */
+      &:hover,
+      &:focus-visible,
+      &[aria-pressed="true"] {
+        z-index: var(--pg-z-raised);
+      }
+    }
+  }
+}

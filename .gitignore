@@ -1,3 +1,8 @@
 node_modules/
 
+# Build output. src/styles/tokens/_ramps.generated.scss is deliberately NOT
+# ignored: it is generated, but committing it keeps the repo buildable without
+# running the generator and makes ramp changes reviewable in a diff.
+dist/
+
 package-lock.json

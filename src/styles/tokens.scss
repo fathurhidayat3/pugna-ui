@@ -1,0 +1,11 @@
+/**
+ * Tokens-only entry point.
+ *
+ * Consumers who want Pugna's colour system, spacing, and type scale without
+ * any component styles import this. It emits nothing but custom properties.
+ */
+@use "layers";
+
+@use "tokens/ramps.generated";
+@use "tokens/primitives";
+@use "tokens/semantic";

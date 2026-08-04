@@ -1,0 +1,87 @@
+/**
+ * Base reset.
+ *
+ * Scoped to the essentials — Pugna is a guest in someone else's app, so this
+ * layer stays small and predictable rather than opinionated.
+ *
+ * The single most important line here is the one that is ABSENT: v1 shipped
+ * `* { outline: 0 }`, which removed the focus indicator from every focusable
+ * element on the page. That is a WCAG 2.4.7 failure affecting every keyboard
+ * user, and it is replaced by the :focus-visible ring below.
+ */
+
+@layer pugna.base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--pg-surface-canvas);
+    color: var(--pg-text-default);
+    font-family: var(--pg-font-sans);
+    font-size: var(--pg-text-md);
+    font-weight: var(--pg-weight-normal);
+    line-height: var(--pg-leading-normal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* One ring for the whole system. Keyboard users get it; mouse users do not,
+     because :focus-visible already makes that distinction correctly. */
+  :focus-visible {
+    outline: var(--pg-focus-ring-width) solid var(--pg-border-focus);
+    outline-offset: var(--pg-focus-ring-offset);
+    border-radius: var(--pg-radius-xs);
+  }
+
+  /* Form controls do not inherit type by default. */
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+    margin: 0;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  svg {
+    /* Icons are supplied by the consumer via slots, so they must size to the
+       text they sit beside without each component restating it. */
+    fill: none;
+    stroke: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* Numeric columns must align; this is a correctness issue in dense tables,
+     not a stylistic one. */
+  [data-pg-numeric] {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}

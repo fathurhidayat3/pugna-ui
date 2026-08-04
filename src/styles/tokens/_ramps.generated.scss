@@ -1,0 +1,280 @@
+/**
+ * GENERATED FILE — do not edit.
+ * Run `npm run build:tokens` to regenerate. Source: scripts/build-tokens.mjs
+ *
+ * Primitive colour ramps. These carry no meaning; the semantic layer in
+ * _semantic.scss decides what each step is FOR. Components never read these.
+ */
+
+@layer pugna.tokens {
+:root {
+  /* info */
+  --pg-info-50: oklch(97.5% 0.0123 249.1);
+  --pg-info-100: oklch(94.5% 0.0274 249.1);
+  --pg-info-200: oklch(89.5% 0.0534 249.1);
+  --pg-info-300: oklch(84% 0.0831 249.1);
+  --pg-info-400: oklch(78% 0.1169 249.1);
+  --pg-info-500: oklch(71% 0.143 249.1);
+  --pg-info-600: oklch(63% 0.1416 249.1);
+  --pg-info-700: oklch(55% 0.1316 249.1);
+  --pg-info-800: oklch(46.5% 0.1144 249.1);
+  --pg-info-900: oklch(38% 0.0929 249.1);
+  --pg-info-950: oklch(28% 0.0686 249.1);
+
+  /* success */
+  --pg-success-50: oklch(97.5% 0.0203 183.9);
+  --pg-success-100: oklch(94.5% 0.0381 183.9);
+  --pg-success-200: oklch(89.5% 0.0699 183.9);
+  --pg-success-300: oklch(84% 0.0991 183.9);
+  --pg-success-400: oklch(78% 0.1194 183.9);
+  --pg-success-500: oklch(71% 0.1258 183.9);
+  --pg-success-600: oklch(63% 0.1117 183.9);
+  --pg-success-700: oklch(55% 0.0975 183.9);
+  --pg-success-800: oklch(46.5% 0.0824 183.9);
+  --pg-success-900: oklch(38% 0.0673 183.9);
+  --pg-success-950: oklch(28% 0.0496 183.9);
+
+  /* warning */
+  --pg-warning-50: oklch(97.5% 0.0234 85.5);
+  --pg-warning-100: oklch(94.5% 0.0438 85.5);
+  --pg-warning-200: oklch(89.5% 0.0803 85.5);
+  --pg-warning-300: oklch(84% 0.1139 85.5);
+  --pg-warning-400: oklch(78% 0.1372 85.5);
+  --pg-warning-500: oklch(71% 0.1454 85.5);
+  --pg-warning-600: oklch(63% 0.129 85.5);
+  --pg-warning-700: oklch(55% 0.1127 85.5);
+  --pg-warning-800: oklch(46.5% 0.0952 85.5);
+  --pg-warning-900: oklch(38% 0.0778 85.5);
+  --pg-warning-950: oklch(28% 0.0574 85.5);
+
+  /* danger */
+  --pg-danger-50: oklch(97.5% 0.0122 26.7);
+  --pg-danger-100: oklch(94.5% 0.0275 26.7);
+  --pg-danger-200: oklch(89.5% 0.0549 26.7);
+  --pg-danger-300: oklch(84% 0.088 26.7);
+  --pg-danger-400: oklch(78% 0.1285 26.7);
+  --pg-danger-500: oklch(71% 0.1825 26.7);
+  --pg-danger-600: oklch(63% 0.196 26.7);
+  --pg-danger-700: oklch(55% 0.1822 26.7);
+  --pg-danger-800: oklch(46.5% 0.1584 26.7);
+  --pg-danger-900: oklch(38% 0.1287 26.7);
+  --pg-danger-950: oklch(28% 0.095 26.7);
+}
+
+/* Default */
+:root,
+[data-pg-theme="default"] {
+  --pg-theme-name: "default";
+
+  --pg-primary-50: oklch(97.5% 0.028 120.6);
+  --pg-primary-100: oklch(94.5% 0.0525 120.6);
+  --pg-primary-200: oklch(89.5% 0.0963 120.6);
+  --pg-primary-300: oklch(84% 0.1365 120.6);
+  --pg-primary-400: oklch(78% 0.1645 120.6);
+  --pg-primary-500: oklch(71% 0.1696 120.6);
+  --pg-primary-600: oklch(63% 0.1505 120.6);
+  --pg-primary-700: oklch(55% 0.1314 120.6);
+  --pg-primary-800: oklch(46.5% 0.1111 120.6);
+  --pg-primary-900: oklch(38% 0.0908 120.6);
+  --pg-primary-950: oklch(28% 0.0669 120.6);
+
+  --pg-accent-50: oklch(97.5% 0.0208 210);
+  --pg-accent-100: oklch(94.5% 0.039 210);
+  --pg-accent-200: oklch(89.5% 0.0715 210);
+  --pg-accent-300: oklch(84% 0.1014 210);
+  --pg-accent-400: oklch(78% 0.1222 210);
+  --pg-accent-500: oklch(71% 0.1228 210);
+  --pg-accent-600: oklch(63% 0.109 210);
+  --pg-accent-700: oklch(55% 0.0951 210);
+  --pg-accent-800: oklch(46.5% 0.0804 210);
+  --pg-accent-900: oklch(38% 0.0657 210);
+  --pg-accent-950: oklch(28% 0.0484 210);
+
+  --pg-neutral-0: oklch(100% 0 120);
+  --pg-neutral-50: oklch(97.5% 0.002 120);
+  --pg-neutral-100: oklch(94.5% 0.003 120);
+  --pg-neutral-200: oklch(89.5% 0.005 120);
+  --pg-neutral-300: oklch(84% 0.007 120);
+  --pg-neutral-400: oklch(78% 0.009 120);
+  --pg-neutral-500: oklch(71% 0.011 120);
+  --pg-neutral-600: oklch(63% 0.012 120);
+  --pg-neutral-700: oklch(55% 0.013 120);
+  --pg-neutral-800: oklch(46.5% 0.013 120);
+  --pg-neutral-900: oklch(38% 0.012 120);
+  --pg-neutral-950: oklch(28% 0.01 120);
+  --pg-neutral-1000: oklch(15% 0.008 120);
+}
+
+/* Comfort */
+[data-pg-theme="comfort"] {
+  --pg-theme-name: "comfort";
+
+  --pg-primary-50: oklch(97.5% 0.0175 68.4);
+  --pg-primary-100: oklch(94.5% 0.0392 68.4);
+  --pg-primary-200: oklch(89.5% 0.0774 68.4);
+  --pg-primary-300: oklch(84% 0.1217 68.4);
+  --pg-primary-400: oklch(78% 0.1466 68.4);
+  --pg-primary-500: oklch(71% 0.1554 68.4);
+  --pg-primary-600: oklch(63% 0.1379 68.4);
+  --pg-primary-700: oklch(55% 0.1204 68.4);
+  --pg-primary-800: oklch(46.5% 0.1018 68.4);
+  --pg-primary-900: oklch(38% 0.0832 68.4);
+  --pg-primary-950: oklch(28% 0.0613 68.4);
+
+  --pg-accent-50: oklch(97.5% 0.0144 214.5);
+  --pg-accent-100: oklch(94.5% 0.027 214.5);
+  --pg-accent-200: oklch(89.5% 0.0495 214.5);
+  --pg-accent-300: oklch(84% 0.0702 214.5);
+  --pg-accent-400: oklch(78% 0.0846 214.5);
+  --pg-accent-500: oklch(71% 0.09 214.5);
+  --pg-accent-600: oklch(63% 0.0891 214.5);
+  --pg-accent-700: oklch(55% 0.0828 214.5);
+  --pg-accent-800: oklch(46.5% 0.072 214.5);
+  --pg-accent-900: oklch(38% 0.0585 214.5);
+  --pg-accent-950: oklch(28% 0.0432 214.5);
+
+  --pg-neutral-0: oklch(100% 0 256);
+  --pg-neutral-50: oklch(97.5% 0.002 256);
+  --pg-neutral-100: oklch(94.5% 0.003 256);
+  --pg-neutral-200: oklch(89.5% 0.005 256);
+  --pg-neutral-300: oklch(84% 0.007 256);
+  --pg-neutral-400: oklch(78% 0.009 256);
+  --pg-neutral-500: oklch(71% 0.011 256);
+  --pg-neutral-600: oklch(63% 0.012 256);
+  --pg-neutral-700: oklch(55% 0.013 256);
+  --pg-neutral-800: oklch(46.5% 0.013 256);
+  --pg-neutral-900: oklch(38% 0.012 256);
+  --pg-neutral-950: oklch(28% 0.01 256);
+  --pg-neutral-1000: oklch(15% 0.008 256);
+}
+
+/* Candy */
+[data-pg-theme="candy"] {
+  --pg-theme-name: "candy";
+
+  --pg-primary-50: oklch(97.5% 0.014 352.5);
+  --pg-primary-100: oklch(94.5% 0.0316 352.5);
+  --pg-primary-200: oklch(89.5% 0.0633 352.5);
+  --pg-primary-300: oklch(84% 0.1019 352.5);
+  --pg-primary-400: oklch(78% 0.1495 352.5);
+  --pg-primary-500: oklch(71% 0.2139 352.5);
+  --pg-primary-600: oklch(63% 0.2128 352.5);
+  --pg-primary-700: oklch(55% 0.1978 352.5);
+  --pg-primary-800: oklch(46.5% 0.172 352.5);
+  --pg-primary-900: oklch(38% 0.1398 352.5);
+  --pg-primary-950: oklch(28% 0.1032 352.5);
+
+  --pg-accent-50: oklch(97.5% 0.0117 270);
+  --pg-accent-100: oklch(94.5% 0.026 270);
+  --pg-accent-200: oklch(89.5% 0.0506 270);
+  --pg-accent-300: oklch(84% 0.0789 270);
+  --pg-accent-400: oklch(78% 0.1111 270);
+  --pg-accent-500: oklch(71% 0.1506 270);
+  --pg-accent-600: oklch(63% 0.1584 270);
+  --pg-accent-700: oklch(55% 0.1472 270);
+  --pg-accent-800: oklch(46.5% 0.128 270);
+  --pg-accent-900: oklch(38% 0.104 270);
+  --pg-accent-950: oklch(28% 0.0768 270);
+
+  --pg-neutral-0: oklch(100% 0 269);
+  --pg-neutral-50: oklch(97.5% 0.002 269);
+  --pg-neutral-100: oklch(94.5% 0.003 269);
+  --pg-neutral-200: oklch(89.5% 0.005 269);
+  --pg-neutral-300: oklch(84% 0.007 269);
+  --pg-neutral-400: oklch(78% 0.009 269);
+  --pg-neutral-500: oklch(71% 0.011 269);
+  --pg-neutral-600: oklch(63% 0.012 269);
+  --pg-neutral-700: oklch(55% 0.013 269);
+  --pg-neutral-800: oklch(46.5% 0.013 269);
+  --pg-neutral-900: oklch(38% 0.012 269);
+  --pg-neutral-950: oklch(28% 0.01 269);
+  --pg-neutral-1000: oklch(15% 0.008 269);
+}
+
+/* Sport */
+[data-pg-theme="sport"] {
+  --pg-theme-name: "sport";
+
+  --pg-primary-50: oklch(97.5% 0.0128 40.9);
+  --pg-primary-100: oklch(94.5% 0.0289 40.9);
+  --pg-primary-200: oklch(89.5% 0.0575 40.9);
+  --pg-primary-300: oklch(84% 0.092 40.9);
+  --pg-primary-400: oklch(78% 0.1338 40.9);
+  --pg-primary-500: oklch(71% 0.167 40.9);
+  --pg-primary-600: oklch(63% 0.1653 40.9);
+  --pg-primary-700: oklch(55% 0.1536 40.9);
+  --pg-primary-800: oklch(46.5% 0.1336 40.9);
+  --pg-primary-900: oklch(38% 0.1086 40.9);
+  --pg-primary-950: oklch(28% 0.0802 40.9);
+
+  --pg-accent-50: oklch(97.5% 0.0224 90.1);
+  --pg-accent-100: oklch(94.5% 0.042 90.1);
+  --pg-accent-200: oklch(89.5% 0.077 90.1);
+  --pg-accent-300: oklch(84% 0.1092 90.1);
+  --pg-accent-400: oklch(78% 0.1316 90.1);
+  --pg-accent-500: oklch(71% 0.14 90.1);
+  --pg-accent-600: oklch(63% 0.1288 90.1);
+  --pg-accent-700: oklch(55% 0.1124 90.1);
+  --pg-accent-800: oklch(46.5% 0.095 90.1);
+  --pg-accent-900: oklch(38% 0.0777 90.1);
+  --pg-accent-950: oklch(28% 0.0572 90.1);
+
+  --pg-neutral-0: oklch(100% 0 293.5);
+  --pg-neutral-50: oklch(97.5% 0.002 293.5);
+  --pg-neutral-100: oklch(94.5% 0.003 293.5);
+  --pg-neutral-200: oklch(89.5% 0.005 293.5);
+  --pg-neutral-300: oklch(84% 0.007 293.5);
+  --pg-neutral-400: oklch(78% 0.009 293.5);
+  --pg-neutral-500: oklch(71% 0.011 293.5);
+  --pg-neutral-600: oklch(63% 0.012 293.5);
+  --pg-neutral-700: oklch(55% 0.013 293.5);
+  --pg-neutral-800: oklch(46.5% 0.013 293.5);
+  --pg-neutral-900: oklch(38% 0.012 293.5);
+  --pg-neutral-950: oklch(28% 0.01 293.5);
+  --pg-neutral-1000: oklch(15% 0.008 293.5);
+}
+
+/* Mint */
+[data-pg-theme="mint"] {
+  --pg-theme-name: "mint";
+
+  --pg-primary-50: oklch(97.5% 0.0174 186.3);
+  --pg-primary-100: oklch(94.5% 0.0327 186.3);
+  --pg-primary-200: oklch(89.5% 0.06 186.3);
+  --pg-primary-300: oklch(84% 0.085 186.3);
+  --pg-primary-400: oklch(78% 0.1025 186.3);
+  --pg-primary-500: oklch(71% 0.109 186.3);
+  --pg-primary-600: oklch(63% 0.1079 186.3);
+  --pg-primary-700: oklch(55% 0.0963 186.3);
+  --pg-primary-800: oklch(46.5% 0.0814 186.3);
+  --pg-primary-900: oklch(38% 0.0666 186.3);
+  --pg-primary-950: oklch(28% 0.0491 186.3);
+
+  --pg-accent-50: oklch(97.5% 0.016 152);
+  --pg-accent-100: oklch(94.5% 0.03 152);
+  --pg-accent-200: oklch(89.5% 0.055 152);
+  --pg-accent-300: oklch(84% 0.078 152);
+  --pg-accent-400: oklch(78% 0.094 152);
+  --pg-accent-500: oklch(71% 0.1 152);
+  --pg-accent-600: oklch(63% 0.099 152);
+  --pg-accent-700: oklch(55% 0.092 152);
+  --pg-accent-800: oklch(46.5% 0.08 152);
+  --pg-accent-900: oklch(38% 0.065 152);
+  --pg-accent-950: oklch(28% 0.048 152);
+
+  --pg-neutral-0: oklch(100% 0 200);
+  --pg-neutral-50: oklch(97.5% 0.002 200);
+  --pg-neutral-100: oklch(94.5% 0.003 200);
+  --pg-neutral-200: oklch(89.5% 0.005 200);
+  --pg-neutral-300: oklch(84% 0.007 200);
+  --pg-neutral-400: oklch(78% 0.009 200);
+  --pg-neutral-500: oklch(71% 0.011 200);
+  --pg-neutral-600: oklch(63% 0.012 200);
+  --pg-neutral-700: oklch(55% 0.013 200);
+  --pg-neutral-800: oklch(46.5% 0.013 200);
+  --pg-neutral-900: oklch(38% 0.012 200);
+  --pg-neutral-950: oklch(28% 0.01 200);
+  --pg-neutral-1000: oklch(15% 0.008 200);
+}
+
+}

@@ -1,0 +1,141 @@
+/**
+ * Modal.
+ *
+ * Styles a native `<dialog>`. Because the element is promoted to the top
+ * layer, it sits above every stacking context in the consumer's app without
+ * Pugna owning a z-index — v1 needed a hand-managed overlay div appended to
+ * <body>, which broke inside any transformed ancestor.
+ */
+
+@layer pugna.components {
+  .pg-modal {
+    --pg-modal-width: 32rem;
+    --pg-modal-gutter: var(--pg-space-6);
+
+    margin: auto;
+    inline-size: min(var(--pg-modal-width), calc(100vw - var(--pg-space-8)));
+    max-block-size: calc(100dvh - var(--pg-space-10));
+    padding: 0;
+    border: 0;
+    border-radius: var(--pg-radius-xl);
+
+    background: var(--pg-surface-raised);
+    color: var(--pg-text-default);
+    box-shadow: var(--pg-shadow-xl);
+
+    /* Enter/exit. `display` and `overlay` need allow-discrete or the element
+       is yanked out of the top layer before the exit transition can run. */
+    opacity: 0;
+    scale: 0.97;
+    translate: 0 0.5rem;
+    transition:
+      opacity var(--pg-duration-base) var(--pg-ease-standard),
+      scale var(--pg-duration-base) var(--pg-ease-emphasized),
+      translate var(--pg-duration-base) var(--pg-ease-emphasized),
+      display var(--pg-duration-base) allow-discrete,
+      overlay var(--pg-duration-base) allow-discrete;
+
+    &[open] {
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+
+    /* Without this the dialog appears already-open on first paint. */
+    @starting-style {
+      &[open] {
+        opacity: 0;
+        scale: 0.97;
+        translate: 0 0.5rem;
+      }
+    }
+
+    &::backdrop {
+      /* ::backdrop inherits from its originating element only in newer
+         engines, so the token carries an explicit fallback rather than
+         collapsing to transparent where it does not. */
+      background: var(--pg-surface-overlay, rgb(0 0 0 / 45%));
+      backdrop-filter: blur(2px);
+      transition:
+        opacity var(--pg-duration-base) var(--pg-ease-standard),
+        display var(--pg-duration-base) allow-discrete,
+        overlay var(--pg-duration-base) allow-discrete;
+      opacity: 0;
+    }
+
+    &[open]::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      &[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+
+  .pg-modal--sm { --pg-modal-width: 24rem; }
+  .pg-modal--lg { --pg-modal-width: 44rem; }
+  .pg-modal--full {
+    --pg-modal-width: calc(100vw - var(--pg-space-8));
+    max-block-size: calc(100dvh - var(--pg-space-8));
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Anatomy. Header and footer hold their size; only the body scrolls, so a
+   * long form never pushes its own confirm button off-screen.
+   * ------------------------------------------------------------------ */
+  .pg-modal__header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pg-space-4);
+    padding: var(--pg-modal-gutter);
+    padding-block-end: var(--pg-space-4);
+    flex-shrink: 0;
+  }
+
+  .pg-modal__title {
+    margin: 0;
+    flex: 1;
+    font-size: var(--pg-text-lg);
+    font-weight: var(--pg-weight-bold);
+    line-height: var(--pg-leading-snug);
+  }
+
+  .pg-modal__description {
+    margin-block-start: var(--pg-space-1);
+    font-size: var(--pg-text-sm);
+    color: var(--pg-text-muted);
+  }
+
+  .pg-modal__body {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline: var(--pg-modal-gutter);
+    padding-block: var(--pg-space-1);
+  }
+
+  .pg-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--pg-space-3);
+    padding: var(--pg-modal-gutter);
+    padding-block-start: var(--pg-space-5);
+    flex-shrink: 0;
+  }
+
+  /* Stack the actions on narrow screens so labels are never truncated. */
+  @media (max-width: 26rem) {
+    .pg-modal__footer {
+      flex-direction: column-reverse;
+
+      .pg-btn {
+        inline-size: 100%;
+      }
+    }
+  }
+}

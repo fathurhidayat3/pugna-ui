@@ -1,0 +1,165 @@
+@use "sass:list";
+
+/**
+ * Semantic tokens — every value here names a JOB, not a colour.
+ *
+ * This is the only layer components are allowed to read. Changing theme or
+ * colour scheme remaps this layer onto different ramp steps; it never means
+ * editing a component.
+ *
+ * The step choices below are not taste. They are the pairings verified by
+ * scripts/build-tokens.mjs, which fails the build if any of them drops under
+ * its WCAG target in any of the five themes.
+ */
+
+/** The intents that get a full interactive treatment. */
+$intents: "primary", "accent", "info", "success", "warning", "danger";
+
+@mixin -intent-tokens($solid, $solid-hover, $solid-active, $on-solid,
+                      $subtle, $subtle-hover, $on-subtle,
+                      $border, $ghost-hover, $text) {
+  @each $intent in $intents {
+    --pg-#{$intent}-solid-bg: var(--pg-#{$intent}-#{$solid});
+    --pg-#{$intent}-solid-bg-hover: var(--pg-#{$intent}-#{$solid-hover});
+    --pg-#{$intent}-solid-bg-active: var(--pg-#{$intent}-#{$solid-active});
+    --pg-#{$intent}-solid-text: var(--pg-neutral-#{$on-solid});
+
+    --pg-#{$intent}-subtle-bg: var(--pg-#{$intent}-#{$subtle});
+    --pg-#{$intent}-subtle-bg-hover: var(--pg-#{$intent}-#{$subtle-hover});
+    --pg-#{$intent}-subtle-text: var(--pg-#{$intent}-#{$on-subtle});
+
+    --pg-#{$intent}-border: var(--pg-#{$intent}-#{$border});
+    --pg-#{$intent}-text: var(--pg-#{$intent}-#{$text});
+
+    /* Ghost and outline fills tint the surface rather than painting it, so a
+       single token works on any background. v1 achieved hover with
+       `opacity: .8`, which was also how it drew `disabled` — the two states
+       were visually identical. */
+    --pg-#{$intent}-ghost-bg-hover: color-mix(
+      in oklab, var(--pg-#{$intent}-#{$ghost-hover}) 12%, transparent
+    );
+    --pg-#{$intent}-ghost-bg-active: color-mix(
+      in oklab, var(--pg-#{$intent}-#{$ghost-hover}) 20%, transparent
+    );
+  }
+}
+
+@mixin light-tokens {
+  color-scheme: light;
+
+  /* Surfaces, from the page backdrop up to floating layers. */
+  --pg-surface-canvas: var(--pg-neutral-50);
+  --pg-surface-default: var(--pg-neutral-0);
+  --pg-surface-subtle: var(--pg-neutral-100);
+  --pg-surface-sunken: var(--pg-neutral-100);
+  --pg-surface-raised: var(--pg-neutral-0);
+  --pg-surface-inverse: var(--pg-neutral-900);
+  --pg-surface-overlay: color-mix(in oklab, var(--pg-neutral-1000) 45%, transparent);
+
+  /* Text. `muted` is verified at 4.5:1, so it is safe for real content, not
+     just decoration. `subtle` is for non-essential text only. */
+  --pg-text-default: var(--pg-neutral-900);
+  --pg-text-muted: var(--pg-neutral-700);
+  --pg-text-subtle: var(--pg-neutral-600);
+  --pg-text-inverse: var(--pg-neutral-0);
+
+  /* Borders. Only `strong` and `focus` carry meaning and owe 3:1; `subtle`
+     and `default` are decorative and deliberately lighter. */
+  --pg-border-subtle: var(--pg-neutral-200);
+  --pg-border-default: var(--pg-neutral-300);
+  --pg-border-strong: var(--pg-neutral-600);
+  --pg-border-focus: var(--pg-primary-700);
+
+  @include -intent-tokens(
+    $solid: 700, $solid-hover: 800, $solid-active: 900, $on-solid: 0,
+    $subtle: 100, $subtle-hover: 200, $on-subtle: 900,
+    $border: 600, $ghost-hover: 700, $text: 800
+  );
+
+  /* Elevation: layered and tinted with the theme's own neutral rather than
+     pure black. A tinted shadow is what makes a soft UI read as considered
+     instead of dirty. */
+  --pg-shadow-color: var(--pg-neutral-800);
+  --pg-shadow-xs: 0 1px 2px color-mix(in oklab, var(--pg-shadow-color) 6%, transparent);
+  --pg-shadow-sm:
+    0 1px 2px color-mix(in oklab, var(--pg-shadow-color) 6%, transparent),
+    0 2px 6px color-mix(in oklab, var(--pg-shadow-color) 6%, transparent);
+  --pg-shadow-md:
+    0 2px 4px color-mix(in oklab, var(--pg-shadow-color) 5%, transparent),
+    0 6px 14px color-mix(in oklab, var(--pg-shadow-color) 8%, transparent);
+  --pg-shadow-lg:
+    0 4px 8px color-mix(in oklab, var(--pg-shadow-color) 5%, transparent),
+    0 12px 28px color-mix(in oklab, var(--pg-shadow-color) 10%, transparent);
+  --pg-shadow-xl:
+    0 8px 16px color-mix(in oklab, var(--pg-shadow-color) 6%, transparent),
+    0 24px 48px color-mix(in oklab, var(--pg-shadow-color) 12%, transparent);
+}
+
+@mixin dark-tokens {
+  color-scheme: dark;
+
+  /* Dark surfaces step UP in lightness as they come forward, which is how
+     depth reads without light. Shadows alone do not work on dark. */
+  --pg-surface-canvas: var(--pg-neutral-1000);
+  --pg-surface-default: var(--pg-neutral-950);
+  --pg-surface-subtle: var(--pg-neutral-900);
+  --pg-surface-sunken: var(--pg-neutral-1000);
+  --pg-surface-raised: var(--pg-neutral-900);
+  --pg-surface-inverse: var(--pg-neutral-100);
+  --pg-surface-overlay: color-mix(in oklab, var(--pg-neutral-1000) 65%, transparent);
+
+  --pg-text-default: var(--pg-neutral-200);
+  --pg-text-muted: var(--pg-neutral-400);
+  --pg-text-subtle: var(--pg-neutral-500);
+  --pg-text-inverse: var(--pg-neutral-1000);
+
+  --pg-border-subtle: var(--pg-neutral-800);
+  --pg-border-default: var(--pg-neutral-700);
+  --pg-border-strong: var(--pg-neutral-500);
+  --pg-border-focus: var(--pg-primary-400);
+
+  /* The ramp is walked from the other end: fills come from the bright steps
+     and take dark text, which is the inverse of the light scheme. */
+  @include -intent-tokens(
+    $solid: 400, $solid-hover: 300, $solid-active: 200, $on-solid: 1000,
+    $subtle: 900, $subtle-hover: 800, $on-subtle: 200,
+    $border: 600, $ghost-hover: 400, $text: 300
+  );
+
+  /* Shadows stay, but shallow: on dark they read as haze, and the surface
+     lightness steps above are doing the real work. */
+  --pg-shadow-color: var(--pg-neutral-1000);
+  --pg-shadow-xs: 0 1px 2px color-mix(in oklab, var(--pg-shadow-color) 30%, transparent);
+  --pg-shadow-sm: 0 2px 6px color-mix(in oklab, var(--pg-shadow-color) 35%, transparent);
+  --pg-shadow-md: 0 6px 14px color-mix(in oklab, var(--pg-shadow-color) 40%, transparent);
+  --pg-shadow-lg: 0 12px 28px color-mix(in oklab, var(--pg-shadow-color) 45%, transparent);
+  --pg-shadow-xl: 0 24px 48px color-mix(in oklab, var(--pg-shadow-color) 50%, transparent);
+}
+
+/**
+ * Scheme resolution.
+ *
+ * Order matters: the OS preference applies only when the consumer has not
+ * pinned a scheme, and an explicit [data-pg-scheme] always wins. Because both
+ * are plain selectors on the same tokens, a subtree can run a different scheme
+ * from the page — a dark sidebar on a light app costs one attribute.
+ */
+@layer pugna.tokens {
+  :root {
+    @include light-tokens;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-pg-scheme="light"]) {
+      @include dark-tokens;
+    }
+  }
+
+  [data-pg-scheme="dark"] {
+    @include dark-tokens;
+  }
+
+  [data-pg-scheme="light"] {
+    @include light-tokens;
+  }
+}

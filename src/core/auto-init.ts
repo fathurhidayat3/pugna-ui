@@ -1,0 +1,85 @@
+import { Bindings, assertBrowser, type Behavior } from "./internal/bindings.js";
+import { Modal } from "./modal.js";
+
+/**
+ * Attaches Behaviors declaratively, for consumers with no build step and no
+ * component lifecycle — the plain-HTML and server-rendered-template case.
+ *
+ * Applications built on a framework should attach explicitly instead, so that
+ * detach lines up with component unmount.
+ *
+ *   <button data-pg-modal="#confirm">Delete</button>
+ *   <dialog class="pg-modal" id="confirm"> ... </dialog>
+ */
+
+/**
+ * Dialog -> its attached Modal. Triggers must open through the Behavior rather
+ * than calling showModal() themselves, or the scroll lock and events are
+ * skipped and the two paths drift apart.
+ */
+const attached = new WeakMap<HTMLDialogElement, Modal>();
+
+export interface AutoInitResult {
+  behaviors: Behavior[];
+  detach(): void;
+}
+
+export function autoInit(scope?: ParentNode): AutoInitResult {
+  // Deliberately not a default parameter: `scope = document` would be
+  // evaluated before the function body and throw a bare ReferenceError during
+  // server rendering, before the guard below could explain what went wrong.
+  assertBrowser("autoInit");
+  const root: ParentNode = scope ?? document;
+
+  const bindings = new Bindings();
+  const behaviors: Behavior[] = [];
+
+  for (const dialog of root.querySelectorAll<HTMLDialogElement>("dialog.pg-modal")) {
+    // Scanning twice must not double-bind; this is what makes autoInit safe to
+    // call again after markup is injected.
+    if (attached.has(dialog)) continue;
+
+    const modal = Modal.attach(dialog, {
+      closeOnEscape: dialog.dataset.pgCloseOnEscape !== "false",
+      closeOnBackdrop: dialog.dataset.pgCloseOnBackdrop !== "false",
+    });
+    attached.set(dialog, modal);
+    behaviors.push(modal);
+    bindings.add(() => {
+      modal.detach();
+      attached.delete(dialog);
+    });
+  }
+
+  // Delegated, so triggers added to the DOM later still work without rescanning.
+  bindings.on<ParentNode & EventTarget, MouseEvent>(
+    root as ParentNode & EventTarget,
+    "click",
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const trigger = target.closest<HTMLElement>("[data-pg-modal]");
+      if (!trigger) return;
+
+      const selector = trigger.dataset.pgModal;
+      if (!selector) return;
+
+      const dialog = document.querySelector<HTMLDialogElement>(selector);
+      if (!(dialog instanceof HTMLDialogElement)) {
+        console.warn(`Pugna: no <dialog> matches "${selector}".`);
+        return;
+      }
+      event.preventDefault();
+      // Go through the Behavior so the scroll lock and events happen; fall back
+      // only if this dialog was never scanned.
+      const modal = attached.get(dialog);
+      if (modal) modal.open();
+      else dialog.showModal();
+    }
+  );
+
+  return {
+    behaviors,
+    detach: () => bindings.destroy(),
+  };
+}

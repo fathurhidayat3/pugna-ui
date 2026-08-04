@@ -1,0 +1,17 @@
+/**
+ * Pugna behaviors.
+ *
+ * Framework-free interaction logic that attaches to DOM the consumer already
+ * owns. Nothing in this module touches `document` at import time, so importing
+ * it during server rendering is safe — see docs/adr/0001.
+ */
+
+export { Modal } from "./modal.js";
+export type { ModalOptions, ModalCloseReason } from "./modal.js";
+
+export { autoInit } from "./auto-init.js";
+export type { AutoInitResult } from "./auto-init.js";
+
+export type { Behavior } from "./internal/bindings.js";
+
+export const version = "2.0.0-alpha.0";

@@ -1,0 +1,184 @@
+@use "sass:map";
+
+/**
+ * Primitive tokens — raw values with no meaning attached.
+ *
+ * Nothing in here knows what it is for. `_semantic.scss` assigns the jobs, and
+ * components read only from that layer. Consumers may read primitives, but
+ * building against them means opting out of theming and dark mode.
+ */
+
+/* ------------------------------------------------------------------ *
+ * Breakpoints
+ *
+ * Sass variables, not custom properties: media query conditions cannot read
+ * custom properties. These are the one deliberately build-time part of the
+ * token system. Components prefer container queries — a card in a dashboard
+ * grid must respond to its own width, not the viewport's.
+ * ------------------------------------------------------------------ */
+
+$breakpoints: (
+  "sm": 40rem,   // 640px
+  "md": 48rem,   // 768px
+  "lg": 64rem,   // 1024px
+  "xl": 80rem,   // 1280px
+  "2xl": 96rem,  // 1536px
+);
+
+@mixin from($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin until($name) {
+  @media (max-width: (map.get($breakpoints, $name) - 0.0625rem)) {
+    @content;
+  }
+}
+
+/** Container queries, for components that must size to their own box. */
+$containers: (
+  "xs": 20rem,
+  "sm": 30rem,
+  "md": 45rem,
+  "lg": 60rem,
+);
+
+@mixin container-from($name) {
+  @container (min-width: #{map.get($containers, $name)}) {
+    @content;
+  }
+}
+
+@layer pugna.tokens {
+:root {
+  /* ---------------------------------------------------------------- *
+   * Space — 4px base grid, in rem so it respects user font settings.
+   * v1 used arbitrary values (4px 7px, 7px 10px, 10px 15px); these replace them.
+   * ---------------------------------------------------------------- */
+  --pg-space-0: 0;
+  --pg-space-px: 0.0625rem;
+  --pg-space-1: 0.25rem;
+  --pg-space-2: 0.5rem;
+  --pg-space-3: 0.75rem;
+  --pg-space-4: 1rem;
+  --pg-space-5: 1.25rem;
+  --pg-space-6: 1.5rem;
+  --pg-space-8: 2rem;
+  --pg-space-10: 2.5rem;
+  --pg-space-12: 3rem;
+  --pg-space-16: 4rem;
+  --pg-space-20: 5rem;
+  --pg-space-24: 6rem;
+
+  /* ---------------------------------------------------------------- *
+   * Density
+   *
+   * A scalar applied to control padding and height only. It never touches
+   * colour, radius, or type, so a compact admin table still looks like Pugna.
+   * Set --pg-density on any subtree to make just that region compact.
+   * ---------------------------------------------------------------- */
+  --pg-density: 1;
+  --pg-control-height-sm: calc(1.75rem * var(--pg-density));
+  --pg-control-height-md: calc(2.25rem * var(--pg-density));
+  --pg-control-height-lg: calc(2.75rem * var(--pg-density));
+  --pg-control-padding-x-sm: calc(var(--pg-space-2) * var(--pg-density));
+  --pg-control-padding-x-md: calc(var(--pg-space-3) * var(--pg-density));
+  --pg-control-padding-x-lg: calc(var(--pg-space-5) * var(--pg-density));
+
+  /* ---------------------------------------------------------------- *
+   * Typography
+   *
+   * Sizes are pixel-clean rather than a strict geometric ratio: at 12-14px a
+   * 1.2 ratio lands on fractional pixels and small UI text renders muddy. The
+   * effective ratio widens from ~1.125 in the body range to ~1.25 at display
+   * sizes, which is what actually reads well in dense interfaces.
+   * ---------------------------------------------------------------- */
+  --pg-font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pg-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --pg-text-xs: 0.75rem;
+  --pg-text-sm: 0.875rem;
+  --pg-text-md: 1rem;
+  --pg-text-lg: 1.125rem;
+  --pg-text-xl: 1.25rem;
+  --pg-text-2xl: 1.5rem;
+  --pg-text-3xl: 1.875rem;
+  --pg-text-4xl: 2.25rem;
+  --pg-text-5xl: 3rem;
+
+  --pg-leading-tight: 1.2;
+  --pg-leading-snug: 1.35;
+  --pg-leading-normal: 1.5;
+  --pg-leading-relaxed: 1.7;
+
+  --pg-tracking-tight: -0.015em;
+  --pg-tracking-normal: 0;
+  --pg-tracking-wide: 0.02em;
+  --pg-tracking-wider: 0.08em; /* the uppercase section labels in the sidebar */
+
+  --pg-weight-normal: 400;
+  --pg-weight-medium: 500;
+  --pg-weight-semibold: 600;
+  --pg-weight-bold: 700;
+
+  /* ---------------------------------------------------------------- *
+   * Radius — v1 mixed 2px, 3px, 4px and 50% ad hoc. Nudged up overall:
+   * softer corners carry the friendly character the design is built on.
+   * ---------------------------------------------------------------- */
+  --pg-radius-xs: 0.25rem;
+  --pg-radius-sm: 0.375rem;
+  --pg-radius-md: 0.5rem;
+  --pg-radius-lg: 0.75rem;
+  --pg-radius-xl: 1rem;
+  --pg-radius-2xl: 1.5rem;
+  --pg-radius-full: 9999px;
+
+  /* ---------------------------------------------------------------- *
+   * Motion
+   *
+   * v1 had one 0.5s ripple and no reduced-motion handling. Durations are
+   * zeroed wholesale below when the user asks for reduced motion, so no
+   * component has to remember to check.
+   * ---------------------------------------------------------------- */
+  --pg-duration-instant: 0ms;
+  --pg-duration-fast: 120ms;
+  --pg-duration-base: 180ms;
+  --pg-duration-slow: 260ms;
+  --pg-duration-slower: 400ms;
+
+  --pg-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --pg-ease-out: cubic-bezier(0, 0, 0, 1);
+  --pg-ease-in: cubic-bezier(0.3, 0, 1, 1);
+  --pg-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.2);
+
+  /* ---------------------------------------------------------------- *
+   * Layering — named so nobody writes z-index: 9999 again.
+   * ---------------------------------------------------------------- */
+  --pg-z-base: 0;
+  --pg-z-raised: 10;
+  --pg-z-sticky: 100;
+  --pg-z-drawer: 200;
+  --pg-z-overlay: 300;
+  --pg-z-modal: 400;
+  --pg-z-popover: 500;
+  --pg-z-toast: 600;
+  --pg-z-tooltip: 700;
+
+  /* Focus ring geometry; the colour is semantic. */
+  --pg-focus-ring-width: 2px;
+  --pg-focus-ring-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pg-duration-fast: 0ms;
+    --pg-duration-base: 0ms;
+    --pg-duration-slow: 0ms;
+    --pg-duration-slower: 0ms;
+  }
+}
+} // @layer pugna.tokens

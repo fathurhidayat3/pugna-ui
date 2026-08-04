@@ -1,0 +1,11 @@
+/**
+ * Layer order, declared once and before anything else is emitted.
+ *
+ * This lives in its own partial because Sass requires every `@use` to precede
+ * any rule, while CSS requires the layer order statement to precede any
+ * layered rule. Loading it first satisfies both.
+ *
+ * Consumer CSS written outside a layer beats every layer here regardless of
+ * specificity, which is how Pugna is overridden without !important.
+ */
+@layer pugna.tokens, pugna.base, pugna.components, pugna.utilities;
