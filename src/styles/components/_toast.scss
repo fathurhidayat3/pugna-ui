@@ -1,0 +1,122 @@
+/**
+ * Toast — transient notifications stacked in a corner.
+ *
+ * The region is fixed to the viewport but must not swallow clicks across the
+ * whole screen, so it disables pointer events and each toast re-enables them.
+ * A full-screen invisible overlay eating clicks is a common and very confusing
+ * bug in hand-rolled toast stacks.
+ */
+
+@layer pugna.components {
+  .pg-toast-region {
+    position: fixed;
+    z-index: var(--pg-z-toast);
+    inset-block-end: var(--pg-space-4);
+    inset-inline-end: var(--pg-space-4);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--pg-space-3);
+
+    inline-size: min(22rem, calc(100vw - var(--pg-space-8)));
+    max-block-size: 100dvh;
+
+    pointer-events: none;
+  }
+
+  .pg-toast-region--start {
+    inset-inline: var(--pg-space-4) auto;
+  }
+  .pg-toast-region--top {
+    inset-block: var(--pg-space-4) auto;
+    /* Newest on top reads better when the stack grows downwards. */
+    flex-direction: column-reverse;
+  }
+  .pg-toast-region--center {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+
+  .pg-toast {
+    --pg-toast-accent: var(--pg-border-strong);
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pg-space-3);
+
+    padding: var(--pg-space-4);
+    border: 1px solid var(--pg-border-subtle);
+    border-inline-start: 3px solid var(--pg-toast-accent);
+    border-radius: var(--pg-radius-md);
+
+    background: var(--pg-surface-raised);
+    color: var(--pg-text-default);
+    box-shadow: var(--pg-shadow-lg);
+    font-size: var(--pg-text-sm);
+
+    pointer-events: auto;
+
+    /* Enter. `@starting-style` gives the pre-insertion frame, so a toast added
+       to the DOM animates in without the Behavior forcing a reflow. */
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transition:
+      opacity var(--pg-duration-base) var(--pg-ease-standard),
+      translate var(--pg-duration-base) var(--pg-ease-emphasized),
+      scale var(--pg-duration-base) var(--pg-ease-standard);
+  }
+
+  @starting-style {
+    .pg-toast {
+      opacity: 0;
+      translate: 0 var(--pg-space-4);
+      scale: 0.98;
+    }
+  }
+
+  /* Exit, driven by the Behavior. The Behavior also removes the node on a
+     timeout, so a zeroed transition here cannot strand it in the DOM. */
+  .pg-toast[data-pg-leaving] {
+    opacity: 0;
+    translate: 0 var(--pg-space-2);
+    scale: 0.98;
+  }
+
+  .pg-toast__icon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex-shrink: 0;
+    color: var(--pg-toast-accent);
+    margin-block-start: 0.05em;
+  }
+
+  .pg-toast__content {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .pg-toast__title {
+    margin: 0;
+    font-size: var(--pg-text-sm);
+    font-weight: var(--pg-weight-bold);
+  }
+
+  .pg-toast__message {
+    margin: var(--pg-space-1) 0 0;
+    color: var(--pg-text-muted);
+    text-wrap: pretty;
+  }
+
+  .pg-toast__actions {
+    display: flex;
+    gap: var(--pg-space-2);
+    margin-block-start: var(--pg-space-3);
+  }
+
+  @each $intent in "info", "success", "warning", "danger", "primary" {
+    .pg-toast--#{$intent} {
+      --pg-toast-accent: var(--pg-#{$intent}-border);
+    }
+  }
+}

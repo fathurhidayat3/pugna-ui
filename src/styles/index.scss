@@ -15,6 +15,7 @@
 @use "base/typography";
 
 @use "components/alert";
+@use "components/accordion";
 @use "components/badge";
 @use "components/button";
 @use "components/card";
@@ -25,7 +26,9 @@
 @use "components/list";
 @use "components/menu";
 @use "components/modal";
+@use "components/drawer";
 @use "components/nav";
 @use "components/table";
 @use "components/tabs";
+@use "components/toast";
 @use "components/tooltip";

@@ -174,3 +174,49 @@ describe("arrow", () => {
     expect(computePosition(centreTrigger(), panel(), {}).arrow).toBe(0);
   });
 });
+
+describe("measuring the floating element", () => {
+  /**
+   * Regression: these elements animate in with a scale, and
+   * getBoundingClientRect reports the SCALED box. Positioning from that put an
+   * end-aligned menu several pixels off its trigger until the animation
+   * finished. Layout size must win over the visual rect.
+   */
+  function scaledPanel(layout: { width: number; height: number }, scale: number) {
+    const el = elementAt({
+      x: 0,
+      y: 0,
+      width: layout.width * scale,
+      height: layout.height * scale,
+    });
+    Object.defineProperty(el, "offsetWidth", { value: layout.width, configurable: true });
+    Object.defineProperty(el, "offsetHeight", { value: layout.height, configurable: true });
+    return el;
+  }
+
+  it("aligns to the trailing edge using layout size, not the scaled rect", () => {
+    const trigger = centreTrigger(); // x 450, width 100 -> right edge 550
+    const floating = scaledPanel({ width: 200, height: 100 }, 0.97);
+
+    const result = computePosition(trigger, floating, { placement: "bottom-end" });
+
+    // right edge (550) minus the true width (200), not the scaled 194.
+    expect(result.x).toBe(350);
+  });
+
+  it("centres using layout size", () => {
+    const trigger = centreTrigger(); // centre x = 500
+    const floating = scaledPanel({ width: 200, height: 100 }, 0.9);
+
+    const result = computePosition(trigger, floating, { placement: "bottom" });
+
+    expect(result.x).toBe(400); // 500 - 200/2
+  });
+
+  it("falls back to the rect when layout size is unavailable", () => {
+    const trigger = centreTrigger();
+    const floating = panel(); // no offsetWidth/offsetHeight defined -> 0
+    const result = computePosition(trigger, floating, { placement: "bottom-end" });
+    expect(result.x).toBe(350); // 550 - 200
+  });
+});

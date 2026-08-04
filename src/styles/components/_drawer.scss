@@ -1,0 +1,107 @@
+/**
+ * Drawer — a panel that slides in from an edge.
+ *
+ * Deliberately not a new Behavior. A drawer is a modal that enters from the
+ * side: same `<dialog>`, same focus containment, same scroll lock, same close
+ * negotiation. Only the geometry differs, so this is styles plus the existing
+ * Modal.
+ *
+ *   <dialog class="pg-modal pg-drawer pg-drawer--end"> … </dialog>
+ *   Modal.attach(el)
+ *
+ * `flex-direction` stays in the base rule for the same reason it does on the
+ * modal: it is not animatable, so declaring it under [open] would snap the
+ * layout back on the first frame of the exit. See tests/discrete-transitions.
+ */
+
+@layer pugna.components {
+  .pg-drawer {
+    --pg-drawer-size: 22rem;
+
+    /* Override the modal's centred box: a drawer owns one edge. */
+    margin: 0;
+    max-block-size: 100dvh;
+    border-radius: 0;
+    inline-size: min(var(--pg-drawer-size), calc(100vw - var(--pg-space-10)));
+
+    /* The modal's entry animation is a scale from centre, which reads wrong
+       for something arriving from an edge. */
+    scale: 1;
+    translate: 0 0;
+  }
+
+  /* Inline end — the common case for filters and detail panels. */
+  .pg-drawer--end {
+    margin-inline-start: auto;
+    block-size: 100dvh;
+    translate: 100% 0;
+
+    &[open] {
+      translate: 0 0;
+    }
+
+    @starting-style {
+      &[open] {
+        translate: 100% 0;
+      }
+    }
+  }
+
+  .pg-drawer--start {
+    margin-inline-end: auto;
+    block-size: 100dvh;
+    translate: -100% 0;
+
+    &[open] {
+      translate: 0 0;
+    }
+
+    @starting-style {
+      &[open] {
+        translate: -100% 0;
+      }
+    }
+  }
+
+  .pg-drawer--bottom {
+    margin-block-start: auto;
+    inline-size: 100vw;
+    max-inline-size: 100vw;
+    block-size: auto;
+    max-block-size: min(90dvh, 40rem);
+    border-start-start-radius: var(--pg-radius-xl);
+    border-start-end-radius: var(--pg-radius-xl);
+    translate: 0 100%;
+
+    &[open] {
+      translate: 0 0;
+    }
+
+    @starting-style {
+      &[open] {
+        translate: 0 100%;
+      }
+    }
+  }
+
+  /* A grab handle reads as "this can be dismissed" on touch. */
+  .pg-drawer__handle {
+    inline-size: 2.25rem;
+    block-size: 0.25rem;
+    margin: var(--pg-space-3) auto 0;
+    border-radius: var(--pg-radius-full);
+    background: var(--pg-border-default);
+    flex-shrink: 0;
+  }
+
+  /* On narrow screens a side drawer is better as a sheet — a panel taking most
+     of the width leaves too little context to be worth the side entry. */
+  @media (max-width: 30rem) {
+    .pg-drawer--end,
+    .pg-drawer--start {
+      --pg-drawer-size: 100vw;
+      inline-size: 100vw;
+      max-inline-size: 100vw;
+    }
+  }
+}

@@ -18,6 +18,9 @@ export type { TooltipOptions } from "./tooltip.js";
 export type { Placement, Side, Alignment } from "./internal/position.js";
 export { computePosition } from "./internal/position.js";
 
+export { Toaster } from "./toaster.js";
+export type { ToasterOptions, ToastOptions, ToastHandle } from "./toaster.js";
+
 export { Tabs } from "./tabs.js";
 export type { TabsOptions } from "./tabs.js";
 

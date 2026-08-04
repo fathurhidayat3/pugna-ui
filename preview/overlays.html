@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pugna v2 — overlays</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <style>
+    body { padding: var(--pg-space-8); max-inline-size: 60rem; margin-inline: auto; }
+    section { margin-block-end: var(--pg-space-8); }
+    h2 { font-size: var(--pg-text-lg); margin-block-end: var(--pg-space-3); }
+    .row { display: flex; gap: var(--pg-space-3); flex-wrap: wrap; align-items: center; }
+    .panel { padding: var(--pg-space-4); border: 1px solid var(--pg-border-subtle); border-radius: var(--pg-radius-md); }
+  </style>
+</head>
+<body>
+  <h1>Overlays</h1>
+
+  <section>
+    <h2>Menu</h2>
+    <div class="panel row">
+      <button class="pg-btn" data-pg-menu="#m1">Actions</button>
+      <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-menu="#m2" data-pg-placement="bottom-end">Aligned end</button>
+      <small id="menu-log"></small>
+    </div>
+
+    <div class="pg-menu" id="m1" role="menu">
+      <p class="pg-menu__label">Invoice</p>
+      <button class="pg-menu__item" role="menuitem" data-pg-value="rename">Rename<span class="pg-menu__trailing">⌘R</span></button>
+      <button class="pg-menu__item" role="menuitem" data-pg-value="duplicate">Duplicate</button>
+      <button class="pg-menu__item" role="menuitem" data-pg-value="archive">Archive</button>
+      <hr class="pg-menu__separator">
+      <button class="pg-menu__item" role="menuitem" data-pg-intent="danger" data-pg-value="delete">Delete</button>
+    </div>
+
+    <div class="pg-menu" id="m2" role="menu">
+      <button class="pg-menu__item" role="menuitem">Export CSV</button>
+      <button class="pg-menu__item" role="menuitem">Export PDF</button>
+      <button class="pg-menu__item" role="menuitem" aria-disabled="true">Export XLSX</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tooltip</h2>
+    <div class="panel row">
+      <button class="pg-btn pg-btn--icon pg-btn--ghost pg-btn--neutral" aria-label="Delete" data-pg-tooltip="#t1">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+      </button>
+      <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-tooltip="#t2" data-pg-placement="right">Placed right</button>
+    </div>
+    <div class="pg-tooltip" id="t1" role="tooltip">Delete this invoice</div>
+    <div class="pg-tooltip" id="t2" role="tooltip">Flips to the other side when there is no room</div>
+  </section>
+
+  <section>
+    <h2>Toast</h2>
+    <div class="panel row">
+      <button class="pg-btn" id="toast-info">Show toast</button>
+      <button class="pg-btn pg-btn--outline pg-btn--neutral" id="toast-sticky">Sticky toast</button>
+      <button class="pg-btn pg-btn--ghost pg-btn--neutral" id="toast-many">Show 6 (limit 4)</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Drawer</h2>
+    <div class="panel row">
+      <button class="pg-btn" data-pg-modal="#d1">Open drawer</button>
+    </div>
+    <dialog class="pg-modal pg-drawer pg-drawer--end" id="d1" aria-labelledby="d1-title">
+      <div class="pg-modal__header">
+        <h2 class="pg-modal__title" id="d1-title">Filters</h2>
+        <button class="pg-btn pg-btn--icon pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal" aria-label="Close">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="pg-modal__body">
+        <p>Same <code>&lt;dialog&gt;</code> and the same Modal behavior as a centred modal — only the geometry differs.</p>
+      </div>
+      <div class="pg-modal__footer">
+        <button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal">Reset</button>
+        <button class="pg-btn" data-pg-dismiss="modal">Apply</button>
+      </div>
+    </dialog>
+  </section>
+
+  <section>
+    <h2>Accordion</h2>
+    <div class="pg-accordion">
+      <details class="pg-accordion__item" name="faq">
+        <summary class="pg-accordion__trigger">Does this need JavaScript?
+          <svg class="pg-accordion__chevron" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+        </summary>
+        <div class="pg-accordion__panel">No. Native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>, so keyboard support and the expanded state are the platform's.</div>
+      </details>
+      <details class="pg-accordion__item" name="faq">
+        <summary class="pg-accordion__trigger">Why is only one open at a time?
+          <svg class="pg-accordion__chevron" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+        </summary>
+        <div class="pg-accordion__panel">The shared <code>name</code> attribute makes it exclusive — also native.</div>
+      </details>
+    </div>
+  </section>
+
+  <div class="pg-toast-region" id="toasts" role="region" aria-live="polite" aria-label="Notifications"></div>
+
+  <script type="module">
+    import { autoInit, Toaster } from "../dist/pugna.js";
+    autoInit();
+
+    const log = document.getElementById("menu-log");
+    document.addEventListener("pg:menu:select", (e) =>
+      log.textContent = `selected: ${e.detail.value ?? e.detail.item.textContent.trim()}`);
+
+    const toaster = Toaster.attach(document.getElementById("toasts"), { duration: 4000, limit: 4 });
+    let n = 0;
+
+    function build(title, message, intent) {
+      const el = document.createElement("div");
+      el.className = `pg-toast pg-toast--${intent}`;
+      el.innerHTML = `
+        <div class="pg-toast__content">
+          <p class="pg-toast__title"></p>
+          <p class="pg-toast__message"></p>
+        </div>
+        <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+                data-pg-dismiss="toast" aria-label="Dismiss">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>`;
+      el.querySelector(".pg-toast__title").textContent = title;
+      el.querySelector(".pg-toast__message").textContent = message;
+      return el;
+    }
+
+    document.getElementById("toast-info").addEventListener("click", () =>
+      toaster.show(build(`Invoice #${++n} saved`, "Hover to pause the timer.", "success")));
+    document.getElementById("toast-sticky").addEventListener("click", () =>
+      toaster.show(build("Needs attention", "This one stays until dismissed.", "warning"), { duration: 0 }));
+    document.getElementById("toast-many").addEventListener("click", () => {
+      for (let i = 0; i < 6; i++) toaster.show(build(`Batch ${i + 1}`, "Oldest are trimmed first.", "info"), { duration: 0 });
+    });
+
+    window.__toaster = toaster;
+  </script>
+</body>
+</html>

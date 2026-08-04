@@ -123,10 +123,28 @@ export function computePosition(
     arrowSize = 0,
   } = options;
 
+  // The reference is measured visually: where it actually appears is where the
+  // floating element must point, transforms included.
   const referenceRect = reference.getBoundingClientRect();
-  // Measured, not assumed: the caller must have made the element visible first.
+
+  /**
+   * The floating element is measured by LAYOUT size, not by its rect.
+   *
+   * getBoundingClientRect includes transforms, and these elements animate in
+   * with a scale. Measuring mid-animation returned a box ~3% too small, which
+   * fed a wrong width into end-alignment, flip decisions, shift clamping and
+   * the arrow offset — so a menu aligned to its trigger's trailing edge landed
+   * several pixels off and settled into place as the animation finished.
+   * offsetWidth/offsetHeight are unaffected by transforms.
+   *
+   * They are zero for a non-rendered or non-HTML element, where the rect is the
+   * only thing left to go on.
+   */
   const floatingRect = floating.getBoundingClientRect();
-  const size = { width: floatingRect.width, height: floatingRect.height };
+  const size = {
+    width: floating.offsetWidth || floatingRect.width,
+    height: floating.offsetHeight || floatingRect.height,
+  };
   const viewport = {
     width: document.documentElement.clientWidth,
     height: document.documentElement.clientHeight,

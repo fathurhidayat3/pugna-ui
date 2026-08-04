@@ -1,0 +1,119 @@
+/**
+ * Accordion.
+ *
+ * Native `<details>` and `<summary>`, so open/close, keyboard operation, the
+ * expanded state exposed to assistive technology, and in-page find all come
+ * from the platform. There is no Behavior for this component at all.
+ *
+ * Exclusive accordions — only one panel open at a time — use the `name`
+ * attribute shared across the group, which is also native.
+ *
+ *   <div class="pg-accordion">
+ *     <details class="pg-accordion__item" name="faq">
+ *       <summary class="pg-accordion__trigger">Question</summary>
+ *       <div class="pg-accordion__panel">Answer</div>
+ *     </details>
+ *   </div>
+ */
+
+@layer pugna.components {
+  .pg-accordion {
+    border: 1px solid var(--pg-border-subtle);
+    border-radius: var(--pg-radius-md);
+    overflow: hidden;
+  }
+
+  .pg-accordion__item + .pg-accordion__item {
+    border-block-start: 1px solid var(--pg-border-subtle);
+  }
+
+  .pg-accordion__trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-3);
+
+    padding: var(--pg-space-4);
+    cursor: pointer;
+    user-select: none;
+
+    font-size: var(--pg-text-sm);
+    font-weight: var(--pg-weight-semibold);
+    color: var(--pg-text-default);
+
+    /* Removes the UA disclosure triangle in every engine; the chevron below
+       replaces it so the marker can be placed and rotated. */
+    list-style: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--pg-primary-ghost-bg-hover);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  .pg-accordion__chevron {
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin-inline-start: auto;
+    flex-shrink: 0;
+    color: var(--pg-text-subtle);
+    transition: rotate var(--pg-duration-fast) var(--pg-ease-standard);
+  }
+
+  .pg-accordion__item[open] > .pg-accordion__trigger .pg-accordion__chevron {
+    rotate: 90deg;
+  }
+
+  .pg-accordion__panel {
+    padding: 0 var(--pg-space-4) var(--pg-space-4);
+    font-size: var(--pg-text-sm);
+    color: var(--pg-text-muted);
+    line-height: var(--pg-leading-normal);
+  }
+
+  /**
+   * Height animation, as a progressive enhancement.
+   *
+   * Animating to `auto` needs `interpolate-size`, and reaching the panel while
+   * it is still laid out needs `::details-content`. Where either is missing the
+   * accordion simply opens instantly — which is correct behaviour, not a
+   * broken state, so this is not worth a JavaScript fallback that measures
+   * heights and fights the platform.
+   */
+  @supports (interpolate-size: allow-keywords) and (selector(details::details-content)) {
+    .pg-accordion__item::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size var(--pg-duration-base) var(--pg-ease-standard),
+        content-visibility var(--pg-duration-base) allow-discrete;
+    }
+
+    .pg-accordion__item[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  /* Standalone items, outside a bordered group. */
+  .pg-accordion--flush {
+    border: 0;
+    border-radius: 0;
+
+    .pg-accordion__item {
+      border-block-end: 1px solid var(--pg-border-subtle);
+    }
+
+    .pg-accordion__trigger {
+      padding-inline: 0;
+    }
+
+    .pg-accordion__panel {
+      padding-inline: 0;
+    }
+  }
+}
