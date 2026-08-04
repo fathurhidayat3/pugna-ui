@@ -110,8 +110,17 @@ the build runs as a single Node process instead.
 
 ## Browser support
 
-Modern evergreen browsers. The floor is `color-mix()` and `@layer`, both
-available everywhere since 2023.
+Modern evergreen browsers. The floor is set by three platform features:
+
+| Feature | Used for | Available since |
+| --- | --- | --- |
+| `@layer` | Letting your CSS override Pugna without `!important` | 2022 |
+| `color-mix()` | Every hover, ghost fill, and tinted shadow | 2023 |
+| Popover API | Menu and tooltip: top layer, light dismiss, Escape | 2024 |
+
+Menu and tooltip degrade to a `z-index`-positioned fallback where the popover
+API is missing, but they are no longer guaranteed to escape an ancestor's
+`overflow: hidden` there. Everything else is unaffected.
 
 ## License
 
