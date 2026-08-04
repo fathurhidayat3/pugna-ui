@@ -1,6 +1,7 @@
 import { Bindings, assertBrowser, type Behavior } from "./internal/bindings.js";
 import { Modal } from "./modal.js";
 import { PasswordToggle } from "./password-toggle.js";
+import { Dismissible } from "./dismissible.js";
 
 /**
  * Attaches Behaviors declaratively, for consumers with no build step and no
@@ -50,6 +51,17 @@ export function autoInit(scope?: ParentNode): AutoInitResult {
     bindings.add(() => {
       modal.detach();
       attached.delete(dialog);
+    });
+  }
+
+  for (const alert of root.querySelectorAll<HTMLElement>(".pg-alert--dismissible")) {
+    if (attachedToggles.has(alert)) continue;
+    const dismissible = Dismissible.attach(alert);
+    attachedToggles.add(alert);
+    behaviors.push(dismissible);
+    bindings.add(() => {
+      dismissible.detach();
+      attachedToggles.delete(alert);
     });
   }
 

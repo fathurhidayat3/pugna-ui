@@ -9,6 +9,9 @@
 export { Modal } from "./modal.js";
 export type { ModalOptions, ModalCloseReason } from "./modal.js";
 
+export { Dismissible } from "./dismissible.js";
+export type { DismissibleOptions } from "./dismissible.js";
+
 export { PasswordToggle } from "./password-toggle.js";
 export type { PasswordToggleOptions } from "./password-toggle.js";
 

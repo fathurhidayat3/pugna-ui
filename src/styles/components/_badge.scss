@@ -1,0 +1,86 @@
+/**
+ * Badge — a compact status or count.
+ *
+ * v1 offered badge-blue, badge-green and badge-red: colours, not meanings. A
+ * badge named for its hue cannot be re-themed and tells a reader nothing, so
+ * these are named for intent instead and inherit the theme.
+ */
+
+@layer pugna.components {
+  .pg-badge {
+    --pg-badge-bg: var(--pg-surface-subtle);
+    --pg-badge-text: var(--pg-text-default);
+    --pg-badge-border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pg-space-1);
+
+    padding-inline: var(--pg-space-2);
+    padding-block: 0.125rem;
+    border: 1px solid var(--pg-badge-border);
+    border-radius: var(--pg-radius-xs);
+
+    background: var(--pg-badge-bg);
+    color: var(--pg-badge-text);
+
+    font-size: var(--pg-text-xs);
+    font-weight: var(--pg-weight-semibold);
+    line-height: var(--pg-leading-snug);
+    white-space: nowrap;
+
+    /* Counts line up in a column when they use tabular figures. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  @each $intent in "primary", "accent", "info", "success", "warning", "danger" {
+    .pg-badge--#{$intent} {
+      --pg-badge-bg: var(--pg-#{$intent}-subtle-bg);
+      --pg-badge-text: var(--pg-#{$intent}-subtle-text);
+    }
+
+    .pg-badge--solid.pg-badge--#{$intent} {
+      --pg-badge-bg: var(--pg-#{$intent}-solid-bg);
+      --pg-badge-text: var(--pg-#{$intent}-solid-text);
+    }
+
+    .pg-badge--outline.pg-badge--#{$intent} {
+      --pg-badge-bg: transparent;
+      --pg-badge-text: var(--pg-#{$intent}-text);
+      --pg-badge-border: var(--pg-#{$intent}-border);
+    }
+  }
+
+  .pg-badge--solid {
+    --pg-badge-bg: var(--pg-surface-inverse);
+    --pg-badge-text: var(--pg-text-inverse);
+  }
+
+  .pg-badge--outline {
+    --pg-badge-bg: transparent;
+    --pg-badge-border: var(--pg-border-default);
+  }
+
+  .pg-badge--pill {
+    border-radius: var(--pg-radius-full);
+    padding-inline: var(--pg-space-2);
+  }
+
+  /* A status dot. Colour alone is not sufficient, so this is meant to sit
+     beside a text label rather than replace one. */
+  .pg-badge__dot {
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    border-radius: var(--pg-radius-full);
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* A count anchored to another element, e.g. a notification bell. */
+  .pg-badge--count {
+    min-inline-size: 1.25rem;
+    justify-content: center;
+    padding-inline: var(--pg-space-1);
+    border-radius: var(--pg-radius-full);
+  }
+}

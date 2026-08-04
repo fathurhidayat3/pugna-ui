@@ -310,6 +310,93 @@
     </section>
 
     <section>
+      <h2>Cards, alerts, badges</h2>
+      <p class="lede">Card is the single Surface primitive &mdash; v1's <code>.box</code> and <code>.card</code> had byte-identical base styles and were one concept split in two. Alerts carry intent with an icon and a leading rule, never hue alone.</p>
+      <div class="grid2">
+        <div class="pg-card">
+          <div class="pg-card__header">
+            <div style="flex:1;min-width:0">
+              <h3 class="pg-card__title">Monthly revenue</h3>
+              <p class="pg-card__subtitle">Compared with last period</p>
+            </div>
+            <div class="pg-card__actions">
+              <span class="pg-badge pg-badge--success"><span class="pg-badge__dot"></span>+12.4%</span>
+            </div>
+          </div>
+          <div class="pg-card__body">
+            <p style="font-size:var(--pg-text-3xl);font-weight:700;font-variant-numeric:tabular-nums">Rp 48.220.000</p>
+          </div>
+          <div class="pg-card__footer pg-card__footer--actions">
+            <button class="pg-btn pg-btn--ghost pg-btn--neutral pg-btn--sm">Export</button>
+            <button class="pg-btn pg-btn--sm">View report</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:var(--pg-space-3)">
+          <div class="pg-alert pg-alert--success pg-alert--dismissible" role="status">
+            <svg class="pg-alert__icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <div class="pg-alert__content">
+              <p class="pg-alert__title">Changes saved</p>
+              <p class="pg-alert__message">Your settings were updated.</p>
+            </div>
+            <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-alert__dismiss" data-pg-dismiss aria-label="Dismiss">
+              <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <div class="pg-alert pg-alert--danger" role="alert">
+            <svg class="pg-alert__icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.5v.5"/></svg>
+            <div class="pg-alert__content">
+              <p class="pg-alert__title">Payment failed</p>
+              <p class="pg-alert__message">We could not charge the card ending 4242.</p>
+              <div class="pg-alert__actions">
+                <button class="pg-btn pg-btn--sm pg-btn--danger">Update card</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-alert pg-alert--warning">
+            <svg class="pg-alert__icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4m0 2.5v.5"/></svg>
+            <div class="pg-alert__content"><p class="pg-alert__message">Your trial ends in 3 days.</p></div>
+          </div>
+
+          <div class="panel" style="display:flex;gap:var(--pg-space-2);flex-wrap:wrap;align-items:center">
+            <span class="pg-badge">Neutral</span>
+            <span class="pg-badge pg-badge--primary">Primary</span>
+            <span class="pg-badge pg-badge--success">Active</span>
+            <span class="pg-badge pg-badge--warning">Pending</span>
+            <span class="pg-badge pg-badge--danger pg-badge--solid">Overdue</span>
+            <span class="pg-badge pg-badge--info pg-badge--outline">Draft</span>
+            <span class="pg-badge pg-badge--pill pg-badge--accent">Beta</span>
+            <span class="pg-badge pg-badge--count pg-badge--danger pg-badge--solid">7</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Table</h2>
+      <p class="lede">Responsive by horizontal scroll rather than reflow &mdash; a table's meaning lives in its column alignment. Scroll it sideways: the shadow affordances are pure CSS via <code>background-attachment</code>, with no scroll listener. Header stays pinned.</p>
+      <div class="pg-table-wrap pg-table-wrap--sticky" style="--pg-table-max-height:16rem">
+        <table class="pg-table pg-table--sticky pg-table--striped pg-table--hoverable">
+          <thead>
+            <tr>
+              <th><input class="pg-checkbox" type="checkbox" aria-label="Select all"></th>
+              <th aria-sort="descending"><button type="button" class="pg-table__sort">Invoice</button></th>
+              <th>Customer</th>
+              <th>Status</th>
+              <th>Issued</th>
+              <th>Due</th>
+              <th data-pg-numeric>Amount</th>
+              <th data-pg-numeric>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
       <h2>Modal</h2>
       <p class="lede">A native <code>&lt;dialog&gt;</code>. Focus containment, focus restore, Esc, and top-layer stacking come from the platform; the Behavior adds scroll locking, backdrop-click, dismiss triggers, and a cancelable close.</p>
       <div class="panel">
@@ -382,6 +469,28 @@
 
     // `indeterminate` is a property, not an attribute; it cannot be set in HTML.
     document.getElementById("c2").indeterminate = true;
+
+    const statuses = [
+      ["success", "Paid"], ["warning", "Pending"], ["danger", "Overdue"], ["info", "Draft"],
+    ];
+    const names = ["Aksara Studio", "Bumi Logistik", "Cendana Group", "Dwipa Karya",
+                   "Ekalaya Tbk", "Fajar Nusantara", "Gita Persada", "Harum Manis"];
+    document.getElementById("tbody").innerHTML = names.map((name, i) => {
+      const [intent, label] = statuses[i % statuses.length];
+      const amount = (i + 1) * 3_450_000;
+      const balance = intent === "Paid" ? 0 : Math.round(amount * 0.4);
+      const money = (n) => new Intl.NumberFormat("id-ID").format(n);
+      return `<tr>
+        <td><input class="pg-checkbox" type="checkbox" aria-label="Select ${name}"></td>
+        <td>INV-2026-${String(101 + i)}</td>
+        <td>${name}</td>
+        <td><span class="pg-badge pg-badge--${intent}">${label}</span></td>
+        <td>04 Aug 2026</td>
+        <td>18 Aug 2026</td>
+        <td data-pg-numeric>${money(amount)}</td>
+        <td data-pg-numeric>${money(balance)}</td>
+      </tr>`;
+    }).join("");
 
     const log = document.getElementById("modal-log");
     const say = (msg) => { log.textContent = msg; };

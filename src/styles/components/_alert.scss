@@ -1,0 +1,116 @@
+/**
+ * Alert — an inline message about the state of something on the page.
+ *
+ * Intent is carried by the subtle token set, so the message tints the surface
+ * rather than shouting in a saturated fill. The intent colour is never the only
+ * signal: an icon slot and the message text carry it too, because roughly one
+ * in twelve men cannot separate v1's red and green alerts by hue alone.
+ *
+ * Consumers supply the role: `role="alert"` for something that just went wrong
+ * and must interrupt, `role="status"` for a passive update. Pugna does not set
+ * it, because an alert rendered on page load with role="alert" is announced
+ * immediately and out of context.
+ */
+
+@layer pugna.components {
+  .pg-alert {
+    --pg-alert-bg: var(--pg-info-subtle-bg);
+    --pg-alert-text: var(--pg-info-subtle-text);
+    --pg-alert-accent: var(--pg-info-border);
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pg-space-3);
+
+    padding: var(--pg-space-4);
+    border-radius: var(--pg-radius-md);
+
+    background: var(--pg-alert-bg);
+    color: var(--pg-alert-text);
+    font-size: var(--pg-text-sm);
+    line-height: var(--pg-leading-snug);
+
+    /* A leading rule keeps the intent legible where the tinted background is
+       too faint to register — printed, or on a low-quality display. */
+    border-inline-start: 3px solid var(--pg-alert-accent);
+  }
+
+  .pg-alert__icon {
+    flex-shrink: 0;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--pg-alert-accent);
+    margin-block-start: 0.05em;
+  }
+
+  .pg-alert__content {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .pg-alert__title {
+    margin: 0;
+    font-size: var(--pg-text-sm);
+    font-weight: var(--pg-weight-bold);
+  }
+
+  .pg-alert__title + .pg-alert__message {
+    margin-block-start: var(--pg-space-1);
+  }
+
+  .pg-alert__message {
+    margin: 0;
+    color: inherit;
+  }
+
+  .pg-alert__actions {
+    display: flex;
+    gap: var(--pg-space-2);
+    margin-block-start: var(--pg-space-3);
+  }
+
+  /* The dismiss control is a real button with an accessible name; v1 used a
+     bare <i> icon with a click handler. */
+  .pg-alert__dismiss {
+    flex-shrink: 0;
+    margin-inline-start: var(--pg-space-2);
+    margin-block-start: -0.125rem;
+    color: inherit;
+    opacity: 0.7;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  @each $intent in "info", "success", "warning", "danger", "primary", "accent" {
+    .pg-alert--#{$intent} {
+      --pg-alert-bg: var(--pg-#{$intent}-subtle-bg);
+      --pg-alert-text: var(--pg-#{$intent}-subtle-text);
+      --pg-alert-accent: var(--pg-#{$intent}-border);
+    }
+  }
+
+  /* Solid emphasis, for the rare alert that must dominate. */
+  .pg-alert--solid {
+    border-inline-start-color: transparent;
+
+    @each $intent in "info", "success", "warning", "danger", "primary", "accent" {
+      &.pg-alert--#{$intent} {
+        --pg-alert-bg: var(--pg-#{$intent}-solid-bg);
+        --pg-alert-text: var(--pg-#{$intent}-solid-text);
+        --pg-alert-accent: currentColor;
+      }
+    }
+  }
+
+  /* Exit animation, driven by the Behavior setting [data-pg-leaving]. */
+  .pg-alert[data-pg-leaving] {
+    overflow: hidden;
+    opacity: 0;
+    scale: 0.98;
+    transition:
+      opacity var(--pg-duration-base) var(--pg-ease-standard),
+      scale var(--pg-duration-base) var(--pg-ease-standard);
+  }
+}

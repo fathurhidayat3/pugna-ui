@@ -1,0 +1,176 @@
+/**
+ * Table.
+ *
+ * The responsive strategy is horizontal scroll, not reflow: a data table's
+ * meaning lives in the alignment of its columns, and squeezing them into a
+ * narrow viewport destroys exactly the comparison the table exists to support.
+ * The wrapper shows shadow affordances so the user can tell there is more to
+ * the side — pure CSS, using background-attachment, no scroll listener.
+ */
+
+@layer pugna.components {
+  .pg-table-wrap {
+    inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: var(--pg-radius-md);
+
+    /* Two opaque covers pinned to the content (background-attachment: local)
+       and two shadows pinned to the viewport of the scroller. The covers slide
+       away as you scroll, revealing the shadow beneath. */
+    background:
+      linear-gradient(to right, var(--pg-surface-default) 30%, transparent) left center,
+      linear-gradient(to left, var(--pg-surface-default) 30%, transparent) right center,
+      radial-gradient(
+        farthest-side at 0 50%,
+        color-mix(in oklab, var(--pg-neutral-900) 18%, transparent),
+        transparent
+      ) left center,
+      radial-gradient(
+        farthest-side at 100% 50%,
+        color-mix(in oklab, var(--pg-neutral-900) 18%, transparent),
+        transparent
+      ) right center;
+    background-repeat: no-repeat;
+    background-size: 2.5rem 100%, 2.5rem 100%, 0.875rem 100%, 0.875rem 100%;
+    background-attachment: local, local, scroll, scroll;
+  }
+
+  /* Vertical scrolling with a pinned header. v1 called this `.fixed-height`. */
+  .pg-table-wrap--sticky {
+    max-block-size: var(--pg-table-max-height, 24rem);
+    overflow-y: auto;
+  }
+
+  .pg-table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--pg-text-sm);
+    background: var(--pg-surface-default);
+
+    th,
+    td {
+      padding-inline: var(--pg-space-4);
+      padding-block: calc(var(--pg-space-3) * var(--pg-density));
+      text-align: start;
+      vertical-align: middle;
+      border-block-end: 1px solid var(--pg-border-subtle);
+    }
+
+    th {
+      font-weight: var(--pg-weight-semibold);
+      font-size: var(--pg-text-xs);
+      letter-spacing: var(--pg-tracking-wide);
+      text-transform: uppercase;
+      color: var(--pg-text-muted);
+      background: var(--pg-surface-sunken);
+      white-space: nowrap;
+    }
+
+    /* The last row's rule is the wrapper's edge; a second one reads as a gap. */
+    tbody tr:last-child > td {
+      border-block-end: 0;
+    }
+
+    /* Numeric columns align on the decimal and use lining figures, so values
+       are comparable at a glance. Mark them with data-pg-numeric on th and td. */
+    [data-pg-numeric] {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .pg-table--sticky thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--pg-z-sticky);
+    /* Sticky cells sit above the rows, so the header needs its own bottom rule
+       rather than relying on the row below it. */
+    box-shadow: inset 0 -1px 0 var(--pg-border-default);
+  }
+
+  .pg-table--striped tbody tr:nth-child(even) > td {
+    background: var(--pg-surface-subtle);
+  }
+
+  .pg-table--hoverable tbody tr {
+    transition: background-color var(--pg-duration-fast) var(--pg-ease-standard);
+
+    &:hover > td {
+      background: var(--pg-primary-ghost-bg-hover);
+    }
+  }
+
+  .pg-table--bordered {
+    th,
+    td {
+      border-inline-end: 1px solid var(--pg-border-subtle);
+
+      &:last-child {
+        border-inline-end: 0;
+      }
+    }
+  }
+
+  .pg-table--compact {
+    th,
+    td {
+      padding-inline: var(--pg-space-3);
+      padding-block: calc(var(--pg-space-2) * var(--pg-density));
+    }
+  }
+
+  /* A selected row must not rely on its tint alone. Pair with a checkbox. */
+  .pg-table tbody tr[aria-selected="true"] > td {
+    background: var(--pg-primary-subtle-bg);
+  }
+
+  /* Sortable headers. The button carries the interaction so the sort control
+     is reachable by keyboard; `aria-sort` on the th tells AT the current state. */
+  .pg-table__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pg-space-1);
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      opacity: 0.35;
+      mask: var(--pg-icon-sort) center / contain no-repeat;
+      -webkit-mask: var(--pg-icon-sort) center / contain no-repeat;
+      background: currentColor;
+    }
+  }
+
+  [aria-sort="ascending"] .pg-table__sort::after {
+    opacity: 1;
+    rotate: 180deg;
+  }
+  [aria-sort="descending"] .pg-table__sort::after {
+    opacity: 1;
+  }
+
+  /* Drag handle for reorderable rows — v1's `.table-row-handle`. */
+  .pg-table__handle {
+    cursor: grab;
+    color: var(--pg-text-subtle);
+    touch-action: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  .pg-table__empty {
+    padding-block: var(--pg-space-12);
+    text-align: center;
+    color: var(--pg-text-muted);
+  }
+}

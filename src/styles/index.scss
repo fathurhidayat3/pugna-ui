@@ -14,8 +14,12 @@
 @use "base/reset";
 @use "base/typography";
 
+@use "components/alert";
+@use "components/badge";
 @use "components/button";
+@use "components/card";
 @use "components/field";
 @use "components/input";
 @use "components/choice";
 @use "components/modal";
+@use "components/table";
