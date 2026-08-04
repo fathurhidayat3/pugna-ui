@@ -397,6 +397,71 @@
     </section>
 
     <section>
+      <h2>Tabs &amp; list</h2>
+      <p class="lede">Real <code>role="tablist"</code> with roving tabindex and arrow-key navigation. v1's tabs had no roles, no <code>aria-selected</code>, no keyboard support, and detected nesting via <code>parentElement.parentElement.parentElement</code>.</p>
+      <div class="grid2">
+        <div class="panel">
+          <div class="pg-tabs" id="demo-tabs">
+            <div class="pg-tabs__list" role="tablist" aria-label="Account settings">
+              <button class="pg-tabs__tab" role="tab" id="tab-profile" aria-controls="panel-profile">Profile</button>
+              <button class="pg-tabs__tab" role="tab" id="tab-billing" aria-controls="panel-billing">Billing</button>
+              <button class="pg-tabs__tab" role="tab" id="tab-team" aria-controls="panel-team">Team</button>
+              <button class="pg-tabs__tab" role="tab" id="tab-off" aria-controls="panel-off" disabled>Archived</button>
+            </div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile">
+              <p>Focus a tab and press the arrow keys &mdash; selection follows focus and wraps at both ends. The disabled tab is skipped.</p>
+            </div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-billing" aria-labelledby="tab-billing">
+              <p>Only one tab is in the page tab order; arrows move between them. That is the roving tabindex pattern.</p>
+            </div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-team" aria-labelledby="tab-team">
+              <p>Panels are focusable, so Tab from the tablist lands in the content.</p>
+            </div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-off" aria-labelledby="tab-off"><p>Unreachable.</p></div>
+          </div>
+
+          <div class="pg-tabs pg-tabs--pills" id="pill-tabs" style="margin-top:var(--pg-space-6)">
+            <div class="pg-tabs__list" role="tablist" aria-label="Range">
+              <button class="pg-tabs__tab" role="tab" id="tab-d" aria-controls="panel-d">Day</button>
+              <button class="pg-tabs__tab" role="tab" id="tab-w" aria-controls="panel-w">Week</button>
+              <button class="pg-tabs__tab" role="tab" id="tab-m" aria-controls="panel-m">Month</button>
+            </div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-d" aria-labelledby="tab-d"><p>Today's figures.</p></div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-w" aria-labelledby="tab-w"><p>This week's figures.</p></div>
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-m" aria-labelledby="tab-m"><p>This month's figures.</p></div>
+          </div>
+        </div>
+
+        <div class="pg-card">
+          <div class="pg-card__header"><h3 class="pg-card__title">Recent activity</h3></div>
+          <ul class="pg-list">
+            <li><a class="pg-list__item pg-list__item--interactive" href="#">
+              <span class="pg-badge pg-badge--success pg-badge--pill">Paid</span>
+              <span class="pg-list__content">
+                <span class="pg-list__title">Aksara Studio settled INV-2026-101</span>
+                <span class="pg-list__meta">2 hours ago</span>
+              </span>
+            </a></li>
+            <li><a class="pg-list__item pg-list__item--interactive" href="#">
+              <span class="pg-badge pg-badge--warning pg-badge--pill">Due</span>
+              <span class="pg-list__content">
+                <span class="pg-list__title">Bumi Logistik invoice due tomorrow</span>
+                <span class="pg-list__meta">5 hours ago</span>
+              </span>
+            </a></li>
+            <li><a class="pg-list__item pg-list__item--interactive" href="#" aria-current="true">
+              <span class="pg-badge pg-badge--danger pg-badge--pill">Late</span>
+              <span class="pg-list__content">
+                <span class="pg-list__title">Cendana Group is 12 days overdue</span>
+                <span class="pg-list__meta">Yesterday</span>
+              </span>
+            </a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>Modal</h2>
       <p class="lede">A native <code>&lt;dialog&gt;</code>. Focus containment, focus restore, Esc, and top-layer stacking come from the platform; the Behavior adds scroll locking, backdrop-click, dismiss triggers, and a cancelable close.</p>
       <div class="panel">

@@ -9,6 +9,9 @@
 export { Modal } from "./modal.js";
 export type { ModalOptions, ModalCloseReason } from "./modal.js";
 
+export { Tabs } from "./tabs.js";
+export type { TabsOptions } from "./tabs.js";
+
 export { Sidebar } from "./sidebar.js";
 export type { SidebarOptions, SidebarMode, SidebarState } from "./sidebar.js";
 

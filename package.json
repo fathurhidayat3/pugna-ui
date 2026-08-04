@@ -46,9 +46,9 @@
   "style": "./dist/pugna.css",
   "scripts": {
     "build:tokens": "node scripts/build-tokens.mjs",
-    "build:css": "sass --no-source-map --load-path=src/styles src/styles/index.scss dist/pugna.css && sass --no-source-map --load-path=src/styles src/styles/tokens.scss dist/tokens.css",
-    "build:js": "vite build && tsc -p tsconfig.json",
-    "build": "npm run build:tokens && npm run build:css && npm run build:js",
+    "build:css": "node scripts/build-css.mjs",
+    "build:js": "node scripts/retry.mjs vite build && node scripts/retry.mjs tsc -p tsconfig.json",
+    "build": "node scripts/build.mjs",
     "dev": "vite",
     "watch:css": "sass --watch --load-path=src/styles src/styles/index.scss dist/pugna.css",
     "test": "vitest run",

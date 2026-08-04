@@ -14,9 +14,9 @@
  * that failure is precisely what v1 shipped in all five themes.
  */
 
-import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeWithRetry } from "./write-with-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -344,8 +344,7 @@ for (const [key, theme] of Object.entries(THEMES)) {
 css += `}\n`; // close @layer pugna.tokens
 
 const outFile = resolve(ROOT, "src/styles/tokens/_ramps.generated.scss");
-mkdirSync(dirname(outFile), { recursive: true });
-writeFileSync(outFile, css, "utf8");
+const writeAttempts = writeWithRetry(outFile, css);
 
 /* ------------------------------------------------------------------ *
  * Verification report
@@ -384,7 +383,10 @@ for (const [key, theme] of Object.entries(THEMES)) {
   );
 }
 
-console.log(`\nWrote ${outFile.replace(ROOT + "\\", "").replace(ROOT + "/", "")}`);
+console.log(
+  `\nWrote ${outFile.replace(ROOT + "\\", "").replace(ROOT + "/", "")}` +
+    (writeAttempts > 1 ? `  (write retried ${writeAttempts - 1}x)` : "")
+);
 
 if (problems.length) {
   console.error(`\n${problems.length} contract failure(s):`);

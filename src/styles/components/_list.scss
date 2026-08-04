@@ -1,0 +1,109 @@
+/**
+ * List — a vertical run of records: notifications, recent activity, settings.
+ *
+ * v1 separated items with a dotted rule in the theme's primary colour. The
+ * dotted texture is characterful and worth keeping; the primary colour is not,
+ * because it made every divider compete with the actual actions on the page.
+ * The texture stays, the colour drops to the border token.
+ */
+
+@layer pugna.components {
+  .pg-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+  }
+
+  .pg-list__item {
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-3);
+
+    padding: var(--pg-space-3) var(--pg-space-4);
+    border-block-end: 1px dotted var(--pg-border-default);
+    min-inline-size: 0;
+
+    &:last-child {
+      border-block-end: 0;
+    }
+  }
+
+  /* Interactive rows are real anchors or buttons; the class only styles them. */
+  .pg-list__item--interactive {
+    inline-size: 100%;
+    text-align: start;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--pg-duration-fast) var(--pg-ease-standard);
+
+    &:hover {
+      background: var(--pg-primary-ghost-bg-hover);
+    }
+
+    &[aria-current] {
+      background: var(--pg-primary-subtle-bg);
+    }
+  }
+
+  .pg-list__media {
+    flex-shrink: 0;
+  }
+
+  .pg-list__content {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .pg-list__title {
+    margin: 0;
+    font-size: var(--pg-text-sm);
+    font-weight: var(--pg-weight-semibold);
+    color: var(--pg-text-default);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pg-list__meta {
+    margin: 0;
+    margin-block-start: 0.125rem;
+    font-size: var(--pg-text-xs);
+    color: var(--pg-text-muted);
+  }
+
+  .pg-list__actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-2);
+  }
+
+  /* Wrap long secondary text instead of clipping it. */
+  .pg-list--wrap {
+    .pg-list__title {
+      white-space: normal;
+    }
+  }
+
+  .pg-list--flush .pg-list__item {
+    padding-inline: 0;
+  }
+
+  .pg-list--bordered {
+    border: 1px solid var(--pg-border-subtle);
+    border-radius: var(--pg-radius-md);
+    overflow: hidden;
+  }
+
+  /* Section headings inside a list. */
+  .pg-list__section {
+    padding: var(--pg-space-3) var(--pg-space-4) var(--pg-space-1);
+    font-size: var(--pg-text-xs);
+    font-weight: var(--pg-weight-bold);
+    letter-spacing: var(--pg-tracking-wider);
+    text-transform: uppercase;
+    color: var(--pg-text-subtle);
+  }
+}

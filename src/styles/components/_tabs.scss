@@ -1,0 +1,172 @@
+/**
+ * Tabs.
+ *
+ * Anatomy:
+ *   .pg-tabs
+ *     [role="tablist"].pg-tabs__list
+ *       button[role="tab"].pg-tabs__tab
+ *     [role="tabpanel"].pg-tabs__panel
+ *
+ * The active marker is a border accent, as in v1 — bottom edge when
+ * horizontal, inline end when vertical.
+ */
+
+@layer pugna.components {
+  .pg-tabs {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .pg-tabs__list {
+    display: flex;
+    align-items: stretch;
+    gap: var(--pg-space-1);
+
+    border-block-end: 1px solid var(--pg-border-subtle);
+
+    /* Many tabs on a narrow container scroll rather than wrap: a wrapped
+       tablist changes height as you move through it, which shifts the panel. */
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .pg-tabs__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pg-space-2);
+    white-space: nowrap;
+
+    padding: var(--pg-space-3) var(--pg-space-4);
+    border: 0;
+    border-block-end: 2px solid transparent;
+    margin-block-end: -1px;
+
+    background: none;
+    color: var(--pg-text-muted);
+    font-size: var(--pg-text-sm);
+    font-weight: var(--pg-weight-semibold);
+    cursor: pointer;
+
+    transition:
+      color var(--pg-duration-fast) var(--pg-ease-standard),
+      border-color var(--pg-duration-fast) var(--pg-ease-standard),
+      background-color var(--pg-duration-fast) var(--pg-ease-standard);
+
+    &:hover:not([disabled]) {
+      color: var(--pg-text-default);
+      background: var(--pg-primary-ghost-bg-hover);
+    }
+
+    /* Selection is driven by aria-selected, so the visible state and the
+       announced state cannot disagree. v1 used an `.active` class that
+       assistive technology could not see. */
+    &[aria-selected="true"] {
+      color: var(--pg-primary-text);
+      border-block-end-color: var(--pg-primary-border);
+    }
+
+    &[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .pg-tabs__panel {
+    padding-block: var(--pg-space-5);
+    min-inline-size: 0;
+
+    /* Panels are focusable so keyboard users land in the content after
+       leaving the tablist, per the ARIA authoring practices. */
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  .pg-tabs__panel[hidden] {
+    display: none;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Vertical
+   * ------------------------------------------------------------------ */
+  .pg-tabs--vertical {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--pg-space-5);
+
+    > .pg-tabs__list {
+      flex-direction: column;
+      align-items: stretch;
+      flex-shrink: 0;
+      min-inline-size: 10rem;
+
+      border-block-end: 0;
+      border-inline-end: 1px solid var(--pg-border-subtle);
+      overflow-x: visible;
+    }
+
+    .pg-tabs__tab {
+      border-block-end: 0;
+      border-inline-end: 2px solid transparent;
+      margin-block-end: 0;
+      margin-inline-end: -1px;
+
+      &[aria-selected="true"] {
+        border-inline-end-color: var(--pg-primary-border);
+      }
+    }
+
+    > .pg-tabs__panel {
+      flex: 1;
+      padding-block: 0;
+    }
+
+    /* Below this the side rail costs more width than it earns. */
+    @container (max-width: 30rem) {
+      flex-direction: column;
+
+      > .pg-tabs__list {
+        flex-direction: row;
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--pg-border-subtle);
+      }
+
+      .pg-tabs__tab {
+        border-inline-end: 0;
+        border-block-end: 2px solid transparent;
+
+        &[aria-selected="true"] {
+          border-block-end-color: var(--pg-primary-border);
+        }
+      }
+    }
+  }
+
+  /* Pill variant — a segmented control rather than an underline. */
+  .pg-tabs--pills {
+    > .pg-tabs__list {
+      border: 0;
+      gap: var(--pg-space-1);
+      padding: var(--pg-space-1);
+      background: var(--pg-surface-subtle);
+      border-radius: var(--pg-radius-md);
+      inline-size: fit-content;
+      max-inline-size: 100%;
+    }
+
+    .pg-tabs__tab {
+      border: 0;
+      margin: 0;
+      padding-block: var(--pg-space-2);
+      border-radius: var(--pg-radius-sm);
+
+      &[aria-selected="true"] {
+        background: var(--pg-surface-default);
+        color: var(--pg-text-default);
+        box-shadow: var(--pg-shadow-xs);
+      }
+    }
+  }
+}

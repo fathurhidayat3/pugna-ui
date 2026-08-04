@@ -3,6 +3,7 @@ import { Modal } from "./modal.js";
 import { PasswordToggle } from "./password-toggle.js";
 import { Dismissible } from "./dismissible.js";
 import { Sidebar } from "./sidebar.js";
+import { Tabs } from "./tabs.js";
 
 /**
  * Attaches Behaviors declaratively, for consumers with no build step and no
@@ -53,6 +54,23 @@ export function autoInit(scope?: ParentNode): AutoInitResult {
       modal.detach();
       attached.delete(dialog);
     });
+  }
+
+  for (const group of root.querySelectorAll<HTMLElement>(".pg-tabs")) {
+    if (attachedToggles.has(group)) continue;
+    try {
+      const tabs = Tabs.attach(group, {
+        activation: group.dataset.pgActivation === "manual" ? "manual" : "automatic",
+      });
+      attachedToggles.add(group);
+      behaviors.push(tabs);
+      bindings.add(() => {
+        tabs.detach();
+        attachedToggles.delete(group);
+      });
+    } catch (error) {
+      console.warn("Pugna:", (error as Error).message, group);
+    }
   }
 
   for (const app of root.querySelectorAll<HTMLElement>(".pg-app")) {

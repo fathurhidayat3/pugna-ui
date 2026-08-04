@@ -2,22 +2,118 @@
 
 ![license](https://img.shields.io/badge/license-MIT-blue.svg)
 
-Pugna is an admin template built with the power of [Pug](https://pugjs.org) reusable feature and the beauty of Vanilla CSS and Javascript.
+A framework-agnostic design system for admin interfaces: a themeable
+stylesheet, design tokens, and headless behaviors that work in any
+server-rendered or client-rendered app.
 
-## Usage
+Five themes — `default`, `comfort`, `candy`, `sport`, `mint` — each in light and
+dark, switchable at runtime from a single stylesheet.
 
-Copy/paste component or page directly from example provided in [public/demo](https://github.com/aljazari-studio/pugna/tree/master/public/demo) folder. If you want to change the theme, there are 5 provided in [public/dist/css/themes](https://github.com/aljazari-studio/pugna/tree/master/public/dist/css/themes) (default, comfort, candy, sport, mint) you can use it by changing external css value to one of it (default is default.css).
+> **v2 is in progress on the `v2` branch.** The original Pug/Gulp admin template
+> is tagged [`v1-legacy`](../../tree/v1-legacy).
 
-## Contributing
+## Install
 
-Pull requests are always welcome. You can follow these steps :
-- Fork the repository ([here is the guide](https://help.github.com/articles/fork-a-repo/)).
-- Clone to your machine git clone https://github.com/YOUR_USERNAME/pugna.git
-- Make your changes
-- Create a pull request
+```bash
+npm install pugna
+```
+
+## Use
+
+Pugna styles markup you write yourself. There is no wrapper component and no
+framework requirement.
+
+```html
+<link rel="stylesheet" href="node_modules/pugna/dist/pugna.css">
+
+<button class="pg-btn">Save</button>
+<button class="pg-btn pg-btn--outline pg-btn--danger">Delete</button>
+```
+
+Interactive components attach a behavior. Nothing touches the DOM at import
+time, so importing during server rendering is safe.
+
+```js
+import { Modal } from "pugna";
+
+const modal = Modal.attach(document.querySelector("#confirm"));
+modal.open();
+modal.detach(); // reverses everything it did
+```
+
+For plain HTML with no build step, one call wires everything on the page:
+
+```js
+import { autoInit } from "pugna";
+autoInit();
+```
+
+### Entry points
+
+| Import | What it is |
+| --- | --- |
+| `pugna` | Behaviors (ESM, typed) |
+| `pugna/css` | The full stylesheet |
+| `pugna/tokens.css` | Tokens only, no component styles |
+| `pugna/scss` | Sass sources, for building your own subset |
+
+## Theming
+
+Themes and color schemes are independent. Set either on any element, and the
+subtree follows — a dark sidebar inside a light app costs one attribute.
+
+```html
+<html data-pg-theme="candy" data-pg-scheme="dark">
+```
+
+Leave `data-pg-scheme` off to follow the operating system preference.
+
+Components read only semantic tokens (`--pg-surface-default`,
+`--pg-text-muted`), never raw colors. Re-theming means remapping those; it never
+means editing a component.
+
+```css
+:root {
+  --pg-primary-solid-bg: oklch(55% 0.18 265);
+}
+```
+
+Every color pairing the stylesheet ships is verified against WCAG AA at build
+time, in all five themes and both schemes. If a change drops a real pairing
+below its target, the build fails rather than shipping it.
+
+## Accessibility
+
+Not an afterthought, and the reason for several v1 rewrites:
+
+- Modal is a native `<dialog>`, so focus containment, focus restore, and
+  top-layer stacking come from the platform.
+- Tabs follow the ARIA authoring practices, with roving tabindex and arrow keys.
+- The sidebar drawer marks the rest of the page `inert`.
+- Every control is labelled through a real `<label for>`.
+- One `:focus-visible` ring, applied system-wide.
+- `prefers-reduced-motion` zeroes the duration tokens, so no component has to
+  remember to check.
+
+## Development
+
+```bash
+npm install
+node scripts/build.mjs
+npm test
+npm run dev        # preview pages at /preview
+```
+
+Build the whole thing with `node scripts/build.mjs`. On Windows, chaining
+`npm run` scripts intermittently fails to spawn — unrelated to compilation — so
+the build runs as a single Node process instead.
+
+## Browser support
+
+Modern evergreen browsers. The floor is `color-mix()` and `@layer`, both
+available everywhere since 2023.
 
 ## License
 
-Pugna is licensed under [MIT](https://choosealicense.com/licenses/mit/) . You can use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software. But you always need to state that Al Jazari Studio is the original author of this template.
-
-Project is developed and maintained by [Al Jazari Studio](https://github.com/aljazari-studio) and [Fathur Hidayat](https://github.com/fathurhidayat3)
+MIT. Originally by [Al Jazari Studio](https://github.com/aljazari-studio) and
+[Fathur Hidayat](https://github.com/fathurhidayat3).
