@@ -1,0 +1,209 @@
+/**
+ * Sidebar navigation.
+ *
+ * Anatomy:
+ *   nav.pg-nav
+ *     .pg-nav__section-label
+ *     ul.pg-nav__list
+ *       li > a.pg-nav__item[aria-current="page"]
+ *       li.pg-nav__group
+ *         button.pg-nav__item[aria-expanded]
+ *         .pg-nav__subnav > ul
+ *
+ * The expandable groups are buttons. v1 used `<a href="javascript:;">`, which
+ * announces as a link that goes nowhere, and marked the current page with a
+ * `.active` class that assistive technology cannot see — `aria-current` and
+ * `aria-expanded` now carry both states.
+ */
+
+@layer pugna.components {
+  .pg-nav {
+    --pg-nav-indent: var(--pg-space-3);
+  }
+
+  .pg-nav__section-label {
+    padding: var(--pg-space-4) var(--pg-space-4) var(--pg-space-2);
+    font-size: var(--pg-text-xs);
+    font-weight: var(--pg-weight-bold);
+    letter-spacing: var(--pg-tracking-wider);
+    text-transform: uppercase;
+    color: var(--pg-text-subtle);
+    white-space: nowrap;
+  }
+
+  .pg-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--pg-space-2);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .pg-nav__item {
+    inline-size: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-3);
+
+    padding: var(--pg-space-2) var(--pg-nav-indent);
+    border-radius: var(--pg-radius-sm);
+
+    color: var(--pg-text-muted);
+    font-size: var(--pg-text-sm);
+    font-weight: var(--pg-weight-medium);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+      background-color var(--pg-duration-fast) var(--pg-ease-standard),
+      color var(--pg-duration-fast) var(--pg-ease-standard);
+
+    &:hover {
+      background: var(--pg-primary-ghost-bg-hover);
+      color: var(--pg-text-default);
+    }
+
+    /* The current page. Driven by aria-current, so the visual state and the
+       announced state cannot disagree. */
+    &[aria-current="page"] {
+      background: var(--pg-primary-subtle-bg);
+      color: var(--pg-primary-subtle-text);
+      font-weight: var(--pg-weight-semibold);
+    }
+  }
+
+  .pg-nav__icon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .pg-nav__label {
+    flex: 1;
+    min-inline-size: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The chevron on an expandable group. */
+  .pg-nav__chevron {
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex-shrink: 0;
+    transition: rotate var(--pg-duration-fast) var(--pg-ease-standard);
+  }
+
+  .pg-nav__item[aria-expanded="true"] .pg-nav__chevron {
+    rotate: 90deg;
+  }
+
+  /**
+   * Sub-navigation.
+   *
+   * Height is animated with grid-template-rows 0fr -> 1fr, which needs no
+   * measured pixel height and therefore no JavaScript. v1 juggled classes on a
+   * 1000ms setTimeout to fake this.
+   */
+  .pg-nav__subnav {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--pg-duration-base) var(--pg-ease-standard);
+
+    > * {
+      overflow: hidden;
+      min-block-size: 0;
+    }
+  }
+
+  .pg-nav__item[aria-expanded="true"] + .pg-nav__subnav {
+    grid-template-rows: 1fr;
+  }
+
+  .pg-nav__subnav .pg-nav__list {
+    padding-inline: 0;
+    padding-block: 1px;
+    margin-inline-start: calc(var(--pg-nav-indent) + var(--pg-space-2));
+    border-inline-start: 1px solid var(--pg-border-subtle);
+  }
+
+  .pg-nav__subnav .pg-nav__item {
+    font-weight: var(--pg-weight-normal);
+    padding-inline-start: var(--pg-space-4);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Rail mode
+   *
+   * Labels are clipped rather than removed, so the link keeps its accessible
+   * name and screen-reader users are unaffected by a purely visual collapse.
+   * On hover or keyboard focus the label flies out as a pill.
+   * ------------------------------------------------------------------ */
+  .pg-app[data-pg-sidebar="collapsed"] {
+    .pg-nav__section-label {
+      /* Keeps the label for assistive technology while hiding it visually. */
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .pg-nav__item {
+      justify-content: center;
+      padding-inline: 0;
+    }
+
+    .pg-nav__chevron {
+      display: none;
+    }
+
+    .pg-nav__label {
+      position: absolute;
+      inset-inline-start: calc(100% + var(--pg-space-2));
+      inline-size: max-content;
+      flex: none;
+
+      padding: var(--pg-space-1) var(--pg-space-3);
+      background: var(--pg-surface-inverse);
+      color: var(--pg-text-inverse);
+      border-radius: var(--pg-radius-sm);
+      box-shadow: var(--pg-shadow-md);
+      font-size: var(--pg-text-xs);
+
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity var(--pg-duration-fast) var(--pg-ease-standard),
+        visibility var(--pg-duration-fast) step-end;
+    }
+
+    .pg-nav__item {
+      position: relative;
+
+      &:hover .pg-nav__label,
+      &:focus-visible .pg-nav__label {
+        opacity: 1;
+        visibility: visible;
+        transition:
+          opacity var(--pg-duration-fast) var(--pg-ease-standard),
+          visibility var(--pg-duration-fast) step-start;
+      }
+    }
+
+    /* A collapsed rail cannot show a nested tree; the group is expanded only
+       once the sidebar is. */
+    .pg-nav__subnav {
+      grid-template-rows: 0fr;
+    }
+
+    .pg-app__brand {
+      display: none;
+    }
+  }
+}

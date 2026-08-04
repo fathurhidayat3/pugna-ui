@@ -1,0 +1,238 @@
+@use "../tokens/primitives" as *;
+
+/**
+ * App shell — the admin frame.
+ *
+ * A two-column grid: sidebar and main. Below the layout breakpoint the sidebar
+ * leaves the grid and becomes an overlay drawer.
+ *
+ * `--pg-sidebar-mode` is the single source of truth for which of those two
+ * behaviours is active. The stylesheet sets it, the Behavior reads it back
+ * with getComputedStyle. v1 instead hard-coded `window.innerWidth > 575.98` in
+ * its script while the stylesheet carried the same number, so the two could
+ * drift apart silently.
+ */
+
+@layer pugna.components {
+  .pg-app {
+    --pg-sidebar-width: 16rem;
+    --pg-sidebar-rail-width: 3.75rem;
+    --pg-header-height: 3.5rem;
+    --pg-sidebar-mode: rail;
+
+    display: grid;
+    grid-template-columns: auto 1fr;
+    min-block-size: 100dvh;
+    background: var(--pg-surface-canvas);
+  }
+
+  @include until("lg") {
+    .pg-app {
+      --pg-sidebar-mode: drawer;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Sidebar
+   * ------------------------------------------------------------------ */
+  .pg-app__sidebar {
+    grid-row: 1 / -1;
+    inline-size: var(--pg-sidebar-width);
+
+    display: flex;
+    flex-direction: column;
+    background: var(--pg-surface-default);
+    border-inline-end: 1px solid var(--pg-border-subtle);
+
+    /* Sticky rather than fixed, so it participates in the grid and the main
+       column never needs a matching margin. */
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100dvh;
+    z-index: var(--pg-z-sticky);
+
+    transition: inline-size var(--pg-duration-base) var(--pg-ease-standard);
+  }
+
+  /* Rail: collapsed on desktop. */
+  .pg-app[data-pg-sidebar="collapsed"] .pg-app__sidebar {
+    inline-size: var(--pg-sidebar-rail-width);
+  }
+
+  .pg-app__sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-2);
+    block-size: var(--pg-header-height);
+    padding-inline: var(--pg-space-3);
+    flex-shrink: 0;
+    border-block-end: 1px solid var(--pg-border-subtle);
+  }
+
+  .pg-app__brand {
+    flex: 1;
+    min-inline-size: 0;
+    font-weight: var(--pg-weight-bold);
+    font-size: var(--pg-text-md);
+    color: var(--pg-text-default);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pg-app__sidebar-body {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: var(--pg-space-3);
+  }
+
+  .pg-app__sidebar-footer {
+    flex-shrink: 0;
+    padding: var(--pg-space-3);
+    border-block-start: 1px solid var(--pg-border-subtle);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Main column
+   * ------------------------------------------------------------------ */
+  .pg-app__main {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    min-block-size: 100dvh;
+  }
+
+  .pg-app__header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--pg-z-sticky);
+
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-4);
+    block-size: var(--pg-header-height);
+    padding-inline: var(--pg-space-5);
+    flex-shrink: 0;
+
+    background: color-mix(in oklab, var(--pg-surface-default) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-block-end: 1px solid var(--pg-border-subtle);
+  }
+
+  .pg-app__title {
+    margin: 0;
+    font-size: var(--pg-text-lg);
+    font-weight: var(--pg-weight-bold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pg-app__header-actions {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-2);
+  }
+
+  .pg-app__content {
+    flex: 1;
+    padding: var(--pg-space-6) var(--pg-space-5);
+    container-type: inline-size;
+  }
+
+  .pg-app__footer {
+    padding: var(--pg-space-5);
+    border-block-start: 1px solid var(--pg-border-subtle);
+    color: var(--pg-text-muted);
+    font-size: var(--pg-text-sm);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Drawer mode
+   * ------------------------------------------------------------------ */
+  @include until("lg") {
+    .pg-app__sidebar {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      z-index: var(--pg-z-drawer);
+      inline-size: var(--pg-sidebar-width);
+      box-shadow: var(--pg-shadow-xl);
+
+      translate: -100% 0;
+      visibility: hidden;
+      transition:
+        translate var(--pg-duration-base) var(--pg-ease-standard),
+        visibility var(--pg-duration-base) step-end;
+    }
+
+    /* Rail collapse is meaningless in drawer mode; only open/closed applies. */
+    .pg-app[data-pg-sidebar="collapsed"] .pg-app__sidebar {
+      inline-size: var(--pg-sidebar-width);
+    }
+
+    .pg-app[data-pg-sidebar="open"] .pg-app__sidebar {
+      translate: 0 0;
+      visibility: visible;
+      transition:
+        translate var(--pg-duration-base) var(--pg-ease-standard),
+        visibility var(--pg-duration-base) step-start;
+    }
+
+    .pg-app__scrim {
+      position: fixed;
+      inset: 0;
+      z-index: calc(var(--pg-z-drawer) - 1);
+      background: var(--pg-surface-overlay);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity var(--pg-duration-base) var(--pg-ease-standard),
+        visibility var(--pg-duration-base) step-end;
+    }
+
+    .pg-app[data-pg-sidebar="open"] .pg-app__scrim {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity var(--pg-duration-base) var(--pg-ease-standard),
+        visibility var(--pg-duration-base) step-start;
+    }
+  }
+
+  /* The scrim only exists for drawer mode. */
+  @include from("lg") {
+    .pg-app__scrim {
+      display: none;
+    }
+  }
+
+  /* A skip link is the cheapest large win for keyboard users, and v1 had none:
+     reaching the main content meant tabbing through the entire nav tree on
+     every page. */
+  .pg-skip-link {
+    position: absolute;
+    inset-inline-start: var(--pg-space-2);
+    inset-block-start: var(--pg-space-2);
+    z-index: var(--pg-z-toast);
+
+    padding: var(--pg-space-2) var(--pg-space-4);
+    background: var(--pg-surface-default);
+    border-radius: var(--pg-radius-sm);
+    box-shadow: var(--pg-shadow-lg);
+    font-weight: var(--pg-weight-semibold);
+
+    /* Visible only when focused. */
+    translate: 0 -200%;
+    transition: translate var(--pg-duration-fast) var(--pg-ease-standard);
+
+    &:focus-visible {
+      translate: 0 0;
+    }
+  }
+}
