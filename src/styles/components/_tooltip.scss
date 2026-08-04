@@ -15,6 +15,15 @@
     inset: auto;
     margin: 0;
 
+    /**
+     * The UA stylesheet gives every [popover] `overflow: auto`. The arrow below
+     * is drawn on a pseudo-element that sits outside the box, so that became
+     * scrollable overflow — and the tooltip rendered a real scrollbar, complete
+     * with up/down arrow buttons on platforms that draw them, eating 15px of
+     * its own width. A tooltip must never scroll.
+     */
+    overflow: visible;
+
     max-inline-size: 18rem;
     padding: var(--pg-space-2) var(--pg-space-3);
     border: 0;

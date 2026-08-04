@@ -123,15 +123,22 @@
   }
 
   .pg-nav__subnav .pg-nav__list {
-    padding-inline: 0;
     padding-block: 1px;
+    /**
+     * The inline-start padding is what separates an item's hover background
+     * from the guide line. With no padding the item box starts flush against
+     * the border, so the hover fill crowded the line and the two read as one
+     * smudged shape. The item gives back the same amount, so the label stays
+     * where it was.
+     */
+    padding-inline: var(--pg-space-2) 0;
     margin-inline-start: calc(var(--pg-nav-indent) + var(--pg-space-2));
     border-inline-start: 1px solid var(--pg-border-subtle);
   }
 
   .pg-nav__subnav .pg-nav__item {
     font-weight: var(--pg-weight-normal);
-    padding-inline-start: var(--pg-space-4);
+    padding-inline-start: var(--pg-space-2);
   }
 
   /* ------------------------------------------------------------------ *
