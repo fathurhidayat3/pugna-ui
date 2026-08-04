@@ -40,15 +40,23 @@ const NON_ANIMATABLE_LAYOUT = [
   "flex-flow",
 ];
 
-/** Rules whose selector targets an open/expanded state of a discrete component. */
+/**
+ * Rules whose selector targets the open state of a component that transitions
+ * display discretely — `<dialog open>`, and popovers in either the native or
+ * the fallback form.
+ */
+const OPEN_STATE = /\[open\]|:popover-open|\[data-pg-open\]/;
+
 function openStateRules(source: string): { selector: string; body: string }[] {
   const found: { selector: string; body: string }[] = [];
-  const pattern = /([^{}]*\[open\][^{}]*)\{([^{}]*)\}/g;
+  const pattern = /([^{}]+)\{([^{}]*)\}/g;
   let match: RegExpExecArray | null;
   while ((match = pattern.exec(source))) {
     const selector = match[1]!.trim();
-    // @starting-style blocks describe the pre-open frame, not the open state.
-    if (selector.startsWith("@")) continue;
+    // @starting-style and other at-rules describe the pre-open frame or wrap
+    // other rules; neither is the open state itself.
+    if (selector.startsWith("@") || selector.includes("@")) continue;
+    if (!OPEN_STATE.test(selector)) continue;
     found.push({ selector, body: match[2]! });
   }
   return found;
@@ -58,7 +66,9 @@ describe("discrete display transitions", () => {
   it("finds the open-state rules it is meant to be checking", () => {
     const rules = openStateRules(css);
     expect(rules.length).toBeGreaterThan(0);
+    // Both families must actually be reached, or the guard passes vacuously.
     expect(rules.some((r) => r.selector.includes(".pg-modal"))).toBe(true);
+    expect(rules.some((r) => r.selector.includes(":popover-open"))).toBe(true);
   });
 
   it("declares no non-animatable layout property in an [open] rule", () => {

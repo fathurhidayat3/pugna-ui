@@ -1,0 +1,140 @@
+/**
+ * Menu — a dropdown of actions.
+ *
+ * Rendered as a native popover, so it lives in the top layer and cannot be
+ * clipped by an ancestor's `overflow: hidden`. v1's dropdown sat in the normal
+ * flow and was cut in half by any card or table wrapper it appeared inside.
+ *
+ * `:where(:popover-open, [data-pg-open])` is a forgiving selector list: a
+ * browser that does not understand `:popover-open` ignores that entry instead
+ * of discarding the whole rule, so the attribute fallback still styles.
+ */
+
+@layer pugna.components {
+  .pg-menu {
+    /* The UA gives [popover] `inset: 0`, which would stretch it edge to edge.
+       The Behavior writes the real coordinates as inline styles. */
+    inset: auto;
+    margin: 0;
+
+    min-inline-size: 11rem;
+    max-inline-size: 20rem;
+    max-block-size: min(24rem, 100dvh - var(--pg-space-8));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: var(--pg-space-1);
+    border: 1px solid var(--pg-border-subtle);
+    border-radius: var(--pg-radius-md);
+    background: var(--pg-surface-raised);
+    box-shadow: var(--pg-shadow-lg);
+    color: var(--pg-text-default);
+
+    /* Without the popover API there is no top layer, so a z-index is needed. */
+    z-index: var(--pg-z-popover);
+
+    opacity: 0;
+    scale: 0.97;
+    transition:
+      opacity var(--pg-duration-fast) var(--pg-ease-standard),
+      scale var(--pg-duration-fast) var(--pg-ease-emphasized),
+      display var(--pg-duration-fast) allow-discrete,
+      overlay var(--pg-duration-fast) allow-discrete;
+
+    &:where(:popover-open, [data-pg-open]) {
+      opacity: 1;
+      scale: 1;
+    }
+
+    @starting-style {
+      &:where(:popover-open, [data-pg-open]) {
+        opacity: 0;
+        scale: 0.97;
+      }
+    }
+
+    /* Grow from the edge nearest the trigger. */
+    &[data-pg-placement^="top"] {
+      transform-origin: bottom center;
+    }
+    &[data-pg-placement^="bottom"] {
+      transform-origin: top center;
+    }
+  }
+
+  .pg-menu__item {
+    inline-size: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-3);
+
+    padding: var(--pg-space-2) var(--pg-space-3);
+    border-radius: var(--pg-radius-sm);
+
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: var(--pg-text-sm);
+    text-align: start;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover:not([disabled], [aria-disabled="true"]) {
+      background: var(--pg-primary-ghost-bg-hover);
+    }
+
+    /* Keyboard focus moves between items, so the focused item must read as
+       selected without waiting for a hover that will never come. */
+    &:focus-visible {
+      background: var(--pg-primary-ghost-bg-hover);
+      outline-offset: -2px;
+    }
+
+    &[disabled],
+    &[aria-disabled="true"] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &[data-pg-intent="danger"] {
+      color: var(--pg-danger-text);
+
+      &:hover:not([disabled], [aria-disabled="true"]),
+      &:focus-visible {
+        background: var(--pg-danger-ghost-bg-hover);
+      }
+    }
+  }
+
+  .pg-menu__icon {
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* Pushes a keyboard shortcut or count to the trailing edge. */
+  .pg-menu__trailing {
+    margin-inline-start: auto;
+    padding-inline-start: var(--pg-space-4);
+    color: var(--pg-text-subtle);
+    font-size: var(--pg-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pg-menu__separator {
+    block-size: 1px;
+    margin: var(--pg-space-1) 0;
+    background: var(--pg-border-subtle);
+    border: 0;
+  }
+
+  .pg-menu__label {
+    padding: var(--pg-space-2) var(--pg-space-3) var(--pg-space-1);
+    font-size: var(--pg-text-xs);
+    font-weight: var(--pg-weight-bold);
+    letter-spacing: var(--pg-tracking-wider);
+    text-transform: uppercase;
+    color: var(--pg-text-subtle);
+  }
+}

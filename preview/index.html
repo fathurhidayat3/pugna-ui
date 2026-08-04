@@ -465,6 +465,58 @@
     </section>
 
     <section>
+      <h2>Menu &amp; tooltip</h2>
+      <p class="lede">Both are native popovers, so the top layer, light dismiss and Escape come from the platform &mdash; a menu inside a card with <code>overflow: hidden</code> is no longer clipped, which is how v1's dropdown failed. Placement is ~120 lines of our own maths, not a dependency.</p>
+      <div class="panel" style="display:flex;gap:var(--pg-space-3);flex-wrap:wrap;align-items:center">
+        <button class="pg-btn" data-pg-menu="#actions-menu" id="actions-trigger">Actions</button>
+        <div class="pg-menu" id="actions-menu" role="menu">
+          <p class="pg-menu__label">Invoice</p>
+          <button class="pg-menu__item" role="menuitem">Rename<span class="pg-menu__trailing">F2</span></button>
+          <button class="pg-menu__item" role="menuitem">Duplicate<span class="pg-menu__trailing">Ctrl D</span></button>
+          <button class="pg-menu__item" role="menuitem">Archive</button>
+          <button class="pg-menu__item" role="menuitem" disabled>Restore</button>
+          <hr class="pg-menu__separator">
+          <button class="pg-menu__item" role="menuitem" data-pg-intent="danger">Delete</button>
+        </div>
+
+        <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-menu="#place-menu"
+                data-pg-placement="top-end">Opens upward</button>
+        <div class="pg-menu" id="place-menu" role="menu">
+          <button class="pg-menu__item" role="menuitem">Above, end-aligned</button>
+          <button class="pg-menu__item" role="menuitem">Flips if it will not fit</button>
+        </div>
+
+        <button class="pg-btn pg-btn--icon pg-btn--subtle pg-btn--neutral"
+                aria-label="Delete invoice" data-pg-tooltip="#tip-delete">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13"/></svg>
+        </button>
+        <div class="pg-tooltip" id="tip-delete" role="tooltip">Permanently delete this invoice</div>
+
+        <button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-tooltip="#tip-focus">
+          Focus me with Tab
+        </button>
+        <div class="pg-tooltip" id="tip-focus" role="tooltip">
+          Tooltips appear on keyboard focus too, not only on hover.
+        </div>
+
+        <small id="menu-log" style="margin-inline-start:auto"></small>
+      </div>
+
+      <div class="pg-card" style="margin-top:var(--pg-space-4);overflow:hidden">
+        <div class="pg-card__body" style="display:flex;align-items:center;gap:var(--pg-space-4)">
+          <p style="margin:0;font-size:var(--pg-text-sm);color:var(--pg-text-muted)">
+            This card has <code>overflow: hidden</code>. The menu escapes it because it is in the top layer.
+          </p>
+          <button class="pg-btn pg-btn--sm pg-btn--subtle" data-pg-menu="#clipped-menu">Open here</button>
+          <div class="pg-menu" id="clipped-menu" role="menu">
+            <button class="pg-menu__item" role="menuitem">Not clipped</button>
+            <button class="pg-menu__item" role="menuitem">Still not clipped</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>Modal</h2>
       <p class="lede">A native <code>&lt;dialog&gt;</code>. Focus containment, focus restore, Esc, and top-layer stacking come from the platform; the Behavior adds scroll locking, backdrop-click, dismiss triggers, and a cancelable close.</p>
       <div class="panel">
@@ -559,6 +611,11 @@
         <td data-pg-numeric>${money(balance)}</td>
       </tr>`;
     }).join("");
+
+    const menuLog = document.getElementById("menu-log");
+    document.addEventListener("pg:menu:select", (e) => {
+      menuLog.textContent = `selected: ${e.detail.item.textContent.trim()}`;
+    });
 
     const log = document.getElementById("modal-log");
     const say = (msg) => { log.textContent = msg; };

@@ -1,0 +1,83 @@
+/**
+ * Tooltip.
+ *
+ * The arrow is a rotated square drawn on a pseudo-element and offset along the
+ * tooltip's cross axis by `--pg-arrow-offset`, which the Behavior writes after
+ * positioning. That keeps the arrow pointing at the trigger even when the
+ * tooltip has been shifted sideways to stay on screen.
+ */
+
+@layer pugna.components {
+  .pg-tooltip {
+    --pg-tooltip-bg: var(--pg-neutral-900);
+    --pg-tooltip-arrow: 6px;
+
+    inset: auto;
+    margin: 0;
+
+    max-inline-size: 18rem;
+    padding: var(--pg-space-2) var(--pg-space-3);
+    border: 0;
+    border-radius: var(--pg-radius-sm);
+
+    background: var(--pg-tooltip-bg);
+    color: var(--pg-neutral-50);
+    font-size: var(--pg-text-xs);
+    line-height: var(--pg-leading-snug);
+    text-wrap: pretty;
+
+    z-index: var(--pg-z-tooltip);
+    /* A tooltip must never swallow the pointer that is hovering the trigger. */
+    pointer-events: none;
+
+    opacity: 0;
+    transition:
+      opacity var(--pg-duration-fast) var(--pg-ease-standard),
+      display var(--pg-duration-fast) allow-discrete,
+      overlay var(--pg-duration-fast) allow-discrete;
+
+    &:where(:popover-open, [data-pg-open]) {
+      opacity: 1;
+    }
+
+    @starting-style {
+      &:where(:popover-open, [data-pg-open]) {
+        opacity: 0;
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inline-size: var(--pg-tooltip-arrow);
+      block-size: var(--pg-tooltip-arrow);
+      background: var(--pg-tooltip-bg);
+      rotate: 45deg;
+    }
+
+    /* The arrow sits on the face opposite the side the tooltip was placed on. */
+    &[data-pg-placement^="top"]::after {
+      inset-block-end: calc(var(--pg-tooltip-arrow) / -2);
+      inset-inline-start: calc(var(--pg-arrow-offset, 50%) - var(--pg-tooltip-arrow) / 2);
+    }
+    &[data-pg-placement^="bottom"]::after {
+      inset-block-start: calc(var(--pg-tooltip-arrow) / -2);
+      inset-inline-start: calc(var(--pg-arrow-offset, 50%) - var(--pg-tooltip-arrow) / 2);
+    }
+    &[data-pg-placement^="left"]::after {
+      inset-inline-end: calc(var(--pg-tooltip-arrow) / -2);
+      inset-block-start: calc(var(--pg-arrow-offset, 50%) - var(--pg-tooltip-arrow) / 2);
+    }
+    &[data-pg-placement^="right"]::after {
+      inset-inline-start: calc(var(--pg-tooltip-arrow) / -2);
+      inset-block-start: calc(var(--pg-arrow-offset, 50%) - var(--pg-tooltip-arrow) / 2);
+    }
+  }
+
+  /* Tooltips keep a dark surface in both schemes — inverting them would make a
+     tooltip indistinguishable from the panel it floats over. */
+  [data-pg-scheme="dark"] .pg-tooltip,
+  .pg-tooltip:where([data-pg-scheme="dark"] *) {
+    --pg-tooltip-bg: var(--pg-neutral-700);
+  }
+}

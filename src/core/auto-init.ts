@@ -4,6 +4,8 @@ import { PasswordToggle } from "./password-toggle.js";
 import { Dismissible } from "./dismissible.js";
 import { Sidebar } from "./sidebar.js";
 import { Tabs } from "./tabs.js";
+import { Menu } from "./menu.js";
+import { Tooltip } from "./tooltip.js";
 
 /**
  * Attaches Behaviors declaratively, for consumers with no build step and no
@@ -53,6 +55,43 @@ export function autoInit(scope?: ParentNode): AutoInitResult {
     bindings.add(() => {
       modal.detach();
       attached.delete(dialog);
+    });
+  }
+
+  // Floating components are wired from the trigger, which names its target.
+  for (const trigger of root.querySelectorAll<HTMLElement>("[data-pg-menu]")) {
+    if (attachedToggles.has(trigger)) continue;
+    const menu = document.querySelector<HTMLElement>(trigger.dataset.pgMenu!);
+    if (!menu) {
+      console.warn(`Pugna: no menu matches "${trigger.dataset.pgMenu}".`, trigger);
+      continue;
+    }
+    const behavior = Menu.attach(trigger, menu, {
+      placement: (trigger.dataset.pgPlacement as never) ?? undefined,
+    });
+    attachedToggles.add(trigger);
+    behaviors.push(behavior);
+    bindings.add(() => {
+      behavior.detach();
+      attachedToggles.delete(trigger);
+    });
+  }
+
+  for (const trigger of root.querySelectorAll<HTMLElement>("[data-pg-tooltip]")) {
+    if (attachedToggles.has(trigger)) continue;
+    const tip = document.querySelector<HTMLElement>(trigger.dataset.pgTooltip!);
+    if (!tip) {
+      console.warn(`Pugna: no tooltip matches "${trigger.dataset.pgTooltip}".`, trigger);
+      continue;
+    }
+    const behavior = Tooltip.attach(trigger, tip, {
+      placement: (trigger.dataset.pgPlacement as never) ?? undefined,
+    });
+    attachedToggles.add(trigger);
+    behaviors.push(behavior);
+    bindings.add(() => {
+      behavior.detach();
+      attachedToggles.delete(trigger);
     });
   }
 

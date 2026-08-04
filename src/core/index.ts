@@ -9,6 +9,15 @@
 export { Modal } from "./modal.js";
 export type { ModalOptions, ModalCloseReason } from "./modal.js";
 
+export { Menu } from "./menu.js";
+export type { MenuOptions } from "./menu.js";
+
+export { Tooltip } from "./tooltip.js";
+export type { TooltipOptions } from "./tooltip.js";
+
+export type { Placement, Side, Alignment } from "./internal/position.js";
+export { computePosition } from "./internal/position.js";
+
 export { Tabs } from "./tabs.js";
 export type { TabsOptions } from "./tabs.js";
 
