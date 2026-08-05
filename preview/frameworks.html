@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frameworks — Pugna</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <link rel="stylesheet" href="./_docs.css">
+</head>
+<body>
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+  <div class="pg-app">
+    <div class="pg-app__scrim" aria-hidden="true"></div>
+    <aside class="pg-app__sidebar" data-docs-sidebar></aside>
+
+    <div class="pg-app__main">
+      <header class="pg-app__header" data-docs-header></header>
+      <main class="pg-app__content" id="content" tabindex="-1">
+
+        <div class="docs-prose">
+          <p class="docs-lede">
+            Pugna has no framework requirement and no wrapper components. The stylesheet is just
+            CSS, and a behavior is a plain object you attach to an element and detach when it goes
+            away. That maps onto every framework's lifecycle in the same three lines.
+          </p>
+        </div>
+
+        <section class="docs-section" id="rules">
+          <h2>The whole contract</h2>
+          <p>
+            Three rules cover every integration. Everything below is these rules written in a
+            particular syntax.
+          </p>
+          <ol>
+            <li><strong>Attach after the element exists</strong> — in a mount effect, never during render.</li>
+            <li><strong>Detach when it goes away</strong> — every behavior fully reverses itself.</li>
+            <li><strong>Import is always safe</strong> — nothing touches the DOM at module scope, so server rendering never breaks.</li>
+          </ol>
+          <div class="docs-note">
+            <p>
+              Attaching twice to the same element gives you two behaviors fighting over one node.
+              If a framework may re-run your setup, detach in the cleanup — which is what the
+              examples below do.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="plain">
+          <h2>Plain HTML</h2>
+          <p>
+            With no build step, one call wires every component on the page. It is idempotent, so
+            calling it again after injecting markup is safe.
+          </p>
+          <div class="docs-code"><code>&lt;link rel="stylesheet" href="/node_modules/pugna/dist/pugna.css"&gt;
+
+&lt;button class="pg-btn" data-pg-modal="#confirm"&gt;Delete&lt;/button&gt;
+&lt;dialog class="pg-modal" id="confirm"&gt;…&lt;/dialog&gt;
+
+&lt;script type="module"&gt;
+  import { autoInit } from "/node_modules/pugna/dist/pugna.js";
+  autoInit();
+&lt;/script&gt;</code></div>
+          <p>
+            Applications with a component lifecycle should attach explicitly instead, so detach
+            lines up with unmount.
+          </p>
+        </section>
+
+        <section class="docs-section" id="react">
+          <h2>React</h2>
+          <p>
+            Attach in <code>useEffect</code> and return the detach. The cleanup runs on unmount and
+            before every re-run, so Strict Mode's double-invoke is handled for free.
+          </p>
+          <div class="docs-code"><code>import { useEffect, useRef } from "react";
+import { Modal } from "pugna";
+import "pugna/css";
+
+export function ConfirmDialog({ open, onClose, children }) {
+  const ref = useRef(null);
+
+  useEffect(() =&gt; {
+    const modal = Modal.attach(ref.current);
+    return () =&gt; modal.detach();
+  }, []);
+
+  useEffect(() =&gt; {
+    const dialog = ref.current;
+    const onCloseEvent = () =&gt; onClose();
+    dialog.addEventListener("pg:modal:close", onCloseEvent);
+    return () =&gt; dialog.removeEventListener("pg:modal:close", onCloseEvent);
+  }, [onClose]);
+
+  useEffect(() =&gt; {
+    // Drive it from props by calling the behavior, not by re-rendering it.
+    const dialog = ref.current;
+    if (open &amp;&amp; !dialog.open) dialog.showModal();
+    if (!open &amp;&amp; dialog.open) dialog.close();
+  }, [open]);
+
+  return (
+    &lt;dialog className="pg-modal" ref={ref}&gt;
+      &lt;div className="pg-modal__body"&gt;{children}&lt;/div&gt;
+    &lt;/dialog&gt;
+  );
+}</code></div>
+          <div class="docs-note">
+            <p>
+              Pugna's classes are strings, so most components need no JavaScript at all in React —
+              <code>&lt;button className="pg-btn pg-btn--danger"&gt;</code> is the whole integration.
+              Only the interactive ones need a behavior.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="vue">
+          <h2>Vue</h2>
+          <p>Attach in <code>onMounted</code>, detach in <code>onBeforeUnmount</code>.</p>
+          <div class="docs-code"><code>&lt;script setup&gt;
+import { ref, onMounted, onBeforeUnmount } from "vue";
+import { Tabs } from "pugna";
+import "pugna/css";
+
+const el = ref(null);
+let tabs;
+
+onMounted(() =&gt; { tabs = Tabs.attach(el.value); });
+onBeforeUnmount(() =&gt; tabs?.detach());
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="pg-tabs" ref="el"&gt;
+    &lt;div class="pg-tabs__list" role="tablist"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></div>
+        </section>
+
+        <section class="docs-section" id="svelte">
+          <h2>Svelte</h2>
+          <p>
+            An action is the natural fit: it receives the node on mount and its
+            <code>destroy</code> runs on unmount, which is exactly the attach/detach pair.
+          </p>
+          <div class="docs-code"><code>&lt;script&gt;
+  import { Menu } from "pugna";
+  import "pugna/css";
+
+  function menu(node, target) {
+    const behavior = Menu.attach(node, document.querySelector(target));
+    return { destroy: () =&gt; behavior.detach() };
+  }
+&lt;/script&gt;
+
+&lt;button class="pg-btn" use:menu={"#actions"}&gt;Actions&lt;/button&gt;
+&lt;div class="pg-menu" id="actions" role="menu"&gt;…&lt;/div&gt;</code></div>
+        </section>
+
+        <section class="docs-section" id="ssr">
+          <h2>Server rendering</h2>
+          <p>
+            The stylesheet needs no JavaScript, so server-rendered markup is styled at first paint —
+            no flash, no hydration step, no layout shift. Importing the behaviors on the server is
+            safe because nothing touches the DOM at module scope.
+          </p>
+          <div class="docs-code"><code>// Safe on the server: no DOM access happens until you call attach.
+import { Modal } from "pugna";</code></div>
+          <p>
+            Calling one on the server is not, and says so rather than throwing a bare
+            <code>ReferenceError</code>:
+          </p>
+          <div class="docs-code"><code>Pugna: Modal.attach needs a DOM. Call it from a client-side lifecycle
+(useEffect, onMounted, onMount) rather than during server rendering.</code></div>
+          <p>
+            For the theme and colour scheme, set the attributes on the server so the correct colours
+            are in the first response. Reading a stored preference on the client and applying it
+            after paint is what causes the flash of the wrong theme.
+          </p>
+          <div class="docs-code"><code>&lt;html data-pg-theme="candy" data-pg-scheme="dark"&gt;</code></div>
+        </section>
+
+        <section class="docs-section" id="events">
+          <h2>Events</h2>
+          <p>
+            Behaviors report through <code>CustomEvent</code>s on the element, which bubble. Two are
+            cancelable: calling <code>preventDefault()</code> refuses the action.
+          </p>
+          <div class="pg-table-wrap">
+            <table class="pg-table">
+              <thead>
+                <tr><th>Event</th><th>Fired on</th><th><code>detail</code></th><th>Cancelable</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>pg:modal:open</code></td><td>the dialog</td><td>—</td><td>No</td></tr>
+                <tr><td><code>pg:modal:close</code></td><td>the dialog</td><td><code>{ returnValue }</code></td><td>No</td></tr>
+                <tr><td><code>pg:modal:request-close</code></td><td>the dialog</td><td><code>{ reason }</code></td><td><strong>Yes</strong></td></tr>
+                <tr><td><code>pg:menu:open</code></td><td>the menu</td><td>—</td><td>No</td></tr>
+                <tr><td><code>pg:menu:close</code></td><td>the menu</td><td>—</td><td>No</td></tr>
+                <tr><td><code>pg:menu:select</code></td><td>the menu</td><td><code>{ item, value }</code></td><td>No</td></tr>
+                <tr><td><code>pg:tooltip:show</code></td><td>the tooltip</td><td>—</td><td>No</td></tr>
+                <tr><td><code>pg:tooltip:hide</code></td><td>the tooltip</td><td>—</td><td>No</td></tr>
+                <tr><td><code>pg:toast:show</code></td><td>the toast</td><td>—</td><td>No</td></tr>
+                <tr><td><code>pg:toast:dismiss</code></td><td>the toast</td><td>—</td><td>No</td></tr>
+                <tr><td><code>pg:tabs:change</code></td><td>the tab group</td><td><code>{ tab, panel }</code></td><td>No</td></tr>
+                <tr><td><code>pg:sidebar:change</code></td><td>the app shell</td><td><code>{ state, mode }</code></td><td>No</td></tr>
+                <tr><td><code>pg:nav-group:toggle</code></td><td>the group trigger</td><td><code>{ expanded }</code></td><td>No</td></tr>
+                <tr><td><code>pg:password-toggle:change</code></td><td>the toggle button</td><td><code>{ revealed }</code></td><td>No</td></tr>
+                <tr><td><code>pg:dismiss</code></td><td>the dismissible element</td><td>—</td><td><strong>Yes</strong></td></tr>
+                <tr><td><code>pg:dismissed</code></td><td>the dismissible element</td><td>—</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <code>pg:modal:request-close</code> reports <em>why</em> the close was asked for —
+            <code>escape</code>, <code>backdrop</code>, <code>dismiss</code>, or <code>api</code> —
+            so a guard can refuse an accidental dismissal while still honouring an explicit one.
+          </p>
+          <div class="docs-code"><code>dialog.addEventListener("pg:modal:request-close", (event) =&gt; {
+  if (event.detail.reason !== "dismiss" &amp;&amp; formIsDirty) {
+    event.preventDefault();
+  }
+});</code></div>
+        </section>
+
+        <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./_shell.js"></script>
+</body>
+</html>

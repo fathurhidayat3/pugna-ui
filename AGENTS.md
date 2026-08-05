@@ -207,6 +207,13 @@ The docs site is the test bed: `npm run dev`, then `/preview/index.html`.
 
 ---
 
+## Roadmap
+
+[ROADMAP.md](ROADMAP.md) holds the plan: what is done, what is next and in what
+order, what was considered and deliberately rejected, and the known limitations
+that are decisions rather than bugs. Read the rejected list before proposing
+framework wrapper packages or an icon set — both were declined on purpose.
+
 ## State
 
 Shipped components: accordion, alert, badge, button, card, choice controls

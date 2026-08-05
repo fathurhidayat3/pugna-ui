@@ -18,6 +18,7 @@ export const nav = [
     label: "Foundations",
     items: [
       { label: "Overview", href: "index.html" },
+      { label: "Frameworks", href: "frameworks.html" },
       { label: "Colour & themes", href: "colour.html" },
       { label: "Tokens", href: "tokens.html" },
     ],

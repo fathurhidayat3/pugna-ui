@@ -119,6 +119,11 @@ Menu and tooltip degrade to a `z-index`-positioned fallback where the popover
 API is missing, but they are no longer guaranteed to escape an ancestor's
 `overflow: hidden` there. Everything else is unaffected.
 
+## Roadmap
+
+What is built, what is next, and what was deliberately left out:
+[ROADMAP.md](ROADMAP.md).
+
 ## License
 
 MIT. Originally by [Al Jazari Studio](https://github.com/aljazari-studio) and
