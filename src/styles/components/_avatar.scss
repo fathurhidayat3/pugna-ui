@@ -1,0 +1,133 @@
+/**
+ * Avatar.
+ *
+ * An avatar is decoration attached to a name that is almost always already on
+ * screen. When it is, the image takes `alt=""` — otherwise the name is
+ * announced twice. Give it real alt text only when the avatar stands alone.
+ *
+ *   <span class="pg-avatar"><img src="…" alt=""></span>
+ *   <span class="pg-avatar" aria-hidden="true">FH</span>   <!-- initials -->
+ *
+ * Initials are a fallback, not an identity: two people share them often enough
+ * that they should never be the only way to tell users apart.
+ */
+
+@layer pugna.components {
+  .pg-avatar {
+    --pg-avatar-size: 2.5rem;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    inline-size: var(--pg-avatar-size);
+    block-size: var(--pg-avatar-size);
+    border-radius: var(--pg-radius-full);
+    overflow: hidden;
+
+    background: var(--pg-primary-subtle-bg);
+    color: var(--pg-primary-subtle-text);
+
+    /**
+     * Initials scale with the avatar, but not below 10px: the ratio alone puts
+     * the xs size at 8.6px, which is under the point where two capitals are
+     * still reliably distinguishable. Below the floor the box keeps shrinking
+     * and the text stops.
+     */
+    font-size: max(0.625rem, calc(var(--pg-avatar-size) * 0.36));
+    font-weight: var(--pg-weight-semibold);
+    line-height: 1;
+    text-transform: uppercase;
+    user-select: none;
+
+    > img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      /* A portrait crops to the face rather than the chin. */
+      object-position: center top;
+    }
+  }
+
+  .pg-avatar--xs { --pg-avatar-size: 1.5rem; }
+  .pg-avatar--sm { --pg-avatar-size: 2rem; }
+  .pg-avatar--lg { --pg-avatar-size: 3rem; }
+  .pg-avatar--xl { --pg-avatar-size: 4rem; }
+
+  .pg-avatar--square {
+    border-radius: var(--pg-radius-md);
+  }
+
+  @each $intent in "primary", "accent", "info", "success", "warning", "danger" {
+    .pg-avatar--#{$intent} {
+      background: var(--pg-#{$intent}-subtle-bg);
+      color: var(--pg-#{$intent}-subtle-text);
+    }
+  }
+
+  /**
+   * Presence indicator.
+   *
+   * The ring is drawn in the surface colour so the dot reads as sitting on top
+   * of the avatar rather than punched into it. Colour alone does not carry the
+   * state — pair it with a title or adjacent text.
+   */
+  .pg-avatar-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .pg-avatar__status {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: var(--pg-radius-full);
+    box-shadow: 0 0 0 2px var(--pg-surface-default);
+
+    background: var(--pg-neutral-400);
+
+    &[data-pg-status="online"] { background: var(--pg-success-solid-bg); }
+    &[data-pg-status="busy"] { background: var(--pg-danger-solid-bg); }
+    &[data-pg-status="away"] { background: var(--pg-warning-solid-bg); }
+  }
+
+  /**
+   * Stacked group.
+   *
+   * Overlapping avatars need a ring in the surface colour to stay separable,
+   * and the DOM order is reversed visually so earlier avatars sit on top —
+   * otherwise each one is obscured by the next.
+   */
+  .pg-avatar-group {
+    display: inline-flex;
+    align-items: center;
+
+    /* Hover raises one out of the stack so it can be identified. */
+    .pg-avatar {
+      box-shadow: 0 0 0 2px var(--pg-surface-default);
+      transition: translate var(--pg-duration-fast) var(--pg-ease-standard);
+
+      &:not(:first-child) {
+        margin-inline-start: calc(var(--pg-avatar-size) * -0.3);
+      }
+
+      &:hover {
+        translate: 0 -2px;
+        z-index: var(--pg-z-raised);
+      }
+    }
+  }
+
+  /* "+3" overflow counter closing a stack. */
+  .pg-avatar--count {
+    background: var(--pg-surface-subtle);
+    color: var(--pg-text-muted);
+    font-variant-numeric: tabular-nums;
+    text-transform: none;
+  }
+}

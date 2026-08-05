@@ -1,0 +1,97 @@
+/**
+ * Empty state.
+ *
+ * The most-skipped component in an admin interface and the most noticed when it
+ * is missing. An empty table with no explanation reads as a bug.
+ *
+ * Three distinct situations share this shape, and they need different words:
+ *   nothing yet   — the feature works, there is simply no data. Offer the
+ *                   action that creates the first item.
+ *   no results    — a filter or search excluded everything. Offer to clear it,
+ *                   and repeat the query so the reader knows what was searched.
+ *   error         — something failed. Say what, and offer to retry.
+ *
+ * Only the error case is an alert; the other two are ordinary content and must
+ * not be announced as problems.
+ */
+
+@layer pugna.components {
+  .pg-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pg-space-3);
+
+    padding: var(--pg-space-10) var(--pg-space-6);
+    text-align: center;
+    /* Long prose centred across a wide table is hard to read; the measure is
+       capped rather than filling the container. */
+    max-inline-size: 28rem;
+    margin-inline: auto;
+  }
+
+  .pg-empty__icon {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    color: var(--pg-text-subtle);
+    /* Decorative: the heading below carries the meaning. Mark it aria-hidden
+       in the markup as well. */
+  }
+
+  .pg-empty__title {
+    margin: 0;
+    font-size: var(--pg-text-lg);
+    font-weight: var(--pg-weight-bold);
+    color: var(--pg-text-default);
+    line-height: var(--pg-leading-snug);
+    text-wrap: balance;
+  }
+
+  .pg-empty__message {
+    margin: 0;
+    font-size: var(--pg-text-sm);
+    color: var(--pg-text-muted);
+    line-height: var(--pg-leading-normal);
+    text-wrap: pretty;
+  }
+
+  .pg-empty__actions {
+    display: flex;
+    gap: var(--pg-space-3);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-block-start: var(--pg-space-2);
+  }
+
+  /* Sitting inside a card or table, where the surrounding chrome already
+     supplies the frame. */
+  .pg-empty--compact {
+    padding: var(--pg-space-8) var(--pg-space-4);
+    gap: var(--pg-space-2);
+
+    .pg-empty__icon {
+      inline-size: 2rem;
+      block-size: 2rem;
+    }
+
+    .pg-empty__title {
+      font-size: var(--pg-text-md);
+    }
+  }
+
+  /* Standalone, as a whole page or an empty panel. */
+  .pg-empty--bordered {
+    border: 1px dashed var(--pg-border-default);
+    border-radius: var(--pg-radius-lg);
+    max-inline-size: none;
+
+    > * {
+      max-inline-size: 28rem;
+    }
+  }
+
+  .pg-empty--danger .pg-empty__icon {
+    color: var(--pg-danger-text);
+  }
+}

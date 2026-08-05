@@ -20,9 +20,10 @@ verified in a browser. Nothing here is published to npm yet.
 - Spacing, type, radius, elevation, motion, and z-index scales.
 
 **Components**
-Accordion, alert, badge, button, card, choice controls (checkbox / radio /
-switch), drawer, field, input / select / textarea, layout shell, list, menu,
-modal, nav, table, tabs, toast, tooltip.
+Accordion, alert, avatar, badge, breadcrumb, button, card, choice controls
+(checkbox / radio / switch), drawer, empty state, field, input / select /
+textarea, layout shell, list, menu, modal, nav, pagination, progress,
+skeleton, table, tabs, toast, tooltip.
 
 **Behaviors**
 `Modal`, `Menu`, `Tooltip`, `Toaster`, `Tabs`, `Sidebar`, `PasswordToggle`,
@@ -33,6 +34,8 @@ modal, nav, table, tabs, toast, tooltip.
 - 104 tests, including CSS contract tests that compile the stylesheet and assert
   on it.
 - Documentation site with a generated search index and scroll-spy.
+- A visually-hidden utility, the one utility Pugna ships, in its own cascade
+  layer so it wins without extra specificity.
 - Zero runtime dependencies.
 
 ---
@@ -45,13 +48,7 @@ Ordered by how often an admin interface actually needs them.
 
 | Component | Notes |
 | --- | --- |
-| Pagination | Table companion; needed before the table is genuinely usable. |
-| Progress | Determinate and indeterminate. `<progress>` where it fits. |
-| Skeleton | Loading placeholder. Must respect `prefers-reduced-motion`. |
-| Empty state | The most-skipped component in admin UIs and the most noticed. |
-| Avatar | Image, initials fallback, and a group/stack variant. |
-| Breadcrumb | `<nav aria-label>` with `aria-current="page"` on the last item. |
-| Combobox | The only genuinely hard one — see below. |
+| Combobox | The only one left, and the only genuinely hard one — see below. |
 
 **Combobox** deserves its own note. A native `<select>` covers most cases and is
 already the recommended default. A custom combobox is only worth building for

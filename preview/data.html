@@ -281,6 +281,128 @@
 
         </section>
 
+
+        <section class="docs-section" id="pagination">
+          <h2>Pagination</h2>
+          <p>
+            Links whenever each page has its own URL — that is what makes a page shareable,
+            bookmarkable, and openable in a new tab. Use buttons only when paging genuinely does not
+            change the address.
+          </p>
+
+          <div class="docs-specimen docs-specimen--stack">
+            <div class="pg-pagination-bar">
+              <p class="pg-pagination__status">Showing <strong>21–40</strong> of <strong>480</strong></p>
+              <nav class="pg-pagination" aria-label="Pagination">
+                <a class="pg-pagination__item" href="#pagination" rel="prev" aria-label="Previous page">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+                </a>
+                <a class="pg-pagination__item" href="#pagination" data-pg-page>1</a>
+                <span class="pg-pagination__gap" aria-hidden="true">…</span>
+                <a class="pg-pagination__item" href="#pagination" data-pg-page>3</a>
+                <a class="pg-pagination__item" href="#pagination" aria-current="page">4</a>
+                <a class="pg-pagination__item" href="#pagination" data-pg-page>5</a>
+                <span class="pg-pagination__gap" aria-hidden="true">…</span>
+                <a class="pg-pagination__item" href="#pagination" data-pg-page>24</a>
+                <a class="pg-pagination__item" href="#pagination" rel="next" aria-label="Next page">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+                </a>
+              </nav>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;nav class="pg-pagination" aria-label="Pagination"&gt;
+  &lt;a class="pg-pagination__item" href="?page=3" rel="prev" aria-label="Previous page"&gt;…&lt;/a&gt;
+  &lt;a class="pg-pagination__item" href="?page=1" data-pg-page&gt;1&lt;/a&gt;
+  &lt;span class="pg-pagination__gap" aria-hidden="true"&gt;…&lt;/span&gt;
+  &lt;a class="pg-pagination__item" href="?page=4" aria-current="page"&gt;4&lt;/a&gt;
+&lt;/nav&gt;</code></div>
+
+          <h3>First and last page</h3>
+          <p>
+            Disable the arrows with <code>aria-disabled="true"</code> rather than removing them. A
+            control that vanishes shifts everything beside it, and the reader loses their place.
+          </p>
+          <div class="docs-specimen">
+            <nav class="pg-pagination" aria-label="Pagination example, first page">
+              <a class="pg-pagination__item" aria-disabled="true" aria-label="Previous page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+              </a>
+              <a class="pg-pagination__item" href="#pagination" aria-current="page">1</a>
+              <a class="pg-pagination__item" href="#pagination" data-pg-page>2</a>
+              <a class="pg-pagination__item" href="#pagination" rel="next" aria-label="Next page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+              </a>
+            </nav>
+          </div>
+
+          <div class="docs-note">
+            <p>
+              The <code>&lt;nav&gt;</code> carries its own label. A page usually has more than one
+              landmark, and "Pagination" is how a screen-reader user tells them apart.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="avatar">
+          <h2>Avatar</h2>
+          <p>
+            An avatar almost always sits beside a name that is already on screen. When it does, the
+            image takes <code>alt=""</code> — otherwise the name is announced twice. Give it real
+            alt text only when the avatar stands alone.
+          </p>
+
+          <div class="docs-specimen">
+            <span class="pg-avatar pg-avatar--xs">FH</span>
+            <span class="pg-avatar pg-avatar--sm">AK</span>
+            <span class="pg-avatar">FH</span>
+            <span class="pg-avatar pg-avatar--lg pg-avatar--accent">BL</span>
+            <span class="pg-avatar pg-avatar--xl pg-avatar--success">CD</span>
+            <span class="pg-avatar pg-avatar--square pg-avatar--warning">SQ</span>
+          </div>
+
+          <div class="docs-code"><code>&lt;span class="pg-avatar"&gt;&lt;img src="/me.jpg" alt=""&gt;&lt;/span&gt;
+&lt;span class="pg-avatar pg-avatar--lg" aria-hidden="true"&gt;FH&lt;/span&gt;</code></div>
+
+          <h3>Presence</h3>
+          <p>
+            The dot is colour only, so it needs a text equivalent beside it — the
+            <code>title</code> here, or adjacent copy.
+          </p>
+          <div class="docs-specimen">
+            <span class="pg-avatar-wrap">
+              <span class="pg-avatar">ON</span>
+              <span class="pg-avatar__status" data-pg-status="online" title="Online"></span>
+            </span>
+            <span class="pg-avatar-wrap">
+              <span class="pg-avatar">BY</span>
+              <span class="pg-avatar__status" data-pg-status="busy" title="Busy"></span>
+            </span>
+            <span class="pg-avatar-wrap">
+              <span class="pg-avatar">AW</span>
+              <span class="pg-avatar__status" data-pg-status="away" title="Away"></span>
+            </span>
+          </div>
+
+          <h3>Group</h3>
+          <p>Hover one to raise it out of the stack.</p>
+          <div class="docs-specimen">
+            <div class="pg-avatar-group">
+              <span class="pg-avatar pg-avatar--sm">FH</span>
+              <span class="pg-avatar pg-avatar--sm pg-avatar--accent">AK</span>
+              <span class="pg-avatar pg-avatar--sm pg-avatar--success">BL</span>
+              <span class="pg-avatar pg-avatar--sm pg-avatar--count">+7</span>
+            </div>
+          </div>
+
+          <div class="docs-note">
+            <p>
+              Initials are a fallback, not an identity. Two people share them often enough that they
+              should never be the only way to tell users apart.
+            </p>
+          </div>
+        </section>
+
         <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
       </main>
     </div>

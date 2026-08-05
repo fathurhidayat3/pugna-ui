@@ -1,0 +1,58 @@
+/**
+ * Accessibility utilities.
+ *
+ * The one category of utility Pugna ships. Everything else is a component,
+ * but hiding content visually while leaving it available to assistive
+ * technology has no component shape and every application needs it — for live
+ * region announcements, for labels on icon-only controls, for the text that
+ * gives a bare number meaning.
+ *
+ * These sit in the utilities layer, which comes last, so they win against
+ * component styles without needing extra specificity.
+ */
+
+@layer pugna.utilities {
+  /**
+   * Removed from view, kept in the accessibility tree.
+   *
+   * `display: none` and `visibility: hidden` would remove it from that tree
+   * too, which defeats the purpose. The clip-path approach is what keeps the
+   * text announced.
+   *
+   * `white-space: nowrap` matters more than it looks: without it a long string
+   * wraps inside a 1px box, and some screen readers then read it one character
+   * per line.
+   */
+  .pg-visually-hidden {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  /**
+   * Hidden until it receives focus — the skip-link pattern.
+   *
+   * `:focus-within` as well as `:focus`, so a hidden container holding a
+   * focusable control reveals itself when that control is reached.
+   *
+   * The !important above is why this needs its own selector rather than a
+   * modifier: it has to be able to switch the hiding off again.
+   */
+  .pg-visually-hidden-focusable:not(:focus, :focus-within) {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}

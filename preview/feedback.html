@@ -153,6 +153,125 @@ toaster.show(myToastElement, { duration: 0 }); // stays until dismissed</code></
         <div class="pg-tooltip" id="tip-right" role="tooltip">Flips to the other side when there is no room</div>
         <div class="pg-tooltip" id="tip-flip" role="tooltip">Keyboard focus opens this too</div>
 
+
+        <section class="docs-section" id="progress">
+          <h2>Progress</h2>
+          <p>
+            The native <code>&lt;progress&gt;</code>: it reports its value to assistive technology,
+            goes indeterminate simply by omitting <code>value</code>, and needs no ARIA of its own.
+          </p>
+
+          <div class="docs-specimen docs-specimen--stack">
+            <div class="pg-progress-field">
+              <div class="pg-progress-field__header">
+                <label for="pr-1">Uploading invoices</label>
+                <span class="pg-progress-field__value">70%</span>
+              </div>
+              <progress class="pg-progress" id="pr-1" value="70" max="100"></progress>
+            </div>
+            <progress class="pg-progress pg-progress--sm pg-progress--success" value="100" max="100" aria-label="Complete"></progress>
+            <progress class="pg-progress pg-progress--lg pg-progress--danger" value="18" max="100" aria-label="Storage used"></progress>
+          </div>
+
+          <div class="docs-code"><code>&lt;progress class="pg-progress" value="70" max="100"&gt;&lt;/progress&gt;
+&lt;progress class="pg-progress"&gt;&lt;/progress&gt;  &lt;!-- indeterminate --&gt;</code></div>
+
+          <h3>Indeterminate</h3>
+          <p>Omit <code>value</code> when the duration is genuinely unknown.</p>
+          <div class="docs-specimen">
+            <progress class="pg-progress" aria-label="Working"></progress>
+          </div>
+
+          <div class="docs-note">
+            <p>
+              Always pair a bar with the number. A fill proportion is a guess; "70%" is legible.
+              Under <code>prefers-reduced-motion</code> the indeterminate sweep stops but the bar
+              stays, so the busy state is still conveyed.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="skeleton">
+          <h2>Skeleton</h2>
+          <p>
+            A placeholder for content that has not arrived. Skeletons are decoration and must be
+            hidden from assistive technology — a screen reader announcing a dozen empty boxes is
+            worse than silence. Announce the loading state once, from a live region.
+          </p>
+
+          <div class="docs-specimen docs-specimen--stack">
+            <div class="pg-card" style="max-inline-size:24rem">
+              <div class="pg-card__body">
+                <div class="pg-skeleton-group pg-skeleton-group--row" aria-hidden="true">
+                  <span class="pg-skeleton pg-skeleton--circle"></span>
+                  <div class="pg-skeleton-group" style="flex:1">
+                    <span class="pg-skeleton pg-skeleton--heading"></span>
+                    <span class="pg-skeleton pg-skeleton--text"></span>
+                    <span class="pg-skeleton pg-skeleton--text"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-skeleton-group" aria-hidden="true"&gt;
+  &lt;span class="pg-skeleton pg-skeleton--heading"&gt;&lt;/span&gt;
+  &lt;span class="pg-skeleton pg-skeleton--text"&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;p class="pg-visually-hidden" role="status"&gt;Loading invoices…&lt;/p&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              Reach for a skeleton only when it mirrors the shape of what is coming. If it does not,
+              a spinner is more honest — a skeleton that resolves into a different layout reads as
+              the page breaking.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="empty">
+          <h2>Empty state</h2>
+          <p>
+            Three different situations share this shape and need different words. Only the error
+            case is an alert; the other two are ordinary content and must not be announced as
+            problems.
+          </p>
+
+          <div class="docs-specimen docs-specimen--stack">
+            <div class="pg-card">
+              <div class="pg-empty pg-empty--compact">
+                <svg class="pg-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+                <h3 class="pg-empty__title">No invoices yet</h3>
+                <p class="pg-empty__message">Invoices you create will appear here.</p>
+                <div class="pg-empty__actions"><button class="pg-btn">Create invoice</button></div>
+              </div>
+            </div>
+
+            <div class="pg-empty pg-empty--bordered pg-empty--compact">
+              <svg class="pg-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <h3 class="pg-empty__title">No results for “overdue”</h3>
+              <p class="pg-empty__message">Try a different search, or clear the filters.</p>
+              <div class="pg-empty__actions">
+                <button class="pg-btn pg-btn--outline pg-btn--neutral">Clear filters</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-empty"&gt;
+  &lt;svg class="pg-empty__icon" aria-hidden="true"&gt;…&lt;/svg&gt;
+  &lt;h3 class="pg-empty__title"&gt;No invoices yet&lt;/h3&gt;
+  &lt;p class="pg-empty__message"&gt;Invoices you create will appear here.&lt;/p&gt;
+  &lt;div class="pg-empty__actions"&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              Repeat the query in a no-results state, as above. "No results" alone leaves the reader
+              guessing what was actually searched for.
+            </p>
+          </div>
+        </section>
+
         <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
       </main>
     </div>

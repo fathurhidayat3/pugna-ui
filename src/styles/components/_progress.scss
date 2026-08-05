@@ -1,0 +1,124 @@
+/**
+ * Progress.
+ *
+ * Styles the native `<progress>`, consistent with the rest of Pugna preferring
+ * the platform element: it reports its value to assistive technology, goes
+ * indeterminate simply by omitting `value`, and needs no ARIA of its own.
+ *
+ *   <progress class="pg-progress" value="70" max="100"></progress>
+ *   <progress class="pg-progress"></progress>          <!-- indeterminate -->
+ *
+ * The cost is vendor pseudo-elements: the bar and the fill are separate in
+ * every engine and cannot be addressed by one selector, so the declarations
+ * below are duplicated rather than grouped. Grouping them would make the whole
+ * rule invalid in any engine that does not recognise one of the selectors.
+ */
+
+@layer pugna.components {
+  .pg-progress {
+    --pg-progress-height: 0.5rem;
+    --pg-progress-track: var(--pg-surface-subtle);
+    --pg-progress-fill: var(--pg-primary-solid-bg);
+
+    appearance: none;
+    inline-size: 100%;
+    block-size: var(--pg-progress-height);
+    border: 0;
+    border-radius: var(--pg-radius-full);
+    overflow: hidden;
+
+    /* Firefox paints the track on the element itself. */
+    background: var(--pg-progress-track);
+    color: var(--pg-progress-fill);
+  }
+
+  /* WebKit and Blink: track. */
+  .pg-progress::-webkit-progress-bar {
+    background: var(--pg-progress-track);
+    border-radius: var(--pg-radius-full);
+  }
+
+  /* WebKit and Blink: fill. */
+  .pg-progress::-webkit-progress-value {
+    background: var(--pg-progress-fill);
+    border-radius: var(--pg-radius-full);
+    transition: inline-size var(--pg-duration-slow) var(--pg-ease-standard);
+  }
+
+  /* Firefox: fill. */
+  .pg-progress::-moz-progress-bar {
+    background: var(--pg-progress-fill);
+    border-radius: var(--pg-radius-full);
+  }
+
+  /**
+   * Indeterminate.
+   *
+   * `:indeterminate` matches a <progress> with no value attribute. The stripe
+   * is painted on the element rather than the fill pseudo-element, because
+   * that pseudo-element has no width to animate when the value is absent.
+   */
+  .pg-progress:indeterminate {
+    background:
+      linear-gradient(
+          90deg,
+          transparent 0%,
+          var(--pg-progress-fill) 50%,
+          transparent 100%
+        )
+        0 0 / 40% 100% no-repeat,
+      var(--pg-progress-track);
+    animation: pg-progress-slide 1.4s var(--pg-ease-standard) infinite;
+  }
+
+  .pg-progress:indeterminate::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  @keyframes pg-progress-slide {
+    from { background-position: -60% 0; }
+    to { background-position: 160% 0; }
+  }
+
+  /* An animation that runs forever is exactly what reduced-motion is for. The
+     bar stays visible and static, so the "busy" state is still conveyed. */
+  @media (prefers-reduced-motion: reduce) {
+    .pg-progress:indeterminate {
+      animation: none;
+      background:
+        linear-gradient(90deg, var(--pg-progress-fill), var(--pg-progress-fill))
+          0 0 / 40% 100% no-repeat,
+        var(--pg-progress-track);
+    }
+  }
+
+  .pg-progress--sm { --pg-progress-height: 0.25rem; }
+  .pg-progress--lg { --pg-progress-height: 0.75rem; }
+
+  @each $intent in "primary", "accent", "info", "success", "warning", "danger" {
+    .pg-progress--#{$intent} {
+      --pg-progress-fill: var(--pg-#{$intent}-solid-bg);
+    }
+  }
+
+  /* Label and value above the bar. The value is text, not only a bar length —
+     "70%" is legible where a fill proportion is a guess. */
+  .pg-progress-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pg-space-2);
+  }
+
+  .pg-progress-field__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--pg-space-3);
+    font-size: var(--pg-text-sm);
+  }
+
+  .pg-progress-field__value {
+    color: var(--pg-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}

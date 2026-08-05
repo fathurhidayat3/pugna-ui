@@ -1,0 +1,116 @@
+/**
+ * Pagination.
+ *
+ * Links, not buttons, whenever each page has its own URL — that is what makes
+ * a page shareable, bookmarkable, and openable in a new tab. Buttons are only
+ * correct when pagination genuinely does not change the address.
+ *
+ * The container is a `<nav>` with its own label, because a page often has more
+ * than one landmark and "Pagination" is how a screen-reader user tells them
+ * apart. The current page carries `aria-current="page"`.
+ *
+ *   <nav class="pg-pagination" aria-label="Pagination">
+ *     <a class="pg-pagination__item" href="?page=2" rel="prev" aria-label="Previous page">…</a>
+ *     <a class="pg-pagination__item" href="?page=1">1</a>
+ *     <span class="pg-pagination__gap" aria-hidden="true">…</span>
+ *     <a class="pg-pagination__item" href="?page=3" aria-current="page">3</a>
+ *   </nav>
+ */
+
+@layer pugna.components {
+  .pg-pagination {
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-1);
+    flex-wrap: wrap;
+  }
+
+  .pg-pagination__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-inline-size: calc(var(--pg-control-height-md) * var(--pg-density));
+    block-size: calc(var(--pg-control-height-md) * var(--pg-density));
+    padding-inline: var(--pg-space-2);
+
+    border: 1px solid transparent;
+    border-radius: var(--pg-radius-sm);
+
+    color: var(--pg-text-muted);
+    font-size: var(--pg-text-sm);
+    font-weight: var(--pg-weight-medium);
+    /* Page numbers are a column of digits; tabular figures stop them shifting
+       width as the count crosses 9, 99, 999. */
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+
+    transition:
+      background-color var(--pg-duration-fast) var(--pg-ease-standard),
+      color var(--pg-duration-fast) var(--pg-ease-standard);
+
+    &:hover:not([aria-current], [aria-disabled="true"]) {
+      background: var(--pg-primary-ghost-bg-hover);
+      color: var(--pg-text-default);
+    }
+
+    &[aria-current="page"] {
+      background: var(--pg-primary-solid-bg);
+      border-color: var(--pg-primary-solid-bg);
+      color: var(--pg-primary-solid-text);
+      font-weight: var(--pg-weight-semibold);
+    }
+
+    /* The first and last pages disable their arrows. aria-disabled rather than
+       removing the link, so the control keeps its position and does not make
+       the row jump; pointer-events stops the click. */
+    &[aria-disabled="true"] {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    > svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+  }
+
+  .pg-pagination__gap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--pg-space-6);
+    color: var(--pg-text-subtle);
+    user-select: none;
+  }
+
+  /* "Showing 1–20 of 480". Announced politely so a page change is reported
+     without interrupting. */
+  .pg-pagination__status {
+    color: var(--pg-text-muted);
+    font-size: var(--pg-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pg-pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pg-space-4);
+    flex-wrap: wrap;
+  }
+
+  /* Numbers cost too much room on a narrow container; the arrows and the count
+     are what still fit. */
+  @container (max-width: 30rem) {
+    .pg-pagination__item[data-pg-page] {
+      display: none;
+    }
+    .pg-pagination__item[aria-current="page"] {
+      display: inline-flex;
+    }
+    .pg-pagination__gap {
+      display: none;
+    }
+  }
+}

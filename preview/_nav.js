@@ -28,6 +28,7 @@ export const nav = [
     items: [
       { label: "App shell", href: "layout.html" },
       { label: "Card", href: "layout.html#card" },
+      { label: "Breadcrumb", href: "layout.html#breadcrumb" },
     ],
   },
   {
@@ -52,6 +53,8 @@ export const nav = [
       { label: "Badge", href: "data.html#badge" },
       { label: "Tabs", href: "data.html#tabs" },
       { label: "Accordion", href: "data.html#accordion" },
+      { label: "Pagination", href: "data.html#pagination" },
+      { label: "Avatar", href: "data.html#avatar" },
     ],
   },
   {
@@ -60,6 +63,9 @@ export const nav = [
       { label: "Alert", href: "feedback.html" },
       { label: "Toast", href: "feedback.html#toast" },
       { label: "Tooltip", href: "feedback.html#tooltip" },
+      { label: "Progress", href: "feedback.html#progress" },
+      { label: "Skeleton", href: "feedback.html#skeleton" },
+      { label: "Empty state", href: "feedback.html#empty" },
     ],
   },
   {

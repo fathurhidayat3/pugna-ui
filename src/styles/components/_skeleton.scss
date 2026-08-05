@@ -1,0 +1,108 @@
+/**
+ * Skeleton — a placeholder standing in for content that has not arrived.
+ *
+ * Skeletons are decoration and must be hidden from assistive technology. A
+ * screen reader announcing a dozen empty boxes is worse than silence. The
+ * loading state itself is announced once, from a live region:
+ *
+ *   <div class="pg-skeleton-group" aria-hidden="true">
+ *     <div class="pg-skeleton pg-skeleton--text"></div>
+ *   </div>
+ *   <p class="pg-visually-hidden" role="status">Loading invoices…</p>
+ *
+ * Reach for a skeleton only when it mirrors the shape of what is coming. If it
+ * does not, a spinner is more honest — a skeleton that resolves into a
+ * different layout reads as the page breaking.
+ */
+
+@layer pugna.components {
+  .pg-skeleton {
+    --pg-skeleton-base: var(--pg-surface-subtle);
+    --pg-skeleton-sheen: color-mix(in oklab, var(--pg-neutral-0) 55%, transparent);
+
+    display: block;
+    inline-size: 100%;
+    block-size: 1em;
+    border-radius: var(--pg-radius-sm);
+
+    background-color: var(--pg-skeleton-base);
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--pg-skeleton-sheen) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: pg-skeleton-sheen 1.6s var(--pg-ease-standard) infinite;
+  }
+
+  @keyframes pg-skeleton-sheen {
+    from { background-position: -100% 0; }
+    to { background-position: 200% 0; }
+  }
+
+  /**
+   * A sweep that never stops is a common trigger for motion sensitivity, and
+   * unlike most animation it is on screen for as long as the page is loading.
+   * The placeholder stays; only the movement goes.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .pg-skeleton {
+      animation: none;
+      background-image: none;
+    }
+  }
+
+  /* On dark surfaces a white sheen is far too bright. */
+  [data-pg-scheme="dark"] .pg-skeleton {
+    --pg-skeleton-sheen: color-mix(in oklab, var(--pg-neutral-0) 8%, transparent);
+  }
+
+  /**
+   * Text skeletons take their height from the line-height they replace, so a
+   * placeholder occupies the same space the real text will. Getting this wrong
+   * is what makes content jump when it loads.
+   */
+  .pg-skeleton--text {
+    block-size: 0.75em;
+    margin-block: 0.2em;
+    border-radius: var(--pg-radius-xs);
+  }
+
+  .pg-skeleton--heading {
+    block-size: 1.1em;
+    inline-size: 40%;
+  }
+
+  .pg-skeleton--circle {
+    border-radius: var(--pg-radius-full);
+    aspect-ratio: 1;
+    inline-size: auto;
+    block-size: 2.5rem;
+  }
+
+  .pg-skeleton--button {
+    block-size: calc(var(--pg-control-height-md) * var(--pg-density));
+    inline-size: 6rem;
+    border-radius: var(--pg-radius-sm);
+  }
+
+  /* The last line of a paragraph is short; matching that reads as text rather
+     than as a stack of identical bars. */
+  .pg-skeleton-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pg-space-2);
+
+    > .pg-skeleton--text:last-child {
+      inline-size: 65%;
+    }
+  }
+
+  .pg-skeleton-group--row {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--pg-space-3);
+  }
+}

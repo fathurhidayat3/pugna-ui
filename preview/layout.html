@@ -152,6 +152,43 @@
           </div>
         </section>
 
+
+        <section class="docs-section" id="breadcrumb">
+          <h2>Breadcrumb</h2>
+          <p>
+            An ordered list inside a labelled <code>&lt;nav&gt;</code> — the order is meaningful, so
+            <code>&lt;ol&gt;</code> is the right element. The last item is the current page and is
+            not a link to itself.
+          </p>
+
+          <div class="docs-specimen docs-specimen--stack">
+            <nav class="pg-breadcrumb" aria-label="Breadcrumb">
+              <ol class="pg-breadcrumb__list">
+                <li class="pg-breadcrumb__item"><a href="#breadcrumb">Home</a></li>
+                <li class="pg-breadcrumb__item"><a href="#breadcrumb">Invoices</a></li>
+                <li class="pg-breadcrumb__item"><a href="#breadcrumb">2026</a></li>
+                <li class="pg-breadcrumb__item"><span aria-current="page">INV-2026-104</span></li>
+              </ol>
+            </nav>
+          </div>
+
+          <div class="docs-code"><code>&lt;nav class="pg-breadcrumb" aria-label="Breadcrumb"&gt;
+  &lt;ol class="pg-breadcrumb__list"&gt;
+    &lt;li class="pg-breadcrumb__item"&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="pg-breadcrumb__item"&gt;&lt;a href="/invoices"&gt;Invoices&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="pg-breadcrumb__item"&gt;&lt;span aria-current="page"&gt;INV-2026-104&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              The separator is drawn by CSS with <code>content: "/" / ""</code>. The second half is
+              the alternative text: it makes the slash silent. A "/" typed into the markup is read
+              aloud as "slash" once per level, which turns a short trail into noise.
+            </p>
+          </div>
+        </section>
+
         <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
       </main>
     </div>

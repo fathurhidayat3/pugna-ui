@@ -1,0 +1,114 @@
+/**
+ * Breadcrumb.
+ *
+ * An ordered list inside a labelled `<nav>`: the order is meaningful, so `<ol>`
+ * is the correct element rather than a row of divs.
+ *
+ * The separator is a CSS pseudo-element, not a character in the markup. A "/"
+ * typed between links is read aloud as "slash" by a screen reader, once per
+ * level, which turns a three-item trail into noise.
+ *
+ *   <nav class="pg-breadcrumb" aria-label="Breadcrumb">
+ *     <ol class="pg-breadcrumb__list">
+ *       <li class="pg-breadcrumb__item"><a href="/">Home</a></li>
+ *       <li class="pg-breadcrumb__item"><a href="/invoices">Invoices</a></li>
+ *       <li class="pg-breadcrumb__item"><span aria-current="page">INV-104</span></li>
+ *     </ol>
+ *   </nav>
+ */
+
+@layer pugna.components {
+  .pg-breadcrumb__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--pg-space-1);
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pg-breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pg-space-1);
+    min-inline-size: 0;
+
+    font-size: var(--pg-text-sm);
+    color: var(--pg-text-muted);
+
+    &::before {
+      /**
+       * The `/ ""` is the alternative-text half of the `content` property: it
+       * gives this generated content an empty accessible name, so the slash is
+       * drawn but never announced. The list structure already conveys the
+       * hierarchy, and hearing "slash" between every level is noise.
+       *
+       * (`speak: never` looks like the answer and is not — it was dropped from
+       * CSS Speech and no engine implements it.)
+       */
+      content: "/" / "";
+      color: var(--pg-text-subtle);
+      margin-inline-end: var(--pg-space-1);
+    }
+
+    &:first-child::before {
+      content: none;
+    }
+
+    > a {
+      color: var(--pg-text-muted);
+      text-decoration: none;
+      border-radius: var(--pg-radius-xs);
+      padding-inline: var(--pg-space-1);
+
+      &:hover {
+        color: var(--pg-text-default);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+    }
+
+    /* The last item is the current page: present, but not a link to itself. */
+    > [aria-current="page"] {
+      color: var(--pg-text-default);
+      font-weight: var(--pg-weight-semibold);
+      padding-inline: var(--pg-space-1);
+    }
+  }
+
+  .pg-breadcrumb__icon {
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /**
+   * Collapsing.
+   *
+   * A deep trail on a narrow container truncates the MIDDLE, keeping the root
+   * and the current page — the two items that orient a reader. Truncating the
+   * end would hide where they actually are.
+   */
+  .pg-breadcrumb--truncate .pg-breadcrumb__item {
+    min-inline-size: 0;
+
+    > a,
+    > [aria-current="page"] {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  @container (max-width: 28rem) {
+    .pg-breadcrumb--truncate .pg-breadcrumb__item:not(:first-child, :last-child, [data-pg-keep]) {
+      display: none;
+    }
+
+    .pg-breadcrumb--truncate .pg-breadcrumb__item:last-child::before {
+      content: "…/";
+    }
+  }
+}
