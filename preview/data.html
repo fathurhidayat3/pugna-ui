@@ -134,6 +134,18 @@
               </div>
             </li>
           </ul>
+          <div class="docs-code"><code>&lt;ul class="pg-list"&gt;
+  &lt;li class="pg-list__item"&gt;
+    &lt;div class="pg-list__content"&gt;
+      &lt;p class="pg-list__title"&gt;Invoice paid&lt;/p&gt;
+      &lt;p class="pg-list__meta"&gt;Aksara Studio &amp;middot; 2 hours ago&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="pg-list__actions"&gt;
+      &lt;span class="pg-badge pg-badge--success"&gt;Paid&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></div>
+
         </section>
 
         <section class="docs-section" id="badge">
@@ -168,6 +180,16 @@
               is never a sufficient signal.
             </p>
           </div>
+          <div class="docs-code"><code>&lt;span class="pg-badge"&gt;Draft&lt;/span&gt;
+&lt;span class="pg-badge pg-badge--success"&gt;Paid&lt;/span&gt;
+&lt;span class="pg-badge pg-badge--danger pg-badge--solid"&gt;Overdue&lt;/span&gt;
+&lt;span class="pg-badge pg-badge--info pg-badge--outline"&gt;Beta&lt;/span&gt;
+
+&lt;!-- With a status dot; the label carries the meaning, not the colour --&gt;
+&lt;span class="pg-badge pg-badge--success"&gt;
+  &lt;span class="pg-badge__dot"&gt;&lt;/span&gt;Online
+&lt;/span&gt;</code></div>
+
         </section>
 
         <section class="docs-section" id="tabs">
@@ -246,6 +268,17 @@
               <div class="pg-accordion__panel">Where the browser supports it. Elsewhere it opens instantly, which is correct behaviour rather than a broken state — so it is not worth JavaScript that measures heights and fights the platform.</div>
             </details>
           </div>
+          <div class="docs-code"><code>&lt;div class="pg-accordion"&gt;
+  &lt;!-- A shared name makes the group exclusive. Both are native. --&gt;
+  &lt;details class="pg-accordion__item" name="faq"&gt;
+    &lt;summary class="pg-accordion__trigger"&gt;
+      Does this need JavaScript?
+      &lt;svg class="pg-accordion__chevron" viewBox="0 0 24 24"&gt;&lt;path d="m9 6 6 6-6 6"/&gt;&lt;/svg&gt;
+    &lt;/summary&gt;
+    &lt;div class="pg-accordion__panel"&gt;No — it is a native details element.&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></div>
+
         </section>
 
         <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>

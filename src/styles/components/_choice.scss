@@ -144,7 +144,14 @@
 
     border: 0;
     border-radius: var(--pg-radius-full);
-    background-color: var(--pg-neutral-400);
+    /**
+     * The off state is a UI component boundary and owes 3:1 against the surface
+     * it sits on. A lighter neutral reads as 2:1 in the light scheme, which is
+     * both a WCAG 1.4.11 failure and the reason an enabled-but-off switch gets
+     * mistaken for a disabled one. border-strong is the scheme-aware token that
+     * already carries that guarantee.
+     */
+    background-color: var(--pg-border-strong);
     cursor: pointer;
 
     background-image: radial-gradient(
@@ -160,8 +167,10 @@
       background-color var(--pg-duration-base) var(--pg-ease-standard),
       background-position var(--pg-duration-base) var(--pg-ease-emphasized);
 
+    /* Moves further from the surface in either scheme: darker on light,
+       lighter on dark. */
     &:hover:not(:disabled) {
-      background-color: var(--pg-neutral-500);
+      background-color: var(--pg-text-muted);
     }
 
     &:checked {

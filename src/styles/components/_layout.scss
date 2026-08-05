@@ -18,6 +18,8 @@
     --pg-sidebar-width: 16rem;
     --pg-sidebar-rail-width: 3.75rem;
     --pg-header-height: 3.5rem;
+    /* Matches the header, so the shell is bounded by two equal bars. */
+    --pg-footer-height: 3.5rem;
     --pg-sidebar-mode: rail;
 
     display: grid;
@@ -129,9 +131,18 @@
     padding-block: var(--pg-space-3);
   }
 
+  /**
+   * The sidebar footer and the main footer sit side by side along the bottom
+   * edge, so they must be the same height — exactly as the two headers already
+   * are. Left to their own padding they came out at 46px and 62px, and the
+   * divider between them stepped.
+   */
   .pg-app__sidebar-footer {
     flex-shrink: 0;
-    padding: var(--pg-space-3);
+    display: flex;
+    align-items: center;
+    min-block-size: var(--pg-footer-height);
+    padding-inline: var(--pg-space-3);
     border-block-start: 1px solid var(--pg-border-subtle);
   }
 
@@ -204,7 +215,10 @@
   }
 
   .pg-app__footer {
-    padding: var(--pg-space-5);
+    display: flex;
+    align-items: center;
+    min-block-size: var(--pg-footer-height);
+    padding-inline: var(--pg-space-5);
     border-block-start: 1px solid var(--pg-border-subtle);
     color: var(--pg-text-muted);
     font-size: var(--pg-text-sm);

@@ -60,6 +60,16 @@
           <div class="docs-ramp" id="ramp-warning"></div>
           <div class="docs-ramp" id="ramp-success"></div>
           <div class="docs-ramp" id="ramp-info"></div>
+          <div class="docs-code"><code>/* Components never read a ramp step directly. Use the semantic tier: */
+.thing {
+  background: var(--pg-primary-solid-bg);
+  color: var(--pg-primary-solid-text);
+  border: 1px solid var(--pg-primary-border);
+}
+
+/* Switching theme or scheme is an attribute, not a stylesheet swap. */
+&lt;html data-pg-theme="candy" data-pg-scheme="dark"&gt;</code></div>
+
         </section>
 
         <section class="docs-section" id="semantic">
@@ -113,6 +123,10 @@ color: #434738;</code></div>
               <button class="pg-btn pg-btn--danger">Danger</button>
             </div>
           </div>
+          <div class="docs-code"><code># The generator verifies every shipped pairing and fails the build
+# if one drops below its WCAG target in any theme.
+npm run build:tokens</code></div>
+
         </section>
 
         <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
