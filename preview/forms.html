@@ -191,41 +191,104 @@
             form submission are the platform's.
           </p>
 
-          <div class="docs-specimen docs-specimen--grid">
-            <div class="pg-choice-group">
+          <h3>Checkbox</h3>
+          <p>
+            Zero or more from a set, or a single opt-in. Every state it can be in:
+          </p>
+          <div class="docs-specimen">
+            <div class="pg-choice-group pg-choice-group--inline">
               <div class="pg-choice">
-                <input class="pg-checkbox" type="checkbox" id="c1" checked>
-                <label for="c1">Email notifications
-                  <span class="pg-choice__description">Sent when someone mentions you.</span>
-                </label>
+                <input class="pg-checkbox" type="checkbox" id="cb-off">
+                <label for="cb-off">Unchecked</label>
               </div>
               <div class="pg-choice">
-                <input class="pg-checkbox" type="checkbox" id="c2">
-                <label for="c2">Indeterminate</label>
+                <input class="pg-checkbox" type="checkbox" id="cb-on" checked>
+                <label for="cb-on">Checked</label>
               </div>
               <div class="pg-choice">
-                <input class="pg-checkbox" type="checkbox" id="c3" disabled>
-                <label for="c3">Disabled</label>
+                <input class="pg-checkbox" type="checkbox" id="cb-mixed">
+                <label for="cb-mixed">Indeterminate</label>
+              </div>
+              <div class="pg-choice">
+                <input class="pg-checkbox" type="checkbox" id="cb-dis" disabled>
+                <label for="cb-dis">Disabled</label>
+              </div>
+              <div class="pg-choice">
+                <input class="pg-checkbox" type="checkbox" id="cb-dis-on" checked disabled>
+                <label for="cb-dis-on">Disabled, checked</label>
               </div>
             </div>
+          </div>
 
-            <div class="pg-choice-group">
+          <h3>Radio</h3>
+          <p>
+            Exactly one from a set. A shared <code>name</code> is what makes them exclusive, so a
+            radio never appears alone — and the group belongs in a
+            <code>&lt;fieldset&gt;</code> so its legend names what is being chosen.
+          </p>
+          <div class="docs-specimen">
+            <fieldset class="pg-fieldset" style="gap:var(--pg-space-3)">
+              <legend class="pg-fieldset__legend">Billing period</legend>
+              <div class="pg-choice-group pg-choice-group--inline">
+                <div class="pg-choice">
+                  <input class="pg-radio" type="radio" name="billing" id="rd-monthly" checked>
+                  <label for="rd-monthly">Monthly</label>
+                </div>
+                <div class="pg-choice">
+                  <input class="pg-radio" type="radio" name="billing" id="rd-yearly">
+                  <label for="rd-yearly">Yearly</label>
+                </div>
+                <div class="pg-choice">
+                  <input class="pg-radio" type="radio" name="billing" id="rd-custom" disabled>
+                  <label for="rd-custom">Custom (disabled)</label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <h3>Switch</h3>
+          <p>
+            Use a switch when the change takes effect <em>immediately</em>, and a checkbox when the
+            value is submitted with a form. They are not interchangeable: a switch that needs a
+            Save button to do anything is lying about what it does.
+          </p>
+          <div class="docs-specimen">
+            <div class="pg-choice-group pg-choice-group--inline">
               <div class="pg-choice">
-                <input class="pg-radio" type="radio" name="plan" id="r1" checked>
-                <label for="r1">Monthly</label>
+                <input class="pg-switch" type="checkbox" id="sw-off">
+                <label for="sw-off">Off</label>
               </div>
               <div class="pg-choice">
-                <input class="pg-radio" type="radio" name="plan" id="r2">
-                <label for="r2">Yearly</label>
+                <input class="pg-switch" type="checkbox" id="sw-on" checked>
+                <label for="sw-on">On</label>
               </div>
               <div class="pg-choice">
-                <input class="pg-switch" type="checkbox" id="s1" checked>
-                <label for="s1">Public profile</label>
+                <input class="pg-switch" type="checkbox" id="sw-dis" disabled>
+                <label for="sw-dis">Disabled</label>
               </div>
               <div class="pg-choice">
-                <input class="pg-switch" type="checkbox" id="s2">
-                <label for="s2">Beta features</label>
+                <input class="pg-switch" type="checkbox" id="sw-dis-on" checked disabled>
+                <label for="sw-dis-on">Disabled, on</label>
               </div>
+            </div>
+          </div>
+          <div class="docs-note">
+            <p>
+              The off state is drawn with <code>--pg-border-strong</code> rather than a pale grey,
+              so it reaches the 3:1 a UI component owes against its surface. A lighter track
+              measures around 2:1 and gets read as disabled — which is exactly the confusion this
+              avoids.
+            </p>
+          </div>
+
+          <h3>With a description</h3>
+          <p>Any of the three can carry secondary text inside the label.</p>
+          <div class="docs-specimen">
+            <div class="pg-choice">
+              <input class="pg-checkbox" type="checkbox" id="notify" checked>
+              <label for="notify">Email notifications
+                <span class="pg-choice__description">Sent when someone mentions you.</span>
+              </label>
             </div>
           </div>
 
@@ -245,7 +308,7 @@
   <script type="module" src="./_shell.js"></script>
   <script type="module">
     // `indeterminate` is a property, not an attribute; it cannot be set in HTML.
-    document.getElementById("c2").indeterminate = true;
+    document.getElementById("cb-mixed").indeterminate = true;
   </script>
 </body>
 </html>
