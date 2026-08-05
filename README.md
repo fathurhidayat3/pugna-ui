@@ -119,6 +119,12 @@ Menu and tooltip degrade to a `z-index`-positioned fallback where the popover
 API is missing, but they are no longer guaranteed to escape an ancestor's
 `overflow: hidden` there. Everything else is unaffected.
 
+## Contributing
+
+[AGENTS.md](AGENTS.md) is the working guide: commands, invariants, the traps this
+codebase has already hit, and the definition of done for adding a component.
+The pull request template is the short form of that checklist.
+
 ## Roadmap
 
 What is built, what is next, and what was deliberately left out:

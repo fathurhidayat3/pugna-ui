@@ -158,26 +158,107 @@ phantoms — this happened repeatedly.
 
 ## Adding a component
 
-1. Check `CONTEXT.md` — does a term already exist for this? Use it.
-2. `src/styles/components/_name.scss`, wrapped in `@layer pugna.components`.
-   Semantic tokens only. Document the anatomy in a header comment.
-3. Register it in `src/styles/index.scss`.
-4. Behavior only if the platform cannot do it. If you write one:
-   `src/core/name.ts`, a private constructor with a static `attach()`, a
-   `detach()`, and `Bindings` for everything.
-5. Export from `src/core/index.ts`; wire declarative init in
-   `src/core/auto-init.ts` if it makes sense without a build step.
-6. Tests in `src/core/name.test.ts`. Test *your* logic, not the platform's —
-   stub `showModal`, `showPopover` etc. and control their behaviour.
-7. Document it: add a section to the right page in `preview/`, and add the entry
-   to `preview/_nav.js`. Every page must be reachable from the sidebar.
-8. `npm run build && npm test && npm run typecheck`.
+This is the definition of done. Items marked **[auto]** are enforced by a test
+and will fail the build; everything else is on you, so read those twice.
 
-### Where a component goes in the docs
+### 1. Before writing anything
 
-Grouped by what it is **for**, not by how it renders — Foundations, Layout,
-Actions, Forms, Data display, Feedback, Overlays, Patterns. Menu is under
-Actions and Tooltip under Feedback even though both are popovers.
+- [ ] Check `CONTEXT.md`. If a term exists for this concept, use it. If the
+      component introduces a new one, add it there — that file is a glossary,
+      not a spec, so no implementation detail goes in it.
+- [ ] Ask whether the platform already does this. `<dialog>`, `<details>`,
+      `<progress>`, `popover`, and a plain `<select>` each removed an entire
+      behavior from this library. A component built on a native element gets
+      focus handling, keyboard support, and assistive-technology semantics that
+      are correct without being written.
+- [ ] Check `ROADMAP.md` under *Considered and deliberately not doing* before
+      building something adjacent.
+
+### 2. Styles — `src/styles/components/_name.scss`
+
+- [ ] Header comment documenting the **anatomy** (the class structure) and any
+      decision a reader would otherwise undo.
+- [ ] Wrapped in `@layer pugna.components`.
+- [ ] Every class prefixed `pg-`.
+- [ ] **Semantic tokens only.** No hex, no raw px, no `oklch()` in a component.
+      If you need a value that does not exist, add a token.
+- [ ] Variant, intent, and size are **separate axes**. Intent classes assign
+      local custom properties; variant classes decide which to paint with. Seven
+      intents times four variants is eleven rules this way, not twenty-eight —
+      see `_button.scss`.
+- [ ] **Logical properties** throughout: `inline-size`, `padding-inline`,
+      `inset-inline-start`. Never `left`/`right`/`width`.
+- [ ] **[auto]** Density applied **at the point of use** —
+      `calc(var(--pg-control-height-md) * var(--pg-density))`. A custom property
+      resolves `var()` against the element that *declares* it, so a token
+      pre-multiplying density at `:root` bakes in `1` and silently ignores every
+      subtree override — `tests/density.test.ts`.
+- [ ] Container queries where the component should respond to **its own** width.
+      A media query is right only for the viewport itself.
+- [ ] Any animation answers `prefers-reduced-motion`. Keep the element visible;
+      remove only the movement.
+- [ ] **[auto]** If it transitions `display` with `allow-discrete`, no
+      non-animatable layout property (`flex-direction`, `position`,
+      `grid-auto-flow`) may live in the open-state rule —
+      `tests/discrete-transitions.test.ts`.
+- [ ] **[auto]** If it becomes a popover, answer every UA default: `inset`,
+      `margin`, `overflow`, `border`, `padding`, and add it to
+      `POPOVER_COMPONENTS` in `tests/popover-ua-defaults.test.ts`.
+- [ ] Register in `src/styles/index.scss`, alphabetically.
+
+### 3. Behavior — only if the platform cannot do it
+
+Drawer and accordion have none. That is the goal, not a shortcut.
+
+- [ ] `src/core/name.ts`: private constructor, static `attach()`, `detach()`.
+- [ ] **Nothing touches the DOM at import time.** Call `assertBrowser()` inside
+      the function body — not via a default parameter, which is evaluated before
+      the guard can run.
+- [ ] Every listener and attribute write goes through `Bindings`, so `detach()`
+      reverses them without a separate teardown list to forget.
+- [ ] `detach()` is idempotent and restores attributes to their prior state,
+      including their absence.
+- [ ] Events are `pg:<component>:<event>`, bubbling. A cancelable event is named
+      as a request (`pg:modal:request-close`) and carries a `reason`.
+- [ ] Do not depend on a single event to reconcile state. Platform events can be
+      queued or absent; make the state transition idempotent and call it from
+      every path.
+- [ ] Keyboard support follows the ARIA authoring practices for that pattern.
+- [ ] Export from `src/core/index.ts`. Wire `src/core/auto-init.ts` if it is
+      usable without a build step.
+
+### 4. Tests
+
+- [ ] `src/core/name.test.ts` covers **your** logic, not the platform's. Stub
+      `showModal`/`showPopover` and control what they do — including making them
+      behave badly.
+- [ ] Teardown detaches every behavior. Module-level state (the scroll lock is
+      reference counted) leaks between tests otherwise.
+- [ ] Prove a new guard fails when the fix is removed. Two checks in this repo
+      passed while the thing they checked was genuinely broken.
+
+### 5. Documentation
+
+- [ ] A section on the right page in `preview/`, grouped by what the component
+      is **for** — Foundations, Layout, Actions, Forms, Data display, Feedback,
+      Overlays, Patterns. Menu sits under Actions and Tooltip under Feedback
+      even though both are popovers.
+- [ ] An entry in `preview/_nav.js`. Nothing may be reachable only by URL.
+- [ ] **[auto]** A code snippet for **every variant**, not only the base
+      component — `tests/docs-snippets.test.ts`. A reader who can see the avatar
+      group and cannot copy it has been shown nothing.
+- [ ] **[auto]** Snippets are escaped. An unescaped `<` renders a live button
+      where its source should be.
+- [ ] Snippets are written, not pasted from the demo: minimum markup, plus the
+      parts that are easy to get wrong.
+- [ ] `node scripts/build-docs-index.mjs` so search finds it.
+
+### 6. Before calling it done
+
+- [ ] `npm run build && npm test && npm run typecheck`.
+- [ ] Drive it in a real browser and **measure** — see *Verifying visual work*.
+      Tests do not catch layout.
+- [ ] Check it in both colour schemes and at least one non-default theme.
 
 ---
 
@@ -216,14 +297,29 @@ framework wrapper packages or an icon set — both were declined on purpose.
 
 ## State
 
-Shipped components: accordion, alert, badge, button, card, choice controls
-(checkbox/radio/switch), drawer, field, input/select/textarea, layout shell,
-list, menu, modal, nav, table, tabs, toast, tooltip.
+Shipped components: accordion, alert, avatar, badge, breadcrumb, button, card,
+choice controls (checkbox/radio/switch), drawer, empty state, field,
+input/select/textarea, layout shell, list, menu, modal, nav, pagination,
+progress, skeleton, table, tabs, toast, tooltip.
 
 Behaviors: `Modal`, `Menu`, `Tooltip`, `Toaster`, `Tabs`, `Sidebar`,
-`PasswordToggle`, `Dismissible`, plus `autoInit`.
+`PasswordToggle`, `Dismissible`, plus `autoInit`. Drawer and accordion
+deliberately have none.
 
-Not built yet: avatar, breadcrumb, pagination, progress, skeleton, empty state,
-combobox. Docs search and scroll-spy are in progress. No Playwright/axe pass yet.
+Utilities: `.pg-visually-hidden` and its focusable variant, in the utilities
+layer. That layer is for accessibility helpers only; everything else is a
+component.
+
+Not built yet: combobox — the last one, and deliberately last, since it is the
+component most often shipped broken.
+
+Automated guards, and what they do **not** cover. The token build verifies 100
+contrast pairings. Four CSS contract tests compile the stylesheet and assert on
+it: `density` (tokens stay unscaled and components apply the scalar themselves),
+`discrete-transitions`, `popover-ua-defaults`, and `docs-snippets`.
+
+None of them catch a missing label, a broken focus order, or a layout defect.
+That is what the outstanding Playwright/axe pass is for; until it exists, those
+are found by measuring in a browser or not at all.
 
 Nothing is published to npm.
