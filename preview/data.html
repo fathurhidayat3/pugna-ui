@@ -98,6 +98,16 @@
               </table>
             </div>
           </div>
+          <div class="docs-code"><code>&lt;div class="pg-table-wrap"&gt;
+  &lt;table class="pg-table pg-table--striped pg-table--compact pg-table--bordered"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th data-pg-numeric&gt;Q1&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Jakarta&lt;/td&gt;&lt;td data-pg-numeric&gt;1.204&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></div>
 
           <h3>Empty state</h3>
           <div class="pg-table-wrap">
@@ -164,6 +174,14 @@
             <span class="pg-badge pg-badge--danger">Overdue</span>
             <span class="pg-badge pg-badge--info">Draft</span>
           </div>
+          <div class="docs-code"><code>&lt;span class="pg-badge"&gt;Neutral&lt;/span&gt;
+&lt;span class="pg-badge pg-badge--success"&gt;Paid&lt;/span&gt;
+&lt;span class="pg-badge pg-badge--warning"&gt;Pending&lt;/span&gt;
+
+&lt;!-- Variants combine with intents, as everywhere else. --&gt;
+&lt;span class="pg-badge pg-badge--solid pg-badge--danger"&gt;Overdue&lt;/span&gt;
+&lt;span class="pg-badge pg-badge--outline pg-badge--info"&gt;Draft&lt;/span&gt;
+&lt;span class="pg-badge pg-badge--pill"&gt;Pill&lt;/span&gt;</code></div>
 
           <div class="docs-specimen">
             <span class="docs-label">Solid, outline, pill, with dot</span>
@@ -335,6 +353,11 @@
               </a>
             </nav>
           </div>
+          <div class="docs-code"><code>&lt;!-- aria-disabled rather than removing the link: the control keeps its
+     place, so the row does not shift under the reader. --&gt;
+&lt;a class="pg-pagination__item" aria-disabled="true" aria-label="Previous page"&gt;
+  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor"&gt;…&lt;/svg&gt;
+&lt;/a&gt;</code></div>
 
           <div class="docs-note">
             <p>
@@ -383,6 +406,11 @@
               <span class="pg-avatar__status" data-pg-status="away" title="Away"></span>
             </span>
           </div>
+          <div class="docs-code"><code>&lt;!-- The dot is colour only, so it needs a text equivalent beside it. --&gt;
+&lt;span class="pg-avatar-wrap"&gt;
+  &lt;span class="pg-avatar"&gt;ON&lt;/span&gt;
+  &lt;span class="pg-avatar__status" data-pg-status="online" title="Online"&gt;&lt;/span&gt;
+&lt;/span&gt;</code></div>
 
           <h3>Group</h3>
           <p>Hover one to raise it out of the stack.</p>
@@ -394,6 +422,11 @@
               <span class="pg-avatar pg-avatar--sm pg-avatar--count">+7</span>
             </div>
           </div>
+          <div class="docs-code"><code>&lt;div class="pg-avatar-group"&gt;
+  &lt;span class="pg-avatar pg-avatar--sm"&gt;FH&lt;/span&gt;
+  &lt;span class="pg-avatar pg-avatar--sm pg-avatar--accent"&gt;AK&lt;/span&gt;
+  &lt;span class="pg-avatar pg-avatar--sm pg-avatar--count"&gt;+7&lt;/span&gt;
+&lt;/div&gt;</code></div>
 
           <div class="docs-note">
             <p>

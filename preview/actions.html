@@ -52,6 +52,10 @@
             <button class="pg-btn pg-btn--danger">Danger</button>
             <button class="pg-btn pg-btn--neutral">Neutral</button>
           </div>
+          <div class="docs-code"><code>&lt;button class="pg-btn pg-btn--primary"&gt;Primary&lt;/button&gt;
+&lt;button class="pg-btn pg-btn--success"&gt;Success&lt;/button&gt;
+&lt;button class="pg-btn pg-btn--danger"&gt;Danger&lt;/button&gt;
+&lt;button class="pg-btn pg-btn--neutral"&gt;Neutral&lt;/button&gt;</code></div>
 
           <h3>Variant × intent</h3>
           <p>The two axes compose, which is why there are eleven rule blocks instead of twenty-eight.</p>
@@ -69,6 +73,11 @@
               <button class="pg-btn pg-btn--ghost pg-btn--success">Ghost</button>
             </div>
           </div>
+          <div class="docs-code"><code>&lt;!-- The intent assigns the colours; the variant decides which to paint with. --&gt;
+&lt;button class="pg-btn pg-btn--danger"&gt;Solid&lt;/button&gt;
+&lt;button class="pg-btn pg-btn--subtle pg-btn--danger"&gt;Subtle&lt;/button&gt;
+&lt;button class="pg-btn pg-btn--outline pg-btn--danger"&gt;Outline&lt;/button&gt;
+&lt;button class="pg-btn pg-btn--ghost pg-btn--danger"&gt;Ghost&lt;/button&gt;</code></div>
 
           <h3>Sizes</h3>
           <div class="docs-specimen">
@@ -76,6 +85,9 @@
             <button class="pg-btn">Medium</button>
             <button class="pg-btn pg-btn--lg">Large</button>
           </div>
+          <div class="docs-code"><code>&lt;button class="pg-btn pg-btn--sm"&gt;Small&lt;/button&gt;
+&lt;button class="pg-btn"&gt;Medium&lt;/button&gt;
+&lt;button class="pg-btn pg-btn--lg"&gt;Large&lt;/button&gt;</code></div>
 
           <h3>States</h3>
           <p>
@@ -88,6 +100,14 @@
             <button class="pg-btn" data-pg-loading>Loading</button>
             <button class="pg-btn pg-btn--outline pg-btn--neutral" aria-disabled="true">aria-disabled</button>
           </div>
+          <div class="docs-code"><code>&lt;!-- The real attribute, so the button is actually unavailable. --&gt;
+&lt;button class="pg-btn" disabled&gt;Disabled&lt;/button&gt;
+
+&lt;!-- Keeps its width and blocks clicks while busy. --&gt;
+&lt;button class="pg-btn" data-pg-loading&gt;Loading&lt;/button&gt;
+
+&lt;!-- Stays focusable, so a keyboard user can reach it and learn why. --&gt;
+&lt;button class="pg-btn" aria-disabled="true"&gt;Submit&lt;/button&gt;</code></div>
 
           <h3>Icons</h3>
           <p>Pugna bundles no icon set. Pass any SVG; it sizes to the label beside it.</p>
@@ -103,6 +123,16 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
             </button>
           </div>
+          <div class="docs-code"><code>&lt;!-- Icons are slots: pass any SVG. Pugna bundles no icon set. --&gt;
+&lt;button class="pg-btn"&gt;
+  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor"&gt;…&lt;/svg&gt;
+  New invoice
+&lt;/button&gt;
+
+&lt;!-- Icon-only needs its own name; there is no text to fall back on. --&gt;
+&lt;button class="pg-btn pg-btn--icon" aria-label="Settings"&gt;
+  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor"&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></div>
           <div class="docs-note">
             <p>An icon-only button needs an <code>aria-label</code>. A tooltip is not a substitute — it supplements a name, it does not provide one.</p>
           </div>
@@ -115,6 +145,13 @@
               <button class="pg-btn pg-btn--outline pg-btn--neutral">Month</button>
             </div>
           </div>
+          <div class="docs-code"><code>&lt;!-- aria-pressed marks the active choice; a class alone is invisible
+     to assistive technology. --&gt;
+&lt;div class="pg-btn-group"&gt;
+  &lt;button class="pg-btn pg-btn--outline pg-btn--neutral" aria-pressed="true"&gt;Day&lt;/button&gt;
+  &lt;button class="pg-btn pg-btn--outline pg-btn--neutral"&gt;Week&lt;/button&gt;
+  &lt;button class="pg-btn pg-btn--outline pg-btn--neutral"&gt;Month&lt;/button&gt;
+&lt;/div&gt;</code></div>
         </section>
 
         <section class="docs-section" id="menu">

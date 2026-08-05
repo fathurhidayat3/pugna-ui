@@ -219,6 +219,15 @@
               </div>
             </div>
           </div>
+          <div class="docs-code"><code>&lt;div class="pg-choice"&gt;
+  &lt;input class="pg-checkbox" type="checkbox" id="terms"&gt;
+  &lt;label for="terms"&gt;Email notifications
+    &lt;span class="pg-choice__description"&gt;Sent when someone mentions you.&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- Indeterminate is a property, not an attribute; set it in script. --&gt;
+&lt;script&gt;el.indeterminate = true;&lt;/script&gt;</code></div>
 
           <h3>Radio</h3>
           <p>
@@ -245,6 +254,17 @@
               </div>
             </fieldset>
           </div>
+          <div class="docs-code"><code>&lt;!-- A radio group needs a fieldset and legend: the legend is the
+     question, and each label is only an answer to it. --&gt;
+&lt;fieldset class="pg-fieldset"&gt;
+  &lt;legend class="pg-fieldset__legend"&gt;Billing period&lt;/legend&gt;
+  &lt;div class="pg-choice-group pg-choice-group--inline"&gt;
+    &lt;div class="pg-choice"&gt;
+      &lt;input class="pg-radio" type="radio" name="billing" id="monthly" checked&gt;
+      &lt;label for="monthly"&gt;Monthly&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></div>
 
           <h3>Switch</h3>
           <p>
@@ -272,6 +292,12 @@
               </div>
             </div>
           </div>
+          <div class="docs-code"><code>&lt;!-- A switch is a checkbox that applies immediately. Use a checkbox
+     when the change only takes effect on submit. --&gt;
+&lt;div class="pg-choice"&gt;
+  &lt;input class="pg-switch" type="checkbox" id="public"&gt;
+  &lt;label for="public"&gt;Public profile&lt;/label&gt;
+&lt;/div&gt;</code></div>
           <div class="docs-note">
             <p>
               The off state is drawn with <code>--pg-border-strong</code> rather than a pale grey,
