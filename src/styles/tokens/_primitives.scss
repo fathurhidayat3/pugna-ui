@@ -81,12 +81,25 @@ $containers: (
    * Set --pg-density on any subtree to make just that region compact.
    * ---------------------------------------------------------------- */
   --pg-density: 1;
-  --pg-control-height-sm: calc(1.75rem * var(--pg-density));
-  --pg-control-height-md: calc(2.25rem * var(--pg-density));
-  --pg-control-height-lg: calc(2.75rem * var(--pg-density));
-  --pg-control-padding-x-sm: calc(var(--pg-space-2) * var(--pg-density));
-  --pg-control-padding-x-md: calc(var(--pg-space-3) * var(--pg-density));
-  --pg-control-padding-x-lg: calc(var(--pg-space-5) * var(--pg-density));
+
+  /**
+   * These are the UNSCALED sizes. Density is applied where they are consumed —
+   * `calc(var(--pg-control-height-md) * var(--pg-density))` — and must not be
+   * baked in here.
+   *
+   * The reason is a genuine subtlety in the custom-property spec: a custom
+   * property's var() references are substituted at computed-value time on the
+   * element that DECLARES it. Writing `calc(2.25rem * var(--pg-density))` on
+   * :root therefore resolves --pg-density against :root, and the finished value
+   * `calc(2.25rem * 1)` is what inherits down. A subtree setting --pg-density
+   * could never affect it, and density silently did nothing at all.
+   */
+  --pg-control-height-sm: 1.75rem;
+  --pg-control-height-md: 2.25rem;
+  --pg-control-height-lg: 2.75rem;
+  --pg-control-padding-x-sm: var(--pg-space-2);
+  --pg-control-padding-x-md: var(--pg-space-3);
+  --pg-control-padding-x-lg: var(--pg-space-5);
 
   /* ---------------------------------------------------------------- *
    * Typography

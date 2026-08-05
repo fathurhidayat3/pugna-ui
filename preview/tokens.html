@@ -101,27 +101,49 @@
         <section class="docs-section" id="density">
           <h2>Density</h2>
           <p>
-            A scalar applied to control padding and height only — never to colour, radius, or type,
-            so a compact table still looks like Pugna. Set it on any subtree to make just that
-            region compact.
+            A scalar applied to control heights, control padding, and row padding — never to
+            colour, radius, or type, so a compact region still looks like Pugna. Set it on any
+            subtree to compact just that region.
           </p>
+          <p>
+            On a single control the difference is a few pixels and barely worth having. It is
+            rows where it pays: the table below fits the same records into noticeably less
+            height, which is the whole reason an admin UI wants a compact mode.
+          </p>
+
           <div class="docs-specimen docs-specimen--stack">
             <div>
               <span class="docs-label">Comfortable (default)</span>
-              <div style="display:flex;gap:var(--pg-space-3);align-items:center;margin-block-start:var(--pg-space-2)">
+              <div style="display:flex;gap:var(--pg-space-3);align-items:center;margin-block:var(--pg-space-2)">
                 <button class="pg-btn">Save</button>
-                <input class="pg-input" style="inline-size:12rem" placeholder="Search" aria-label="Search comfortable">
+                <input class="pg-input" style="inline-size:10rem" placeholder="Search" aria-label="Search comfortable">
               </div>
+              <div class="pg-table-wrap" id="density-comfortable"></div>
             </div>
-            <div style="--pg-density:0.85">
-              <span class="docs-label">Compact</span>
-              <div style="display:flex;gap:var(--pg-space-3);align-items:center;margin-block-start:var(--pg-space-2)">
+
+            <div style="--pg-density:0.75">
+              <span class="docs-label">Compact &mdash; <code>--pg-density: 0.75</code></span>
+              <div style="display:flex;gap:var(--pg-space-3);align-items:center;margin-block:var(--pg-space-2)">
                 <button class="pg-btn">Save</button>
-                <input class="pg-input" style="inline-size:12rem" placeholder="Search" aria-label="Search compact">
+                <input class="pg-input" style="inline-size:10rem" placeholder="Search" aria-label="Search compact">
               </div>
+              <div class="pg-table-wrap" id="density-compact"></div>
             </div>
+
+            <p class="docs-label" id="density-readout" aria-live="polite"></p>
           </div>
-          <div class="docs-code"><code>&lt;div style="--pg-density: 0.85"&gt;…&lt;/div&gt;</code></div>
+
+          <div class="docs-code"><code>&lt;div style="--pg-density: 0.75"&gt;…&lt;/div&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              Density has to be multiplied in where a token is <em>used</em>, not baked into the
+              token itself. A custom property's <code>var()</code> references resolve on the
+              element that declares it, so <code>--pg-control-height-md: calc(2.25rem * var(--pg-density))</code>
+              written on <code>:root</code> would resolve against the root's density and inherit
+              the finished value — and no subtree could ever change it.
+            </p>
+          </div>
         </section>
 
         <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
@@ -178,6 +200,34 @@
           `<span style="font-size:var(--pg-text-sm);color:var(--pg-text-default);
                         font-variant-numeric:tabular-nums">${value}</span>`))
         .join("");
+
+    // Density: the same table at both densities, with the measured difference
+    // reported so the comparison is a number rather than an impression.
+    const records = [
+      ["INV-2026-101", "Aksara Studio", "3.450.000"],
+      ["INV-2026-102", "Bumi Logistik", "6.900.000"],
+      ["INV-2026-103", "Cendana Group", "10.350.000"],
+      ["INV-2026-104", "Dwipa Karya", "13.800.000"],
+      ["INV-2026-105", "Eka Perkasa", "5.125.000"],
+    ];
+    const table = () => `<table class="pg-table">
+      <thead><tr><th>Invoice</th><th>Customer</th><th data-pg-numeric>Amount</th></tr></thead>
+      <tbody>${records
+        .map(([id, name, amount]) =>
+          `<tr><td>${id}</td><td>${name}</td><td data-pg-numeric>${amount}</td></tr>`)
+        .join("")}</tbody></table>`;
+
+    document.getElementById("density-comfortable").innerHTML = table();
+    document.getElementById("density-compact").innerHTML = table();
+
+    // Measured synchronously. requestAnimationFrame would be the tidier place
+    // for this, but rAF does not fire in a tab that is not compositing, and a
+    // readout that silently stays blank is worse than one measured eagerly.
+    const tall = document.getElementById("density-comfortable").getBoundingClientRect().height;
+    const short = document.getElementById("density-compact").getBoundingClientRect().height;
+    document.getElementById("density-readout").textContent =
+      `Same five records: ${Math.round(tall)}px comfortable, ${Math.round(short)}px compact ` +
+      `— ${Math.round(((tall - short) / tall) * 100)}% less height.`;
   </script>
 </body>
 </html>

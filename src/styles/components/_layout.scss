@@ -58,6 +58,45 @@
   /* Rail: collapsed on desktop. */
   .pg-app[data-pg-sidebar="collapsed"] .pg-app__sidebar {
     inline-size: var(--pg-sidebar-rail-width);
+
+    /**
+     * The rail does not scroll.
+     *
+     * `overflow-y: auto` on the body computes overflow-x to `auto` as well, and
+     * the rail's hover-flyout labels are absolutely positioned OUTSIDE the
+     * sidebar — including while hidden, since a `visibility: hidden` element
+     * still contributes scrollable overflow. In a 60px rail that produced a
+     * horizontal scrollbar out of labels nobody could see, and the same
+     * clipping would have cut off the flyouts when they were shown.
+     *
+     * A rail is icon-only and therefore short; if a nav is long enough to
+     * overflow one, it needs grouping rather than a scrollbar.
+     */
+    .pg-app__sidebar-body {
+      overflow: visible;
+    }
+
+    /* Whatever the footer holds, centre it — there is no room for a row. */
+    .pg-app__sidebar-footer {
+      display: flex;
+      justify-content: center;
+      padding-inline: var(--pg-space-2);
+    }
+  }
+
+  /**
+   * Content that has no room in the rail. Clipped rather than removed, so it
+   * keeps naming its control for assistive technology — the dark-mode switch
+   * still reads as "Dark mode" with its label visually gone.
+   */
+  .pg-app[data-pg-sidebar="collapsed"] [data-pg-rail-hide] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .pg-app__sidebar-header {
@@ -94,6 +133,25 @@
     flex-shrink: 0;
     padding: var(--pg-space-3);
     border-block-start: 1px solid var(--pg-border-subtle);
+  }
+
+  /**
+   * There is ONE sidebar toggle on screen at a time.
+   *
+   * In rail mode the sidebar is always present, so the control belongs with it
+   * and the header copy is hidden. In drawer mode the sidebar is off-screen
+   * until opened, so the header needs its own control to open it — and the one
+   * inside the drawer becomes the way to close it. Showing both at once, as a
+   * pair of identical hamburgers either side of a divider, reads as a bug.
+   */
+  .pg-app__header [data-pg-sidebar-toggle] {
+    display: none;
+  }
+
+  @include until("lg") {
+    .pg-app__header [data-pg-sidebar-toggle] {
+      display: inline-flex;
+    }
   }
 
   /* ------------------------------------------------------------------ *

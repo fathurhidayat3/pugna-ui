@@ -10,7 +10,7 @@
   .pg-input,
   .pg-textarea,
   .pg-select {
-    --pg-input-height: var(--pg-control-height-md);
+    --pg-input-height: calc(var(--pg-control-height-md) * var(--pg-density));
     --pg-input-padding-inline: var(--pg-space-3);
     --pg-input-padding-block-start: 0;
     --pg-input-font-size: var(--pg-text-sm);
@@ -93,7 +93,7 @@
   }
 
   .pg-textarea {
-    min-block-size: calc(var(--pg-control-height-md) * 2);
+    min-block-size: calc(var(--pg-control-height-md) * var(--pg-density) * 2);
     padding-block: var(--pg-space-2);
     padding-block-start: var(--pg-input-padding-block-start);
     line-height: var(--pg-leading-normal);
@@ -151,7 +151,7 @@
   .pg-input--sm,
   .pg-textarea--sm,
   .pg-select--sm {
-    --pg-input-height: var(--pg-control-height-sm);
+    --pg-input-height: calc(var(--pg-control-height-sm) * var(--pg-density));
     --pg-input-padding-inline: var(--pg-space-2);
     --pg-input-font-size: var(--pg-text-xs);
     --pg-input-radius: var(--pg-radius-xs);
@@ -160,7 +160,7 @@
   .pg-input--lg,
   .pg-textarea--lg,
   .pg-select--lg {
-    --pg-input-height: var(--pg-control-height-lg);
+    --pg-input-height: calc(var(--pg-control-height-lg) * var(--pg-density));
     --pg-input-padding-inline: var(--pg-space-4);
     --pg-input-font-size: var(--pg-text-md);
     --pg-input-radius: var(--pg-radius-md);

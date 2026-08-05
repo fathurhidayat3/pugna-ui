@@ -28,8 +28,8 @@
     --pg-btn-border: var(--pg-primary-border);
     --pg-btn-text: var(--pg-primary-text);
 
-    --pg-btn-height: var(--pg-control-height-md);
-    --pg-btn-padding-x: var(--pg-control-padding-x-md);
+    --pg-btn-height: calc(var(--pg-control-height-md) * var(--pg-density));
+    --pg-btn-padding-x: calc(var(--pg-control-padding-x-md) * var(--pg-density));
     --pg-btn-font-size: var(--pg-text-sm);
     --pg-btn-radius: var(--pg-radius-sm);
     --pg-btn-gap: var(--pg-space-2);
@@ -175,16 +175,16 @@
    * Sizes
    * ---------------------------------------------------------------- */
   .pg-btn--sm {
-    --pg-btn-height: var(--pg-control-height-sm);
-    --pg-btn-padding-x: var(--pg-control-padding-x-sm);
+    --pg-btn-height: calc(var(--pg-control-height-sm) * var(--pg-density));
+    --pg-btn-padding-x: calc(var(--pg-control-padding-x-sm) * var(--pg-density));
     --pg-btn-font-size: var(--pg-text-xs);
     --pg-btn-radius: var(--pg-radius-xs);
     --pg-btn-gap: var(--pg-space-1);
   }
 
   .pg-btn--lg {
-    --pg-btn-height: var(--pg-control-height-lg);
-    --pg-btn-padding-x: var(--pg-control-padding-x-lg);
+    --pg-btn-height: calc(var(--pg-control-height-lg) * var(--pg-density));
+    --pg-btn-padding-x: calc(var(--pg-control-padding-x-lg) * var(--pg-density));
     --pg-btn-font-size: var(--pg-text-md);
     --pg-btn-radius: var(--pg-radius-md);
   }

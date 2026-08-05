@@ -46,7 +46,7 @@
     align-items: center;
     gap: var(--pg-space-3);
 
-    padding: var(--pg-space-2) var(--pg-nav-indent);
+    padding: calc(var(--pg-space-2) * var(--pg-density)) var(--pg-nav-indent);
     border-radius: var(--pg-radius-sm);
 
     color: var(--pg-text-muted);

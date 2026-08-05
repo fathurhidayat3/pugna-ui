@@ -67,7 +67,7 @@ function renderSidebar(container) {
       <nav class="pg-nav" aria-label="Documentation">${groups}</nav>
     </div>
     <div class="pg-app__sidebar-footer">
-      <span class="docs-version">v2.0.0-alpha</span>
+      <span class="docs-version" data-pg-rail-hide>v2.0.0-alpha</span>
     </div>`;
 }
 

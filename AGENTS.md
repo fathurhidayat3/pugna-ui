@@ -130,6 +130,15 @@ returned a box 3% too small and put end-aligned menus several pixels off. Measur
 layout size with `offsetWidth`/`offsetHeight`.
 → `internal/position.test.ts`, "measuring the floating element"
 
+**A custom property's `var()` resolves on the element that declares it.**
+`--pg-control-height-md: calc(2.25rem * var(--pg-density))` written on `:root`
+resolves `--pg-density` against `:root` and inherits the finished
+`calc(2.25rem * 1)`. A subtree setting `--pg-density` could never reach it, so
+density silently did nothing at all in every component that used a control
+token. Multiply by a scalar at the point of **use**, never where the token is
+declared.
+→ `tests/density.test.ts`
+
 **The scroll lock is reference counted at module scope.**
 Deliberately — stacked modals share one lock. It means a test that opens
 something without closing it leaks a count into the next test. Detach everything
