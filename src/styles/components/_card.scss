@@ -1,11 +1,12 @@
 /**
  * Card — the Surface primitive.
  *
- * v1 shipped `.box` and `.card` with byte-identical base styles (same margin,
- * background, radius and shadow) and diverging anatomy: `.box` carried
- * header/body/footer, `.card` carried decorative presets. They are one concept.
- * This is it; the presets (card-simple-1, card-sales, card-with-list) were
- * compositions rather than components and belong in the documentation as
+ * A bounded region with its own background, border, radius and elevation.
+ * Panel, well, card and the body of a popover are the same idea at different
+ * elevations, so there is one component rather than several near-duplicates.
+ *
+ * Decorative arrangements built from it — a stat tile, a card with a list —
+ * are compositions rather than components, and belong in the documentation as
  * Patterns.
  *
  * Anatomy:
@@ -34,9 +35,8 @@
     border-radius: var(--pg-card-radius);
     box-shadow: var(--pg-shadow-sm);
 
-    /* No outer margin. v1 baked `margin: 1rem 0` into the component, which
-       fought every layout that wanted to space cards itself. Spacing is the
-       parent's job. */
+    /* No outer margin. A margin baked into the component fights every layout
+       that wants to space cards itself, so spacing is the parent's job. */
   }
 
   .pg-card__header {
@@ -116,9 +116,10 @@
     --pg-card-padding: var(--pg-space-6);
   }
 
-  /* v1's `.box--dark`. Flipping the scheme attribute rather than hand-painting
-     dark colours means every nested component inverts correctly too, instead
-     of only the handful v1 remembered to override. */
+  /* For a panel that needs to sit forward of the page. When the card's
+     CONTENTS should invert too, prefer data-pg-scheme="dark" on the card:
+     hand-painted dark colours only invert what this rule names, while the
+     scheme attribute inverts every nested component correctly. */
   .pg-card--inverse {
     background: var(--pg-surface-inverse);
     border-color: transparent;

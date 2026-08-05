@@ -2,8 +2,8 @@
  * Menu — a dropdown of actions.
  *
  * Rendered as a native popover, so it lives in the top layer and cannot be
- * clipped by an ancestor's `overflow: hidden`. v1's dropdown sat in the normal
- * flow and was cut in half by any card or table wrapper it appeared inside.
+ * clipped by an ancestor's `overflow: hidden`. A dropdown positioned in the
+ * normal flow is cut in half by any card or table wrapper it opens inside.
  *
  * `:where(:popover-open, [data-pg-open])` is a forgiving selector list: a
  * browser that does not understand `:popover-open` ignores that entry instead

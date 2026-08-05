@@ -5,10 +5,10 @@ status: accepted
 # Prefixed classes inside a cascade layer
 
 Every class Pugna ships is prefixed `pg-` and every rule is wrapped in
-`@layer pugna`. v1 claimed `.btn`, `.card`, `.table`, `.sidebar`, `.tree`, and
-`.active` in the global namespace, which collides with Bootstrap, with most
-application CSS, and with itself. As a distributed package rather than a
-copy-paste template, Pugna cannot own unprefixed names.
+`@layer pugna`. Unprefixed names like `.btn`, `.card`, `.table` and `.active`
+collide with Bootstrap, with most application CSS, and eventually with
+themselves. A distributed package cannot claim the global namespace the way a
+copy-paste template can.
 
 The cascade layer solves the other half of the problem: unlayered Consumer CSS
 always beats layered CSS regardless of specificity, so a Consumer's utility
@@ -17,14 +17,12 @@ escalation on our side.
 
 ## Consequences
 
-- Variants and sizes become explicit modifiers — `pg-btn pg-btn--primary
-  pg-btn--lg` rather than v1's `btn btn-primary btn-lg` — so a modifier is
-  always readable as belonging to its block, and every usage of a component is
-  greppable.
-- All v1 markup breaks. Accepted: this is a rewrite of an abandoned project with
-  no published package and no known Consumers.
-- Pugna's own rules can stay at low specificity, since it no longer needs to win
-  arms races. v1 resorted to `!important` and to `a[role="button"][href]:visited`
-  chains; neither is needed under layers.
+- Variants and sizes are explicit modifiers — `pg-btn pg-btn--primary
+  pg-btn--lg` — so a modifier always reads as belonging to its block, and every
+  usage of a component is greppable.
+- Pugna's own rules stay at low specificity, because they never need to win a
+  specificity race. Neither `!important` nor selector chains like
+  `a[role="button"][href]:visited` appear anywhere in the stylesheet.
+- Consumers must use the prefixed names; there is no unprefixed alias.
 - Consumers on very old browsers without `@layer` get Pugna's styles applied at
   normal cascade order. Acceptable — `@layer` predates our `color-mix` floor.

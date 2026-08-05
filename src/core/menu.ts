@@ -13,9 +13,8 @@ const ITEM_SELECTOR = '[role="menuitem"], [role="menuitemcheckbox"], [role="menu
  * A dropdown menu.
  *
  * The menu is a native popover, so the top layer, light dismiss, and Escape are
- * the platform's job. v1's dropdown was positioned inside the normal flow,
- * which meant any ancestor with `overflow: hidden` — a card, a table wrapper —
- * clipped it in half.
+ * the platform's job. A dropdown positioned inside the normal flow is clipped
+ * in half by any ancestor with `overflow: hidden` — a card, a table wrapper.
  *
  *   <button class="pg-btn" data-pg-menu="#actions">Actions</button>
  *   <div class="pg-menu" id="actions" role="menu">

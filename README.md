@@ -9,9 +9,6 @@ server-rendered or client-rendered app.
 Five themes — `default`, `comfort`, `candy`, `sport`, `mint` — each in light and
 dark, switchable at runtime from a single stylesheet.
 
-> **v2 is in progress on the `v2` branch.** The original Pug/Gulp admin template
-> is tagged [`v1-legacy`](../../tree/v1-legacy).
-
 ## Install
 
 ```bash
@@ -84,7 +81,7 @@ below its target, the build fails rather than shipping it.
 
 ## Accessibility
 
-Not an afterthought, and the reason for several v1 rewrites:
+Not an afterthought. Several components are shaped by it:
 
 - Modal is a native `<dialog>`, so focus containment, focus restore, and
   top-layer stacking come from the platform.

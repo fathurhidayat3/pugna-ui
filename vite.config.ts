@@ -2,9 +2,8 @@
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  // The repo still holds v1's generated site in public/, and Vite copies
-  // publicDir into outDir even in library mode — which would ship the entire
-  // old demo inside the package.
+  // Vite copies publicDir into outDir even in library mode, which would put
+  // whatever sits in public/ inside the published package.
   publicDir: false,
   build: {
     lib: {

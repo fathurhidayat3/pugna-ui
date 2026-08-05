@@ -19,9 +19,9 @@ const ATTR = "data-pg-sidebar";
  *   drawer — narrow screens; the toggle slides it in over the content.
  *
  * The active mode is read from the `--pg-sidebar-mode` custom property, so the
- * breakpoint exists in exactly one place. v1 hard-coded `window.innerWidth >
- * 575.98` in its script while the stylesheet carried the same number
- * separately, leaving the two free to disagree.
+ * breakpoint exists in exactly one place. Repeating the pixel value here as
+ * well would leave the script and the stylesheet free to disagree after any
+ * change to either.
  *
  * In drawer mode the main column is marked `inert`, which takes it out of the
  * tab order and the accessibility tree in one attribute — the platform's own

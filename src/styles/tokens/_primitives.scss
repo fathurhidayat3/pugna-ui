@@ -55,7 +55,8 @@ $containers: (
 :root {
   /* ---------------------------------------------------------------- *
    * Space — 4px base grid, in rem so it respects user font settings.
-   * v1 used arbitrary values (4px 7px, 7px 10px, 10px 15px); these replace them.
+   * Every padding and gap in the system comes from this scale, which is what
+   * makes controls of different sizes align with one another.
    * ---------------------------------------------------------------- */
   --pg-space-0: 0;
   --pg-space-px: 0.0625rem;
@@ -126,8 +127,9 @@ $containers: (
   --pg-weight-bold: 700;
 
   /* ---------------------------------------------------------------- *
-   * Radius — v1 mixed 2px, 3px, 4px and 50% ad hoc. Nudged up overall:
-   * softer corners carry the friendly character the design is built on.
+   * Radius — a deliberate scale rather than ad-hoc values, sitting slightly
+   * soft overall: rounded corners carry the friendly character the design is
+   * built on.
    * ---------------------------------------------------------------- */
   --pg-radius-xs: 0.25rem;
   --pg-radius-sm: 0.375rem;
@@ -140,9 +142,8 @@ $containers: (
   /* ---------------------------------------------------------------- *
    * Motion
    *
-   * v1 had one 0.5s ripple and no reduced-motion handling. Durations are
-   * zeroed wholesale below when the user asks for reduced motion, so no
-   * component has to remember to check.
+   * Durations are zeroed wholesale below when the user asks for reduced
+   * motion, so no individual component has to remember to check.
    * ---------------------------------------------------------------- */
   --pg-duration-instant: 0ms;
   --pg-duration-fast: 120ms;

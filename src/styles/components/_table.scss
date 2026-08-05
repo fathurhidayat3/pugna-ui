@@ -36,7 +36,7 @@
     background-attachment: local, local, scroll, scroll;
   }
 
-  /* Vertical scrolling with a pinned header. v1 called this `.fixed-height`. */
+  /* Vertical scrolling with a pinned header. */
   .pg-table-wrap--sticky {
     max-block-size: var(--pg-table-max-height, 24rem);
     overflow-y: auto;
@@ -157,7 +157,7 @@
     opacity: 1;
   }
 
-  /* Drag handle for reorderable rows — v1's `.table-row-handle`. */
+  /* Drag handle for reorderable rows. */
   .pg-table__handle {
     cursor: grab;
     color: var(--pg-text-subtle);

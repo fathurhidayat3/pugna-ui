@@ -17,9 +17,9 @@ const DEFAULTS = {
  * Reveals and hides a password field.
  *
  * The trigger must be a real `<button type="button">` carrying
- * `aria-controls="<input id>"`. v1 used a bare `<span>` with a click handler,
- * so the control could not be reached by keyboard at all, had no accessible
- * name, and never announced its state.
+ * `aria-controls="<input id>"`. A `<span>` with a click handler cannot be
+ * reached by keyboard at all, has no accessible name, and never announces its
+ * state.
  *
  *   <input class="pg-input" id="pw" type="password" placeholder=" ">
  *   <button type="button" class="pg-btn ..." aria-controls="pw"

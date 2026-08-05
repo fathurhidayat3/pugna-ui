@@ -4,10 +4,10 @@
  * Scoped to the essentials — Pugna is a guest in someone else's app, so this
  * layer stays small and predictable rather than opinionated.
  *
- * The single most important line here is the one that is ABSENT: v1 shipped
- * `* { outline: 0 }`, which removed the focus indicator from every focusable
- * element on the page. That is a WCAG 2.4.7 failure affecting every keyboard
- * user, and it is replaced by the :focus-visible ring below.
+ * Note what is deliberately NOT here: a blanket `* { outline: 0 }`. Removing
+ * the focus indicator is a WCAG 2.4.7 failure affecting every keyboard user,
+ * however tidy it looks. The :focus-visible ring below is the one indicator the
+ * whole system uses.
  */
 
 @layer pugna.base {

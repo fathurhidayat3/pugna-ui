@@ -57,11 +57,12 @@ whether surfaces are pale and text is deep, or the reverse.
 Schemes; `candy` is a Theme, `dark` is a Color Scheme, and `candy dark` is a
 valid, supported combination.
 
-> Historical note: v1 used the words "light" and "dark" for two things at once —
-> as palette slot names (`$light` was a page background, `$dark` was body text)
-> and implicitly as scheme direction. That conflation is why v1 could not have a
-> dark mode. The words are now reserved for Color Scheme only. The old palette
-> slots are replaced by Semantic Tokens named for their job (`surface`, `text`).
+> Why the distinction is enforced: it is tempting to use "light" and "dark" as
+> palette slot names as well — a pale surface colour and a deep text colour. A
+> palette that does so cannot express a dark Color Scheme, because those two
+> slots have to move in opposite directions when the scheme flips. The words are
+> therefore reserved for Color Scheme, and slots are named for their job
+> (`surface`, `text`) instead.
 
 ### Ramp
 
@@ -78,11 +79,11 @@ more contrast against the Color Scheme's base surface, in both light and dark.
 The Theme's second hue, used for highlights, charts, and decoration where
 Primary would be too loud or would imply an action.
 
-> Historical note: v1's `secondary` slot did two unrelated jobs. In some Themes
-> it was a genuine second hue (comfort's blue, sport's yellow); in others it was
-> merely a lighter tint of primary (default, candy) or a plain grey (mint).
-> Those are now separate: a lighter tint of Primary is just a low Step of the
-> Primary Ramp, and Accent is always a real second hue.
+> Accent is never a lighter tint of Primary. A "secondary" slot tends to collect
+> both jobs — sometimes a real second hue, sometimes just a pale version of the
+> first — and the two cannot be themed or reasoned about together. A lighter
+> tint of Primary is a low Step of the Primary Ramp; Accent is always a distinct
+> hue.
 
 ### On-color
 
@@ -128,8 +129,9 @@ The elevated container primitive: a bounded region with its own background,
 border, radius, and elevation. Card, panel, popover, and modal body are all
 Surfaces at different elevations.
 
-> Historical note: v1 had both `box` and `card` describing this same idea with
-> overlapping styles. They are one concept — Surface — with variants.
+> Panel, well, box and card are the same concept. Shipping them as separate
+> components produces near-duplicate styles that drift apart; they are one
+> Surface with variants.
 
 ### Variant / Size / State
 

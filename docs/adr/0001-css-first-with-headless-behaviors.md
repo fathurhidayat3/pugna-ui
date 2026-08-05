@@ -33,9 +33,9 @@ The checkbox-hack versions of these are inaccessible.
 
 ## Consequences
 
-- Behaviors must have no import-time side effects. v1's JavaScript ran
-  `document.querySelectorAll` at module scope, which throws during SSR. All
-  work now happens inside an explicit attach call.
+- Behaviors must have no import-time side effects. Calling
+  `document.querySelectorAll` at module scope throws during server rendering, so
+  all work happens inside an explicit attach call.
 - Every Behavior must return a detach that fully reverses itself, so client-side
   routing and component unmount do not leak listeners or trap focus.
 - Consumers own their markup, so our documented anatomy is a contract we can

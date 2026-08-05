@@ -32,9 +32,9 @@ $intents: "primary", "accent", "info", "success", "warning", "danger";
     --pg-#{$intent}-text: var(--pg-#{$intent}-#{$text});
 
     /* Ghost and outline fills tint the surface rather than painting it, so a
-       single token works on any background. v1 achieved hover with
-       `opacity: .8`, which was also how it drew `disabled` — the two states
-       were visually identical. */
+       single token works on any background. Hover must be a colour change
+       rather than an opacity change: opacity is what marks disabled, and using
+       it for both makes the two states indistinguishable. */
     --pg-#{$intent}-ghost-bg-hover: color-mix(
       in oklab, var(--pg-#{$intent}-#{$ghost-hover}) 12%, transparent
     );

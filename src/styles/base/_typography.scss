@@ -1,8 +1,9 @@
 /**
  * Typographic defaults.
  *
- * Headings get tighter leading and tracking as they grow — optical correction
- * that v1 skipped entirely, which is why its large headings looked loose.
+ * Headings get tighter leading and tracking as they grow. Type set at one
+ * spacing across every size looks loose at display sizes and cramped at small
+ * ones, so the correction is optical rather than uniform.
  */
 
 @layer pugna.base {
@@ -37,8 +38,9 @@
       text-decoration-color: currentColor;
     }
 
-    /* v1 recoloured every visited link to its success green, which made read
-       links look like a status message. Visited is left to inherit. */
+    /* :visited is left to inherit. Recolouring visited links makes already-read
+       links read as a status message, and the pseudo-class is severely
+       restricted for privacy reasons anyway. */
   }
 
   small {

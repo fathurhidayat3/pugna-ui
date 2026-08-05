@@ -10,10 +10,10 @@
  *         button.pg-nav__item[aria-expanded]
  *         .pg-nav__subnav > ul
  *
- * The expandable groups are buttons. v1 used `<a href="javascript:;">`, which
- * announces as a link that goes nowhere, and marked the current page with a
- * `.active` class that assistive technology cannot see — `aria-current` and
- * `aria-expanded` now carry both states.
+ * Expandable groups are buttons, and state lives in ARIA: `aria-expanded` for
+ * a group, `aria-current` for the active page. An `<a href="javascript:;">`
+ * announces as a link that goes nowhere, and a plain `.active` class marks the
+ * current page in a way assistive technology cannot see.
  */
 
 @layer pugna.components {
@@ -119,8 +119,8 @@
    * Sub-navigation.
    *
    * Height is animated with grid-template-rows 0fr -> 1fr, which needs no
-   * measured pixel height and therefore no JavaScript. v1 juggled classes on a
-   * 1000ms setTimeout to fake this.
+   * measured pixel height and therefore no JavaScript — the alternative is
+   * measuring the panel and animating an explicit height from script.
    */
   .pg-nav__subnav {
     display: grid;

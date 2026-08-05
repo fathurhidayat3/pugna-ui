@@ -66,9 +66,9 @@ export interface Behavior {
 
 /**
  * Behaviors must never touch the DOM at import time — that is what makes a
- * package crash during server rendering. v1's scripts called
- * `document.querySelectorAll` at module scope and threw in Node. This guard
- * turns that mistake into a readable error instead of a stack trace.
+ * package crash during server rendering. Calling `document.querySelectorAll`
+ * at module scope throws in Node; this guard turns that mistake into a readable
+ * error rather than a bare ReferenceError.
  */
 export function assertBrowser(context: string): void {
   if (typeof document === "undefined") {

@@ -1,10 +1,10 @@
 /**
  * List — a vertical run of records: notifications, recent activity, settings.
  *
- * v1 separated items with a dotted rule in the theme's primary colour. The
- * dotted texture is characterful and worth keeping; the primary colour is not,
- * because it made every divider compete with the actual actions on the page.
- * The texture stays, the colour drops to the border token.
+ * Items are separated by a dotted rule, which is characterful and part of the
+ * design's voice. The colour comes from the border token rather than the
+ * theme's primary: a divider painted in the accent colour competes with the
+ * actual actions on the page.
  */
 
 @layer pugna.components {

@@ -4,7 +4,7 @@
  * Intent is carried by the subtle token set, so the message tints the surface
  * rather than shouting in a saturated fill. The intent colour is never the only
  * signal: an icon slot and the message text carry it too, because roughly one
- * in twelve men cannot separate v1's red and green alerts by hue alone.
+ * in twelve men cannot separate red from green by hue alone.
  *
  * Consumers supply the role: `role="alert"` for something that just went wrong
  * and must interrupt, `role="status"` for a passive update. Pugna does not set
@@ -69,8 +69,8 @@
     margin-block-start: var(--pg-space-3);
   }
 
-  /* The dismiss control is a real button with an accessible name; v1 used a
-     bare <i> icon with a click handler. */
+  /* The dismiss control is a real button with an accessible name — an icon
+     element with a click handler is unreachable by keyboard. */
   .pg-alert__dismiss {
     flex-shrink: 0;
     margin-inline-start: var(--pg-space-2);

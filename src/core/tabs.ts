@@ -12,11 +12,9 @@ export interface TabsOptions {
 /**
  * Tabs, following the ARIA authoring practices.
  *
- * v1's implementation had no roles, no aria-selected, no keyboard support at
- * all, and detected nesting with
- * `parentElement.parentElement.parentElement.className`. Here the tabs are real
- * buttons and everything is scoped to one tablist, so a nested set is simply
- * another instance and needs no special case.
+ * The tabs are real buttons carrying the correct roles and aria-selected, and
+ * everything is scoped to a single tablist — so a nested tab set is simply
+ * another instance of this class and needs no special case.
  *
  *   <div class="pg-tabs">
  *     <div class="pg-tabs__list" role="tablist">

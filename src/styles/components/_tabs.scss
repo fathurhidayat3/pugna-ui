@@ -7,8 +7,8 @@
  *       button[role="tab"].pg-tabs__tab
  *     [role="tabpanel"].pg-tabs__panel
  *
- * The active marker is a border accent, as in v1 — bottom edge when
- * horizontal, inline end when vertical.
+ * The active marker is a border accent: bottom edge when horizontal, inline
+ * end when vertical.
  */
 
 @layer pugna.components {
@@ -60,8 +60,8 @@
     }
 
     /* Selection is driven by aria-selected, so the visible state and the
-       announced state cannot disagree. v1 used an `.active` class that
-       assistive technology could not see. */
+       announced state cannot disagree. A styling-only `.active` class is
+       invisible to assistive technology. */
     &[aria-selected="true"] {
       color: var(--pg-primary-text);
       border-block-end-color: var(--pg-primary-border);

@@ -77,8 +77,8 @@
     }
 
     /* Chrome paints its own autofill background, which ignores the theme. The
-       inset shadow is the only way to override it; v1 hard-coded white here,
-       which turned into white-on-white text as soon as a dark theme existed. */
+       inset shadow is the only way to override it, and it has to be a token:
+       a hard-coded white becomes white-on-white text in the dark scheme. */
     &:autofill,
     &:-webkit-autofill {
       -webkit-text-fill-color: var(--pg-text-default);
@@ -106,10 +106,10 @@
   /* ------------------------------------------------------------------ *
    * Select — the native element, restyled.
    *
-   * v1 replaced select with choices.js, a 40kB dependency that rebuilt the
-   * listbox in divs. A native select keeps keyboard type-ahead, the platform's
-   * mobile picker, and form participation for free. A custom combobox is a
-   * separate component for when search or multi-select is actually needed.
+   * A native select keeps keyboard type-ahead, the platform's mobile picker,
+   * and form participation for free. Replacing it with a scripted listbox costs
+   * tens of kilobytes to rebuild all three, usually less well. A custom combobox
+   * is a separate component for when search or multi-select is genuinely needed.
    * ------------------------------------------------------------------ */
   .pg-select {
     appearance: none;

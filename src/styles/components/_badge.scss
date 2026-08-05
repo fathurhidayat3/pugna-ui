@@ -1,9 +1,9 @@
 /**
  * Badge — a compact status or count.
  *
- * v1 offered badge-blue, badge-green and badge-red: colours, not meanings. A
- * badge named for its hue cannot be re-themed and tells a reader nothing, so
- * these are named for intent instead and inherit the theme.
+ * Badges are named for intent rather than hue. A badge named for its colour
+ * cannot follow a theme, and its name tells a reader nothing about what it
+ * means, so the variants here are semantic.
  */
 
 @layer pugna.components {

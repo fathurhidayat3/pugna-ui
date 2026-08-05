@@ -50,9 +50,9 @@
           <h3>Why a native dialog</h3>
           <p>
             <code>showModal()</code> traps focus, makes the rest of the page inert, restores focus
-            on close, and stacks above every z-index in the app. v1 built an overlay div appended
-            to <code>&lt;body&gt;</code> and had none of those — a keyboard user could tab straight
-            out of the dialog into the page behind it.
+            on close, and stacks above every z-index in the app. A hand-built overlay div has to
+            reimplement all four and usually misses at least one — most often the focus trap,
+            letting a keyboard user tab straight out into the page behind.
           </p>
 
           <h3>Refusing to close</h3>

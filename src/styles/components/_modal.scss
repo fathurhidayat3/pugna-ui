@@ -3,8 +3,8 @@
  *
  * Styles a native `<dialog>`. Because the element is promoted to the top
  * layer, it sits above every stacking context in the consumer's app without
- * Pugna owning a z-index — v1 needed a hand-managed overlay div appended to
- * <body>, which broke inside any transformed ancestor.
+ * Pugna owning a z-index. A hand-managed overlay appended to <body> is the
+ * usual alternative, and it breaks inside any transformed ancestor.
  */
 
 @layer pugna.components {

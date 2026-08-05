@@ -75,15 +75,14 @@
     }
 
     /* Disabled is expressed by real DOM state, so consumers cannot get it out
-       of sync with the element's actual behaviour. v1 used a `.btn-disabled`
-       class that changed only appearance, leaving the button clickable. */
+       of sync with the element's actual behaviour. A class that changes only the
+       appearance leaves the control clickable and still in the tab order. */
     &:disabled,
     &[aria-disabled="true"] {
       cursor: not-allowed;
       opacity: 0.5;
-      /* No saturation filter here: v1 combined `opacity: .6` for disabled with
-         `opacity: .8` for hover, which made the two states nearly identical.
-         Hover is now a colour change, so opacity can mean disabled alone. */
+      /* Opacity means disabled and nothing else. Hover is a colour change, so
+         the two states can never be mistaken for one another. */
     }
   }
 
@@ -198,8 +197,9 @@
     inline-size: 100%;
   }
 
-  /* Square by default; v1's icon button was always a circle, which forced a
-     pill shape onto toolbars that wanted square hit targets. */
+  /* Square by default. A circle is available through --round, but forcing one
+     on every icon button puts pill shapes into toolbars that want square hit
+     targets. */
   .pg-btn--icon {
     --pg-btn-padding-x: 0;
     inline-size: var(--pg-btn-height);
@@ -258,8 +258,8 @@
   /* ---------------------------------------------------------------- *
    * Group
    *
-   * Uses logical properties so it flips correctly in RTL, which v1's
-   * first-child/last-child border-radius could not.
+   * Uses logical properties throughout, so the group flips correctly in RTL.
+   * A left/right border-radius would round the wrong ends.
    * ---------------------------------------------------------------- */
   .pg-btn-group {
     display: inline-flex;

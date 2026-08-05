@@ -25,9 +25,8 @@ const DEFAULTS: Required<ModalOptions> = {
  * gives correct focus containment, focus restore, top-layer stacking above any
  * z-index, inertness of the rest of the page, and Esc handling — all of which
  * a hand-rolled `div[role=dialog]` has to reimplement and usually gets wrong.
- * v1's modal had none of them: no focus trap, no Esc, no scroll lock, and no
- * focus restore, so a keyboard user could tab straight out of the dialog into
- * the page behind it.
+ * The one most often missed is the focus trap, which lets a keyboard user tab
+ * straight out of the dialog into the page behind it.
  *
  * This class adds only what the platform does not: scroll locking, closing on
  * backdrop click, dismiss triggers, and a cancelable close event.

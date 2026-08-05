@@ -11,11 +11,11 @@ export interface DismissibleOptions {
  * Makes an element dismissible by a button inside it carrying
  * `[data-pg-dismiss]`.
  *
- * v1's version removed the node the instant the icon was clicked. Two problems
- * followed: focus was left on a detached element, so the keyboard user's place
- * on the page was lost and screen-reader focus jumped to the document root;
- * and nothing told assistive technology the message had gone. This moves focus
- * somewhere sensible first and announces the removal.
+ * Removing the node the instant the control is clicked causes two problems:
+ * focus is left on a detached element, so the keyboard user's place on the page
+ * is lost and screen-reader focus jumps to the document root; and nothing tells
+ * assistive technology the message has gone. This moves focus somewhere
+ * sensible first, then announces the removal.
  */
 export class Dismissible implements Behavior {
   readonly element: HTMLElement;

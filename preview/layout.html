@@ -64,17 +64,17 @@
 
           <div class="docs-note">
             <p>
-              v1 hard-coded <code>window.innerWidth &gt; 575.98</code> in its script while the
-              stylesheet carried the same number separately, leaving the two free to disagree.
+              The breakpoint lives only in the stylesheet. Repeating the same pixel value in script
+              duplicates it, and the two drift apart the first time either one changes.
             </p>
           </div>
 
           <h3>Navigation</h3>
           <p>
             Expandable groups are <code>&lt;button aria-expanded&gt;</code>, and the current page
-            carries <code>aria-current="page"</code>. v1 used
-            <code>&lt;a href="javascript:;"&gt;</code>, which announces as a link that goes nowhere,
-            and marked the current page with a class assistive technology cannot see.
+            carries <code>aria-current="page"</code>. An <code>&lt;a href="javascript:;"&gt;</code>
+            announces as a link that goes nowhere, and a plain <code>.active</code> class marks the
+            current page in a way assistive technology cannot see.
           </p>
           <div class="docs-code"><code>&lt;nav class="pg-nav" aria-label="Main"&gt;
   &lt;p class="pg-nav__section-label" id="nav-main"&gt;Main&lt;/p&gt;
@@ -97,8 +97,9 @@
         <section class="docs-section" id="card">
           <h2>Card</h2>
           <p>
-            The Surface primitive. v1 shipped <code>.box</code> and <code>.card</code> with
-            byte-identical base styles and diverging anatomy; they were one concept, and this is it.
+            The Surface primitive: one bounded region with its own background, border, radius and
+            elevation. Panel, well and card are the same idea at different elevations, so there is
+            one component rather than three.
           </p>
 
           <div class="docs-specimen docs-specimen--grid">
@@ -130,7 +131,7 @@
 
             <div class="pg-card pg-card--inverse">
               <div class="pg-card__header"><h3 class="pg-card__title">Inverse</h3></div>
-              <div class="pg-card__body"><p>v1's <code>box--dark</code>.</p></div>
+              <div class="pg-card__body"><p>An inverted surface, for a panel that needs to sit forward of the page.</p></div>
             </div>
           </div>
 
@@ -145,8 +146,8 @@
 
           <div class="docs-note">
             <p>
-              The card has no outer margin. v1 baked <code>margin: 1rem 0</code> into it, which
-              fought every layout that wanted to space cards itself. Spacing is the parent's job.
+              The card has no outer margin. Baking one in fights every layout that wants to space
+              cards itself, so spacing is the parent's job.
             </p>
           </div>
         </section>

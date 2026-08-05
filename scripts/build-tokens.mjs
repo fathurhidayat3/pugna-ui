@@ -10,8 +10,9 @@
  *   2. clips any step that falls outside the sRGB gamut,
  *   3. picks and CHECKS the on-colour for every step against WCAG AA.
  *
- * It fails loudly rather than emitting a ramp whose foreground is unreadable —
- * that failure is precisely what v1 shipped in all five themes.
+ * It fails loudly rather than emitting a ramp whose foreground is unreadable.
+ * Pairing white text with a bright brand colour is the obvious thing to reach
+ * for and fails AA in every one of these themes, so the check is not academic.
  */
 
 import { dirname, resolve } from "node:path";
@@ -102,9 +103,9 @@ const hexLuminance = (hex) => {
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
 /**
- * Lightness per step. Tuned so each theme's original v1 colour lands around
- * step 400-500 — the ramp keeps Pugna's bright, high-lightness character
- * instead of normalising it to a generic mid-tone palette.
+ * Lightness per step. Tuned so each theme's source colour lands around step
+ * 400-500, which keeps Pugna's bright, high-lightness character instead of
+ * normalising it into a generic mid-tone palette.
  */
 const LIGHTNESS = {
   50: 0.975, 100: 0.945, 200: 0.895, 300: 0.84, 400: 0.78, 500: 0.71,
@@ -133,50 +134,52 @@ const NEUTRAL_CHROMA = {
 /* ------------------------------------------------------------------ *
  * Theme definitions
  *
- * Hues and chroma peaks are measured from the v1 hexes, so each theme keeps
- * its identity. Where v1's "secondary" was merely a lighter primary, an accent
- * hue is chosen that already exists in that theme's DNA rather than invented.
+ * Hues and chroma peaks are measured from the original palette, so each theme
+ * keeps its identity; the hex each one came from is noted beside it. Where the
+ * source palette's second colour was only a lighter tint of the primary, the
+ * accent hue is drawn from something already present in that theme rather than
+ * invented.
  * ------------------------------------------------------------------ */
 
 const THEMES = {
   default: {
     label: "Default",
-    primary: { hue: 120.6, chroma: 0.175 }, // v1 #b5d43c lime
-    accent: { hue: 210, chroma: 0.13 },     // sky; v1 secondary was only a lime tint
-    neutral: { hue: 120 },                  // v1 dark #434738 is green-tinted grey
+    primary: { hue: 120.6, chroma: 0.175 }, // source #b5d43c lime
+    accent: { hue: 210, chroma: 0.13 },     // sky; the source secondary was only a lime tint
+    neutral: { hue: 120 },                  // source dark #434738 is green-tinted grey
   },
   comfort: {
     label: "Comfort",
-    primary: { hue: 68.4, chroma: 0.156 },  // v1 #ffa939 amber
-    accent: { hue: 214.5, chroma: 0.09 },   // v1 secondary #b8d8e0, a real second hue
-    neutral: { hue: 256 },                  // v1 dark #09264a navy
+    primary: { hue: 68.4, chroma: 0.156 },  // source #ffa939 amber
+    accent: { hue: 214.5, chroma: 0.09 },   // source secondary #b8d8e0, a real second hue
+    neutral: { hue: 256 },                  // source dark #09264a navy
   },
   candy: {
     label: "Candy",
-    primary: { hue: 352.5, chroma: 0.215 }, // v1 #f752a7 hot pink
-    accent: { hue: 270, chroma: 0.16 },     // violet, drawn from v1 dark #131e77 indigo
+    primary: { hue: 352.5, chroma: 0.215 }, // source #f752a7 hot pink
+    accent: { hue: 270, chroma: 0.16 },     // violet, drawn from the source dark #131e77 indigo
     neutral: { hue: 269 },
   },
   sport: {
     label: "Sport",
-    primary: { hue: 40.9, chroma: 0.167 },  // v1 #eb6e3d burnt orange
-    accent: { hue: 90.1, chroma: 0.14 },    // v1 secondary #ffd764, a real second hue
-    neutral: { hue: 293.5 },                // v1 dark #2d2b36 violet-tinted
+    primary: { hue: 40.9, chroma: 0.167 },  // source #eb6e3d burnt orange
+    accent: { hue: 90.1, chroma: 0.14 },    // source secondary #ffd764, a real second hue
+    neutral: { hue: 293.5 },                // source dark #2d2b36 violet-tinted
   },
   mint: {
     label: "Mint",
-    primary: { hue: 186.3, chroma: 0.109 }, // v1 #5bd3c7 teal
-    accent: { hue: 152, chroma: 0.1 },      // soft green; v1 secondary was plain grey
-    neutral: { hue: 200 },                  // v1 dark was pure grey; a hair of cool
+    primary: { hue: 186.3, chroma: 0.109 }, // source #5bd3c7 teal
+    accent: { hue: 152, chroma: 0.1 },      // soft green; the source secondary was plain grey
+    neutral: { hue: 200 },                  // the source dark was pure grey; a hair of cool
   },
 };
 
 /** Status colours are theme-independent: danger must read as danger everywhere. */
 const STATUS = {
-  info: { hue: 249.1, chroma: 0.143 },    // v1 c-primary #4fa4f3
-  success: { hue: 183.9, chroma: 0.127 }, // v1 c-success #2bcbba
-  warning: { hue: 85.5, chroma: 0.146 },  // v1 c-warning #ffcc54
-  danger: { hue: 26.7, chroma: 0.198 },   // v1 c-danger #f6554d
+  info: { hue: 249.1, chroma: 0.143 },    // source #4fa4f3
+  success: { hue: 183.9, chroma: 0.127 }, // source #2bcbba
+  warning: { hue: 85.5, chroma: 0.146 },  // source #ffcc54
+  danger: { hue: 26.7, chroma: 0.198 },   // source #f6554d
 };
 
 /* ------------------------------------------------------------------ *
@@ -372,14 +375,14 @@ console.log(
 const clipped = report.filter((r) => r.clipped).length;
 console.log(`${clipped} steps were chroma-clipped to fit sRGB (expected at the dark end of bright hues).`);
 
-// v1 regression guard: the colour that was broken in every theme.
-console.log("\nv1 regression — primary fill with white text:");
+// The pairing this whole file exists to prevent.
+console.log("\nWhite text on a primary fill — the naive pairing, and what we ship instead:");
 const whiteLum = hexLuminance("#ffffff");
 for (const [key, theme] of Object.entries(THEMES)) {
   const ramp = buildRamp(theme.primary);
   console.log(
-    `  ${pad(key, 9)} v1 shipped ~step 400 -> ${contrastFromLum(ramp.at(400).lum, whiteLum).toFixed(2)}:1 (fail)` +
-    `   v2 ships step 700 ${ramp.at(700).hex} -> ${contrastFromLum(ramp.at(700).lum, whiteLum).toFixed(2)}:1`
+    `  ${pad(key, 9)} step 400 -> ${contrastFromLum(ramp.at(400).lum, whiteLum).toFixed(2)}:1 (fails AA)` +
+      `   step 700 ${ramp.at(700).hex} -> ${contrastFromLum(ramp.at(700).lum, whiteLum).toFixed(2)}:1 (shipped)`
   );
 }
 

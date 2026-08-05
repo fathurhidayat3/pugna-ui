@@ -8,11 +8,11 @@
  *     .pg-field__help       <p id> referenced by aria-describedby
  *     .pg-field__error      <p id> referenced by aria-describedby
  *
- * v1's floating label was a bare <label> placed after the input with no `for`
- * attribute, focused by a click handler that walked `previousSibling`. A screen
- * reader announced no label at all, and the sibling walk hit a whitespace text
- * node whenever the markup was indented. Both are fixed by using the platform's
- * label association and doing the float in CSS.
+ * The label is associated with for/id in every variant, including the
+ * floating one. A bare <label> positioned over an input announces nothing to a
+ * screen reader, and focusing it by walking the DOM from the input is fragile:
+ * indented markup puts a whitespace text node in the way. The float itself is
+ * pure CSS, so it costs no script and survives with JavaScript disabled.
  */
 
 @layer pugna.components {
@@ -29,7 +29,7 @@
     color: var(--pg-text-default);
     line-height: var(--pg-leading-snug);
 
-    /* The label row can carry an action — v1 added buttons here too. */
+    /* The label row can carry an action, e.g. a "Forgot password?" link. */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -143,8 +143,8 @@
    *
    * Entirely CSS. The control needs `placeholder=" "` so `:placeholder-shown`
    * can tell empty from filled; `:autofill` covers the browser filling the
-   * field without ever firing an input event, which v1 chased with a 100ms
-   * setTimeout.
+   * field without ever firing an input event — otherwise only detectable by
+   * polling.
    * ------------------------------------------------------------------ */
   .pg-field--floating {
     gap: var(--pg-space-1);
@@ -225,8 +225,8 @@
     }
 
     /* Stack on narrow containers. A container query, not a media query: a
-       field inside a narrow dashboard column must stack even on a wide
-       viewport, which v1's single 575.98px breakpoint could not express. */
+       field inside a narrow dashboard column must stack even when the viewport
+       is wide, which a viewport breakpoint cannot express. */
     @container (max-width: 30rem) {
       flex-direction: column;
       gap: var(--pg-space-2);

@@ -2,10 +2,10 @@
  * Checkbox, radio, and switch.
  *
  * All three style the real `<input>` via `appearance: none` rather than hiding
- * it behind a decorated span. v1 built `.pgn-checkbox`, `.pgn-radio` and
- * `.pgn-switch` out of extra elements, which meant reimplementing focus,
- * keyboard activation, and the indeterminate state by hand — and losing them
- * wherever the reimplementation was incomplete.
+ * it behind a decorated span. Building these out of extra elements means
+ * reimplementing focus, keyboard activation, the indeterminate state and form
+ * participation by hand, and losing whichever of them the reimplementation
+ * forgets.
  */
 
 @layer pugna.components {

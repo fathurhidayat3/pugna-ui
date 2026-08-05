@@ -8,9 +8,9 @@
  *
  * `--pg-sidebar-mode` is the single source of truth for which of those two
  * behaviours is active. The stylesheet sets it, the Behavior reads it back
- * with getComputedStyle. v1 instead hard-coded `window.innerWidth > 575.98` in
- * its script while the stylesheet carried the same number, so the two could
- * drift apart silently.
+ * with getComputedStyle, so the breakpoint exists in exactly one place.
+ * Repeating the pixel value in script as well would let the two drift apart
+ * silently after any change to either.
  */
 
 @layer pugna.components {
@@ -212,8 +212,8 @@
     }
   }
 
-  /* A skip link is the cheapest large win for keyboard users, and v1 had none:
-     reaching the main content meant tabbing through the entire nav tree on
+  /* A skip link is the cheapest large win for keyboard users: without one,
+     reaching the main content means tabbing through the entire nav tree on
      every page. */
   .pg-skip-link {
     position: absolute;

@@ -80,8 +80,8 @@
           <h3>States</h3>
           <p>
             Disabled uses the real <code>disabled</code> attribute rather than a class, so a
-            button that looks unavailable actually is. v1 used a <code>.btn-disabled</code>
-            class that changed only the appearance and left the button clickable.
+            button that looks unavailable actually is. A class that only changes appearance leaves
+            the control clickable and still in the tab order.
           </p>
           <div class="docs-specimen">
             <button class="pg-btn" disabled>Disabled</button>
@@ -121,8 +121,8 @@
           <h2>Menu</h2>
           <p>
             A dropdown of actions. The menu is a native popover, so it renders in the top layer
-            and cannot be clipped by an ancestor with <code>overflow: hidden</code> — the reason
-            v1's dropdown was cut in half inside cards and table wrappers.
+            and cannot be clipped by an ancestor with <code>overflow: hidden</code>. A dropdown
+            positioned in the normal flow gets cut in half inside cards and table wrappers.
           </p>
 
           <div class="docs-specimen">
