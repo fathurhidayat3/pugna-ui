@@ -118,6 +118,20 @@
               </tbody>
             </table>
           </div>
+          <div class="docs-code"><code>&lt;!-- colspan must span every column, or the message sits under the
+     first one and the table looks broken rather than empty. --&gt;
+&lt;tr&gt;
+  &lt;td class="pg-table__empty" colspan="3"&gt;No invoices match these filters.&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;!-- For a table that is empty because nothing exists yet, rather than
+     because a filter excluded everything, use the fuller empty state
+     and offer the action that creates the first record. --&gt;
+&lt;tr&gt;
+  &lt;td colspan="3"&gt;
+    &lt;div class="pg-empty pg-empty--compact"&gt;…&lt;/div&gt;
+  &lt;/td&gt;
+&lt;/tr&gt;</code></div>
         </section>
 
         <section class="docs-section" id="list">
@@ -255,6 +269,20 @@
             <div class="pg-tabs__panel" role="tabpanel" id="panel-w" aria-labelledby="tab-w" tabindex="0" hidden><p>This week's figures.</p></div>
             <div class="pg-tabs__panel" role="tabpanel" id="panel-m" aria-labelledby="tab-m" tabindex="0" hidden><p>This month's figures.</p></div>
           </div>
+          <div class="docs-code"><code>&lt;!-- A segmented control rather than an underline. The markup and the
+     keyboard model are identical; only the class differs. --&gt;
+&lt;div class="pg-tabs pg-tabs--pills"&gt;
+  &lt;div class="pg-tabs__list" role="tablist" aria-label="Range"&gt;
+    &lt;button class="pg-tabs__tab" role="tab" id="tab-day"
+            aria-controls="panel-day" aria-selected="true"&gt;Day&lt;/button&gt;
+    &lt;button class="pg-tabs__tab" role="tab" id="tab-week"
+            aria-controls="panel-week"&gt;Week&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="pg-tabs__panel" role="tabpanel" id="panel-day"
+       aria-labelledby="tab-day" tabindex="0"&gt;…&lt;/div&gt;
+  &lt;div class="pg-tabs__panel" role="tabpanel" id="panel-week"
+       aria-labelledby="tab-week" tabindex="0" hidden&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></div>
         </section>
 
         <section class="docs-section" id="accordion">

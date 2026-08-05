@@ -67,11 +67,21 @@ function sectionsOf(file: string): Section[] {
   const insideSpecimen = (at: number) => ranges.some(([s, e]) => at > s && at < e);
 
   const marks: { label: string; at: number }[] = [];
-  const heading = /<h([23])[^>]*>([\s\S]*?)<\/h\1>/g;
+  const heading = /<h([23])([^>]*)>([\s\S]*?)<\/h\1>/g;
   let m: RegExpExecArray | null;
   while ((m = heading.exec(html))) {
     if (insideSpecimen(m.index)) continue;
-    marks.push({ label: strip(m[2]!), at: m.index });
+    /**
+     * A heading belonging to a COMPONENT is not a section landmark. Demos live
+     * outside specimens too — the dialogs at the foot of a page, the cards in
+     * the dashboard pattern — and their titles were being read as new sections,
+     * which then reported "Delete project" and "Filters" as undocumented.
+     *
+     * The distinction is reliable: documentation headings are plain, while a
+     * component's own heading always carries its class.
+     */
+    if (/class="[^"]*\bpg-/.test(m[2]!)) continue;
+    marks.push({ label: strip(m[3]!), at: m.index });
   }
 
   return marks.map((mark, i) => ({
@@ -81,8 +91,26 @@ function sectionsOf(file: string): Section[] {
   }));
 }
 
+/** Removes code samples, so escaped markup inside them is not read as a demo. */
+const withoutSamples = (body: string) =>
+  body.replace(/<div class="docs-code"><code>[\s\S]*?<\/code><\/div>/g, "");
+
+/**
+ * Does this section show a working component?
+ *
+ * Not every demo is wrapped in `.docs-specimen` — several render the component
+ * directly, and an earlier version of this test looked only for the wrapper and
+ * so skipped them entirely. The tabs "Pills" variant sat undocumented behind
+ * exactly that gap. What actually marks a demo is live Pugna markup: an element
+ * carrying a `pg-` class.
+ */
+const showsDemo = (body: string) => {
+  const live = withoutSamples(body);
+  return live.includes('class="docs-specimen') || /class="[^"]*\bpg-/.test(live);
+};
+
 const allSections = files.flatMap(sectionsOf);
-const documented = allSections.filter((s) => s.body.includes('class="docs-specimen'));
+const documented = allSections.filter((s) => showsDemo(s.body));
 
 describe("documentation snippets", () => {
   it("finds sections to check, so a pass cannot be vacuous", () => {
