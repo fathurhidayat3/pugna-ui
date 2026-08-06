@@ -111,9 +111,17 @@ function sectionsOf(file: string): Section[] {
   }));
 }
 
-/** Removes code samples, so escaped markup inside them is not read as a demo. */
-const withoutSamples = (body: string) =>
-  body.replace(/<div class="docs-code"><code>[\s\S]*?<\/code><\/div>/g, "");
+/**
+ * Removes code samples, so escaped markup inside them is not read as a demo.
+ *
+ * The wrapper may carry attributes — `data-docs-lang` overrides the language
+ * the shell infers for the header — so they are matched loosely enough to
+ * survive one. Pinning the exact shape meant an attribute silently took a
+ * sample out of the escaping check below without failing anything.
+ */
+const SAMPLE = /<div class="docs-code"[^>]*><code>([\s\S]*?)<\/code><\/div>/g;
+
+const withoutSamples = (body: string) => body.replace(SAMPLE, "");
 
 /**
  * Does this section show a working component?
@@ -157,7 +165,7 @@ describe("documentation snippets", () => {
 
     for (const file of files) {
       const html = readFileSync(resolve(DOCS, file), "utf8");
-      const blocks = html.matchAll(/<div class="docs-code"><code>([\s\S]*?)<\/code><\/div>/g);
+      const blocks = html.matchAll(new RegExp(SAMPLE.source, "g"));
       for (const [, code] of blocks) {
         // Any real tag surviving inside a sample means it was not escaped.
         const tag = /<(?!\/?code\b)[a-z][a-z0-9]*[\s>/]/i.exec(code!);

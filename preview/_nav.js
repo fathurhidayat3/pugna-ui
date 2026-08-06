@@ -36,6 +36,7 @@ export const nav = [
     items: [
       { label: "Button", href: "actions.html" },
       { label: "Menu", href: "actions.html#menu" },
+      { label: "Floating action button", href: "actions.html#fab" },
     ],
   },
   {
@@ -55,6 +56,7 @@ export const nav = [
       { label: "Accordion", href: "data.html#accordion" },
       { label: "Pagination", href: "data.html#pagination" },
       { label: "Avatar", href: "data.html#avatar" },
+      { label: "Code block", href: "data.html#code" },
     ],
   },
   {

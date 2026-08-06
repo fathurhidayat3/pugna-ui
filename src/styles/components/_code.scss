@@ -1,0 +1,210 @@
+/**
+ * Code block — a listing of source, shown rather than executed.
+ *
+ * Pugna paints code; it does not read it. There is no lexer here and no
+ * dependency on one. The component ships the colour slots a highlighter's
+ * output lands in, and whatever produced that output — a build-time
+ * highlighter, a server-rendered template, a hand-marked snippet — supplies the
+ * spans. This is the same bargain the icon slots make: the position is the
+ * product, the content is the Consumer's.
+ *
+ * A block with no spans at all is a supported, finished state, not a
+ * degradation. It reads as monochrome code on a sunken surface.
+ *
+ * Anatomy:
+ *   .pg-code                     <figure>, or a plain <div> without a header
+ *     .pg-code__header           <figcaption> — optional
+ *       .pg-code__label          file name or language
+ *       .pg-code__actions        slot: copy, expand, whatever the Consumer has
+ *     .pg-code__pre              <pre><code>
+ *       .pg-code__token[data-pg-token]
+ *
+ * `.pg-code-inline` is a sibling class rather than a modifier, because a
+ * modifier would have to undo the block's surface, border and padding before it
+ * could style a word inside a sentence. Undoing is how two components end up
+ * pretending to be one.
+ */
+
+@layer pugna.components {
+  .pg-code {
+    /**
+     * Syntax slots resolve to intent tokens rather than hand-picked syntax
+     * hues. A fixed palette would need tuning by eye for five Themes across two
+     * Color Schemes, would drift the day a sixth Theme is added, and none of it
+     * would pass through the contrast gate. Reading the intent tier means a
+     * `candy` block is candy and every colour here is already verified.
+     *
+     * There are four slots and no fifth for punctuation, and the listing sits
+     * on `surface-default` rather than the sunken surface a code block usually
+     * reaches for. Both of those are the same finding, measured rather than
+     * chosen: on the sunken surface in the light scheme, `text-muted` resolves
+     * to 4.11:1 and `text-subtle` to 2.98:1, so every dim tier the system has
+     * fails AA for body text. On `surface-default` muted clears it at 4.83:1,
+     * which leaves exactly one legible dim tier — and comments are what it is
+     * for. Punctuation stays the colour of the code around it, which is what a
+     * bracket carrying the structure of a line deserves anyway.
+     *
+     * Depth comes from the border and the header instead of from the fill.
+     */
+    --pg-code-bg: var(--pg-surface-default);
+    --pg-code-text: var(--pg-text-default);
+    --pg-code-token-keyword: var(--pg-primary-text);
+    --pg-code-token-string: var(--pg-success-text);
+    --pg-code-token-number: var(--pg-accent-text);
+    --pg-code-token-comment: var(--pg-text-muted);
+
+    --pg-code-padding: var(--pg-space-4);
+    --pg-code-radius: var(--pg-radius-md);
+    --pg-code-font-size: var(--pg-text-sm);
+    --pg-code-max-block-size: none;
+
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+
+    /* No outer margin: spacing a listing against the prose around it is the
+       parent's job, as it is for every other Surface here. */
+    margin: 0;
+
+    background: var(--pg-code-bg);
+    border: 1px solid var(--pg-border-subtle);
+    border-radius: var(--pg-code-radius);
+
+    /* Clips the listing's scroller to the rounded corners. It is also why the
+       focus ring below is drawn inside the box rather than around it. */
+    overflow: hidden;
+  }
+
+  /**
+   * The header exists to get the actions out of the code's way.
+   *
+   * A copy button floated over the listing costs every line a permanent
+   * padding reserve on the end side so the text does not slide under it — and a
+   * long line still scrolls beneath the button anyway, because the reserve is
+   * inside the scroller it is trying to escape.
+   */
+  .pg-code__header {
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-3);
+
+    padding: var(--pg-space-2) var(--pg-code-padding);
+
+    /* Tinted away from the listing, which is what separates the two now that
+       the listing itself is not. `text-default` rather than a muted label:
+       muted on this surface is 4.11:1 in the light scheme, and a file name is
+       something a reader is meant to be able to read. */
+    background: var(--pg-surface-subtle);
+    border-block-end: 1px solid var(--pg-border-subtle);
+
+    font-size: var(--pg-text-xs);
+    color: var(--pg-text-default);
+  }
+
+  .pg-code__label {
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-family: var(--pg-font-mono);
+  }
+
+  .pg-code__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-1);
+    margin-inline-start: auto;
+  }
+
+  .pg-code__pre {
+    margin: 0;
+    padding: var(--pg-code-padding);
+
+    max-block-size: var(--pg-code-max-block-size);
+    overflow: auto;
+    /**
+     * Horizontally only.
+     *
+     * Sideways chaining is worth containing: a listing scrolled to its end
+     * hands the gesture on, and the page lurches sideways mid-read or iOS takes
+     * it as the back swipe. Vertical chaining is the opposite — contained, a
+     * wheel over a code block stops the page dead, and the reader has to move
+     * the pointer off the listing to carry on reading the page. That is true
+     * even of a listing with nothing to scroll vertically, which is most of
+     * them.
+     */
+    overscroll-behavior-x: contain;
+
+    font-family: var(--pg-font-mono);
+    font-size: var(--pg-code-font-size);
+    line-height: var(--pg-leading-relaxed);
+    color: var(--pg-code-text);
+    tab-size: 2;
+
+    /**
+     * A scrollable region must be reachable from the keyboard, so a listing
+     * wide enough to scroll carries `tabindex="0"`. The ring is drawn inside
+     * the element: the block clips its overflow, so the default 2px offset puts
+     * the indicator under the border and a keyboard user sees nothing at all.
+     */
+    &:focus-visible {
+      outline-offset: calc(var(--pg-focus-ring-offset) * -1);
+    }
+  }
+
+  /* Soft-wrap instead of scrolling. Right for prose-shaped content — a shell
+     command, a stack trace — and wrong for anything whose indentation carries
+     meaning, which is why it is opt-in. */
+  .pg-code--wrap .pg-code__pre {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  /* Caps a long payload so it cannot own the page. */
+  .pg-code--scroll {
+    --pg-code-max-block-size: 24rem;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Syntax slots
+   *
+   * `data-pg-token` rather than a class per kind: the value is data emitted by
+   * something upstream, and an unknown value styles as ordinary code instead of
+   * failing. A highlighter with a scope Pugna has no slot for degrades to plain
+   * text, which is the correct outcome.
+   * ---------------------------------------------------------------- */
+  .pg-code__token[data-pg-token="keyword"] { color: var(--pg-code-token-keyword); }
+  .pg-code__token[data-pg-token="string"] { color: var(--pg-code-token-string); }
+  .pg-code__token[data-pg-token="number"] { color: var(--pg-code-token-number); }
+
+  .pg-code__token[data-pg-token="comment"] {
+    color: var(--pg-code-token-comment);
+    font-style: italic;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Inline code
+   *
+   * Sized in `em` on purpose — this one tracks the sentence it sits in, which
+   * is the case relative units are actually for. Monospace runs optically large
+   * beside a proportional face at the same nominal size.
+   * ---------------------------------------------------------------- */
+  .pg-code-inline {
+    padding-inline: var(--pg-space-1);
+    padding-block: 0.125em;
+
+    background: var(--pg-surface-sunken);
+    border: 1px solid var(--pg-border-subtle);
+    border-radius: var(--pg-radius-xs);
+
+    font-family: var(--pg-font-mono);
+    font-size: 0.9em;
+    /* Keeps a line of prose containing code on the same rhythm as one without.
+       Padding on an inline box does not add to line height, but a larger
+       line-height on the code would. */
+    line-height: inherit;
+    color: var(--pg-code-text, var(--pg-text-default));
+    word-break: break-word;
+  }
+}

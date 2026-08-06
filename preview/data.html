@@ -478,6 +478,132 @@
           </div>
         </section>
 
+        <section class="docs-section" id="code">
+          <h2>Code block</h2>
+          <p>
+            A listing of source, shown rather than executed. Pugna paints code; it does not read
+            it. There is no lexer here and no dependency on one — the component ships the colour
+            slots a highlighter's output lands in, and whatever produced that output supplies the
+            markup. A block with no highlighting at all is a finished state, not a broken one.
+          </p>
+
+          <div class="docs-specimen">
+            <div class="pg-code">
+              <pre class="pg-code__pre" tabindex="0"><code>npm install pugna
+npm run build</code></pre>
+            </div>
+          </div>
+          <div class="docs-code"><code>&lt;!-- tabindex makes the listing reachable by keyboard once it scrolls. --&gt;
+&lt;div class="pg-code"&gt;
+  &lt;pre class="pg-code__pre" tabindex="0"&gt;&lt;code&gt;npm install pugna&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;</code></div>
+
+          <h3>With a header</h3>
+          <p>
+            The header carries a file name and anything the reader might want to do with the
+            listing. It exists to keep those out of the code's way: a copy button floated over the
+            text costs every line a permanent margin on the end side, and a long line still scrolls
+            underneath it. Use a <code>&lt;figure&gt;</code> when there is a caption to give.
+          </p>
+
+          <div class="docs-specimen">
+            <figure class="pg-code">
+              <figcaption class="pg-code__header">
+                <span class="pg-code__label">vite.config.ts</span>
+                <div class="pg-code__actions">
+                  <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+                          type="button" aria-label="Copy code">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                  </button>
+                </div>
+              </figcaption>
+              <pre class="pg-code__pre" tabindex="0"><code>export default { publicDir: false }</code></pre>
+            </figure>
+          </div>
+          <div class="docs-code"><code>&lt;figure class="pg-code"&gt;
+  &lt;figcaption class="pg-code__header"&gt;
+    &lt;span class="pg-code__label"&gt;vite.config.ts&lt;/span&gt;
+    &lt;div class="pg-code__actions"&gt;
+      &lt;button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+              type="button" aria-label="Copy code"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;
+          &lt;rect x="9" y="9" width="11" height="11" rx="2"/&gt;
+          &lt;path d="M5 15V5a2 2 0 0 1 2-2h8"/&gt;
+        &lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/figcaption&gt;
+  &lt;pre class="pg-code__pre" tabindex="0"&gt;&lt;code&gt;export default { publicDir: false }&lt;/code&gt;&lt;/pre&gt;
+&lt;/figure&gt;</code></div>
+
+          <h3>Syntax slots</h3>
+          <p>
+            Four slots, addressed by <code>data-pg-token</code>: keyword, string, number and
+            comment. They resolve to the theme's own intent colours, so a listing follows the
+            active theme and every colour in it is contrast-verified. A value with no slot renders
+            as ordinary code, which is the right outcome for a highlighter whose vocabulary is
+            wider than this one.
+          </p>
+
+          <div class="docs-specimen">
+            <div class="pg-code">
+              <pre class="pg-code__pre" tabindex="0"><code><span class="pg-code__token" data-pg-token="comment">// Attach where the consumer already owns the DOM.</span>
+<span class="pg-code__token" data-pg-token="keyword">const</span> modal = Modal.attach(<span class="pg-code__token" data-pg-token="string">"#confirm"</span>, { closeOnBackdrop: <span class="pg-code__token" data-pg-token="keyword">true</span>, delay: <span class="pg-code__token" data-pg-token="number">120</span> })</code></pre>
+            </div>
+          </div>
+          <div class="docs-code"><code>&lt;span class="pg-code__token" data-pg-token="keyword"&gt;const&lt;/span&gt;
+&lt;span class="pg-code__token" data-pg-token="string"&gt;"#confirm"&lt;/span&gt;
+&lt;span class="pg-code__token" data-pg-token="number"&gt;120&lt;/span&gt;
+&lt;span class="pg-code__token" data-pg-token="comment"&gt;// …&lt;/span&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              There is no slot for punctuation, and the listing sits on the default surface rather
+              than the sunken one a code block usually reaches for. Both are the same measurement:
+              on the sunken surface in the light scheme every dim tier the system has falls under
+              AA — <code>muted</code> to 4.11:1 and <code>subtle</code> to 2.98:1. On this surface
+              muted clears it, which leaves one legible dim tier, and comments are what it is for.
+              Punctuation keeps the colour of the code around it.
+            </p>
+          </div>
+
+          <h3>Wrapping and long listings</h3>
+          <p>
+            <code>--wrap</code> soft-wraps instead of scrolling, which suits a shell command or a
+            stack trace and ruins anything whose indentation means something.
+            <code>--scroll</code> caps the height so a long payload cannot own the page.
+          </p>
+
+          <div class="docs-specimen">
+            <div class="pg-code pg-code--wrap">
+              <pre class="pg-code__pre" tabindex="0"><code>curl -X POST https://api.example.com/v1/webhooks -H "Content-Type: application/json" -d '{"event":"invoice.paid","id":"inv_2026_101"}'</code></pre>
+            </div>
+          </div>
+          <div class="docs-code"><code>&lt;div class="pg-code pg-code--wrap"&gt;…&lt;/div&gt;
+
+&lt;!-- Capped at 24rem, then scrolls. --&gt;
+&lt;div class="pg-code pg-code--scroll"&gt;…&lt;/div&gt;
+
+&lt;!-- Or set the cap yourself. --&gt;
+&lt;div class="pg-code" style="--pg-code-max-block-size: 12rem"&gt;…&lt;/div&gt;</code></div>
+
+          <h3>Inline code</h3>
+          <p>
+            A separate class rather than a modifier, because a modifier would have to undo the
+            block's surface and padding before it could style a word inside a sentence. It is sized
+            in <code>em</code>, so it tracks whatever text it sits in.
+          </p>
+
+          <div class="docs-specimen">
+            <p style="margin: 0">
+              Call <code class="pg-code-inline">Modal.attach()</code> once the dialog is in the
+              document, and <code class="pg-code-inline">detach()</code> before it leaves.
+            </p>
+          </div>
+          <div class="docs-code"><code>&lt;p&gt;Call &lt;code class="pg-code-inline"&gt;Modal.attach()&lt;/code&gt; once the dialog is in the document.&lt;/p&gt;</code></div>
+        </section>
+
         <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
       </main>
     </div>

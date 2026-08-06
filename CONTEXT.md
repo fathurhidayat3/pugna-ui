@@ -151,6 +151,17 @@ A position in a Component's anatomy where the Consumer places arbitrary content 
 a Card's header, a Button's leading icon. Pugna styles the position; the
 Consumer supplies the content. This is how Pugna stays icon-library-agnostic.
 
+### Floating Action Button
+
+A single, persistent action pinned to the viewport rather than placed in the
+flow of the page — the trigger for a chat panel, a compose button. It is a
+position and a scale applied to a Button, not a control of its own.
+
+> Why the name is worth pinning down: a control that fans out into several
+> choices is a Menu whose trigger happens to float. Calling both a Floating
+> Action Button loses the thing the name is for — that there is exactly one
+> action, chosen because it is the one worth following the reader down the page.
+
 ### Pattern
 
 A composed example built from Components to demonstrate real usage — a

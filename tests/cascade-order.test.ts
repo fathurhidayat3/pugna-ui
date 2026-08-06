@@ -347,3 +347,68 @@ describe("drawer overrides the modal it is composed on", () => {
     ).toEqual([]);
   });
 });
+
+/**
+ * The FAB is the second component composed on another one, and it is the case
+ * where alphabetical registration happens to be on its side: `fab` is emitted
+ * after `button`, so a bare `.pg-fab` rule would win the tie today.
+ *
+ * That is precisely why it is worth a test. Nothing about the drawer's failure
+ * was visible either until the render was wrong, and "it works because f sorts
+ * after b" is not a decision anyone made — it survives until a component named
+ * `action-button` is added, or until the registration list is reordered for a
+ * reason that has nothing to do with this pairing.
+ */
+const fab: Element = {
+  tag: "button",
+  classes: ["pg-btn", "pg-btn--primary", "pg-fab"],
+  attributes: [],
+};
+
+describe("fab overrides the button it is composed on", () => {
+  it("resolves against rules from both components", () => {
+    // Anti-vacuity: the intent and variant rules must reach this element, or
+    // the assertions below contest nothing.
+    expect(resolved("background-color", fab).selector).toContain(".pg-btn");
+    expect(resolved("--pg-btn-solid-bg", fab).selector).toBe(".pg-btn--primary");
+  });
+
+  it("takes the reach-target height rather than the control height", () => {
+    const height = resolved("--pg-btn-height", fab);
+    expect(height.selector).toContain(".pg-fab");
+    expect(height.value).toContain("--pg-control-height-xl");
+    // Reassigning the button's own local property is what keeps density,
+    // icon sizing and the loading spinner working without being restated.
+    expect(height.value).toContain("--pg-density");
+  });
+
+  it("is a circle, pinned, and elevated", () => {
+    expect(resolved("--pg-btn-radius", fab).value).toContain("--pg-radius-full");
+    expect(resolved("position", fab).value).toBe("fixed");
+    expect(resolved("box-shadow", fab).value).toContain("--pg-shadow-lg");
+  });
+
+  it("sits below anything that deliberately covers the page", () => {
+    // A toast landing in the same corner must cover the FAB, not the reverse.
+    expect(resolved("z-index", fab).value).toBe("var(--pg-z-sticky)");
+  });
+
+  it("never states a fab rule the button could outrank", () => {
+    const unscoped = RULES.map((rule) => rule.selector)
+      .filter((selector) => selector.includes(".pg-fab"))
+      .flatMap((selector) => selector.split(","))
+      .map((compound) => compound.trim())
+      // Splitting on every comma also splits the inside of `:not(a, b, c)`,
+      // which the button's state rules use throughout. Those fragments are not
+      // selectors of their own; the ones being checked all name the class.
+      .filter((compound) => compound.includes(".pg-fab"))
+      .filter((compound) => !compound.startsWith(".pg-fab__"))
+      .filter((compound) => !compound.includes(".pg-btn"));
+
+    expect(
+      unscoped,
+      "A `.pg-fab` selector ties `.pg-btn` on specificity and wins only because " +
+        "of where `fab` sorts in index.scss. Name both classes."
+    ).toEqual([]);
+  });
+});

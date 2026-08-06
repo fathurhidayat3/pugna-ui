@@ -91,6 +91,31 @@
     margin-block: var(--pg-space-4);
   }
 
+  /**
+   * A bounded stand-in for the viewport, so a fixed component can be shown in
+   * place instead of described.
+   *
+   * `contain` makes this element the containing block for fixed descendants —
+   * that is the specified behaviour, not a hack — so the specimen holds a real
+   * `.pg-fab` with its real `position: fixed`, pinned to the corner of the
+   * frame rather than the corner of the documentation. Nothing about the
+   * component is restyled to make this work; if it were, the demo would stop
+   * being evidence.
+   */
+  .docs-frame {
+    position: relative;
+    contain: layout paint;
+
+    inline-size: 100%;
+    min-block-size: 15rem;
+    padding: var(--pg-space-5);
+
+    border: 1px solid var(--pg-border-subtle);
+    border-radius: var(--pg-radius-md);
+    background: var(--pg-surface-canvas);
+    overflow: hidden;
+  }
+
   .docs-specimen--stack {
     flex-direction: column;
     align-items: stretch;
@@ -128,36 +153,30 @@
   /* ---------------------------------------------------------------- *
    * Code
    * ---------------------------------------------------------------- */
+  /**
+   * A sample is the shipped code block — `_shell.js` builds the anatomy around
+   * the authored `<code>`. What is left here is where it sits on the page and
+   * how big its type is, both of which are documentation decisions rather than
+   * component ones.
+   *
+   * The size is set through the component's own custom property rather than by
+   * restyling its internals. Documentation is a Consumer like any other, and a
+   * Consumer reaching past the API into `.pg-code__pre` would be evidence the
+   * API is missing something.
+   */
   .docs-code {
-    position: relative;
+    --pg-code-font-size: var(--pg-text-xs);
     margin-block: var(--pg-space-4);
-    padding: var(--pg-space-4);
-    padding-inline-end: var(--pg-space-12);
-
-    border: 1px solid var(--pg-border-subtle);
-    border-radius: var(--pg-radius-md);
-    background: var(--pg-surface-sunken);
-
-    overflow-x: auto;
-  }
-
-  .docs-code code {
-    font-family: var(--pg-font-mono);
-    font-size: var(--pg-text-xs);
-    line-height: var(--pg-leading-relaxed);
-    color: var(--pg-text-default);
-    white-space: pre;
-    tab-size: 2;
-  }
-
-  .docs-code__copy {
-    position: absolute;
-    inset-block-start: var(--pg-space-2);
-    inset-inline-end: var(--pg-space-2);
   }
 
   .docs-code__copy[data-docs-copied] {
     color: var(--pg-success-text);
+  }
+
+  /* The chevron points down to open and up to close, which is the whole of the
+     affordance — the icon is the only thing that says which way this goes. */
+  .docs-code__expand[aria-expanded="true"] > svg {
+    rotate: 180deg;
   }
 
   /* ---------------------------------------------------------------- *

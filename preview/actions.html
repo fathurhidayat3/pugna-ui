@@ -195,6 +195,141 @@
 });</code></div>
         </section>
 
+        <section class="docs-section" id="fab">
+          <h2>Floating action button</h2>
+          <p>
+            One persistent action, pinned to the viewport instead of placed in the flow of the
+            page — most often the trigger for a chat panel. It is composed on the button:
+            <code>class="pg-btn pg-btn--primary pg-fab"</code>. Variant, intent, size and the
+            loading state all come from the button unchanged, and what the FAB adds is where it
+            sits, how big a thumb needs it to be, and the elevation that says it floats.
+          </p>
+          <p>
+            The frames below are stand-ins for the viewport. The buttons in them are real, with
+            their real <code>position: fixed</code> — the frame is a containing block, so they pin
+            to its corner rather than the page's.
+          </p>
+
+          <div class="docs-frame">
+            <p class="docs-label">A screen</p>
+            <button class="pg-btn pg-btn--primary pg-fab" type="button" aria-label="Open chat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/></svg>
+            </button>
+          </div>
+          <div class="docs-code"><code>&lt;!-- Icon only, so it needs a name. A tooltip supplements a name; it is not one. --&gt;
+&lt;button class="pg-btn pg-btn--primary pg-fab" type="button" aria-label="Open chat"&gt;
+  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;
+    &lt;path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;</code></div>
+
+          <h3>Extended</h3>
+          <p>
+            An icon and a label in a pill. Usually the right first choice: a bare circle asks the
+            reader to recognise a glyph, and “Chat with us” does not. The circle earns its place
+            once a product has taught the icon.
+          </p>
+
+          <div class="docs-frame">
+            <p class="docs-label">A screen</p>
+            <button class="pg-btn pg-btn--primary pg-fab pg-fab--extended" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/></svg>
+              Chat with us
+            </button>
+          </div>
+          <div class="docs-code"><code>&lt;button class="pg-btn pg-btn--primary pg-fab pg-fab--extended" type="button"&gt;
+  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;
+    &lt;path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/&gt;
+  &lt;/svg&gt;
+  Chat with us
+&lt;/button&gt;</code></div>
+
+          <h3>Placement and size</h3>
+          <p>
+            The end corner by default, <code>--start</code> for the other one, and
+            <code>--sm</code> where the action shares a corner with content it must not dominate.
+            The inset is a custom property, which is how you move it out of the way of something
+            else — the toast region lands in the same corner, and a toast is meant to cover a FAB
+            rather than fight it.
+          </p>
+
+          <div class="docs-frame">
+            <p class="docs-label">A screen</p>
+            <button class="pg-btn pg-btn--accent pg-fab pg-fab--start pg-fab--sm" type="button" aria-label="Add">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <div class="docs-code"><code>&lt;button class="pg-btn pg-btn--accent pg-fab pg-fab--start pg-fab--sm"
+        type="button" aria-label="Add"&gt;
+  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" aria-hidden="true"&gt;
+    &lt;path d="M12 5v14M5 12h14"/&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;</code></div>
+          <div class="docs-code"><code>/* Lifted clear of a bottom bar or a consent strip. Set it on any ancestor:
+   whatever is doing the lifting does not have to know the button exists. */
+body:has(.bottom-bar) {
+  --pg-fab-inset: 5rem;
+}</code></div>
+
+          <div class="docs-note">
+            <p>
+              The inset already adds the device's safe-area inset, so the button clears a home
+              indicator without being told to.
+            </p>
+          </div>
+
+          <h3>Opening a panel</h3>
+          <p>
+            There is no chat component and no behavior here — a FAB is a button. The platform's
+            popover does the rest: the panel lands in the top layer so nothing on the page can clip
+            it, light-dismiss and <kbd class="docs-kbd">Esc</kbd> come free, and
+            <code>popovertarget</code> wires the pair with no JavaScript at all.
+          </p>
+          <p>
+            The panel is a positioned box of your own with a card inside it, not a card wearing a
+            <code>popover</code> attribute. The UA stylesheet gives every popover its own
+            <code>position</code>, <code>inset: 0</code>, <code>margin: auto</code>,
+            <code>padding</code>, <code>border</code>, <code>background</code>,
+            <code>color</code> and <code>overflow: auto</code>. Unanswered, that centres the panel
+            in the middle of the viewport, draws a 3px border around your card and fills the space
+            behind it with a second surface. A wrapper answers all of them in one place and leaves
+            the card alone.
+          </p>
+          <div class="docs-code"><code>&lt;button class="pg-btn pg-btn--primary pg-fab pg-fab--extended"
+        popovertarget="chat" type="button"&gt;Chat with us&lt;/button&gt;
+
+&lt;div class="chat-panel" id="chat" popover&gt;
+  &lt;div class="pg-card pg-card--raised"&gt;
+    &lt;div class="pg-card__header"&gt;
+      &lt;h2 class="pg-card__title"&gt;Support&lt;/h2&gt;
+      &lt;button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+              type="button" popovertarget="chat" popovertargetaction="hide"
+              aria-label="Close chat"&gt;&amp;times;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="pg-card__body"&gt;We usually reply within a few minutes.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></div>
+          <div class="docs-code"><code>.chat-panel:popover-open {
+  /* Every UA default, answered. Miss one and it shows. */
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+
+  /* Clear of the button, and never wider than a phone. */
+  inset-block-end: calc(var(--pg-control-height-xl) + var(--pg-space-8));
+  inset-inline-end: var(--pg-space-5);
+  inline-size: min(20rem, 100% - var(--pg-space-8));
+}</code></div>
+        </section>
+
         <div class="pg-menu" id="menu-actions" role="menu">
           <p class="pg-menu__label">Invoice</p>
           <button class="pg-menu__item" role="menuitem" data-pg-value="rename">Rename<span class="pg-menu__trailing">⌘R</span></button>

@@ -1,0 +1,113 @@
+/**
+ * Floating action button — one persistent action, pinned to the viewport.
+ *
+ * Composed on the button: `class="pg-btn pg-btn--primary pg-fab"`. It is a
+ * position and a scale, not a new control, so Variant, Intent, Size and the
+ * loading state all come from `_button.scss` unchanged. What is added here is
+ * where it sits, how big a thumb needs it to be, and the elevation that says it
+ * floats above the page rather than in it.
+ *
+ * EVERY rule below names `.pg-btn` alongside `.pg-fab`. A bare `.pg-fab` rule
+ * ties `.pg-btn` on specificity, and the winner then falls through to
+ * registration order in `index.scss` — which is alphabetical, and therefore not
+ * a decision anybody made. Naming both classes states the override instead of
+ * inheriting it from a filename.
+ * → `tests/cascade-order.test.ts`
+ *
+ * Anatomy:
+ *   .pg-btn.pg-fab               circular, icon only
+ *   .pg-btn.pg-fab.pg-fab--extended   pill, icon and label
+ */
+
+@layer pugna.components {
+  .pg-btn.pg-fab {
+    /* Reassigns the button's own geometry rather than fighting it, so density,
+       the loading spinner and the icon-only sizing keep working untouched. */
+    --pg-btn-height: calc(var(--pg-control-height-xl) * var(--pg-density));
+    --pg-btn-padding-x: 0;
+    --pg-btn-radius: var(--pg-radius-full);
+    --pg-btn-font-size: var(--pg-text-sm);
+
+    position: fixed;
+    /**
+     * Above the page and its sticky furniture; below everything that is
+     * deliberately covering the page. A drawer, a modal and a toast all need to
+     * sit over this — a dialog that opens with a bright circle punched through
+     * it reads as a rendering fault. Native `<dialog>` and popovers land in the
+     * top layer and clear it regardless of what is written here; the toast
+     * region is the one that depends on this number being lower.
+     */
+    z-index: var(--pg-z-sticky);
+
+    /**
+     * `env()` is physical, and `inset-inline-end` is not — in RTL it resolves
+     * to the left edge, where `safe-area-inset-right` is the wrong number. The
+     * larger of the two is correct at both edges: on a device with a notch or a
+     * rounded corner the pair is symmetric, and on every other device both are
+     * zero.
+     */
+    --pg-fab-safe-inline: max(
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+
+    /**
+     * The inset is a fallback rather than a declaration, so that setting
+     * `--pg-fab-inset` on an ANCESTOR moves the button.
+     *
+     * Declared here it would not: a value written on the element itself beats
+     * an inherited one, so the page could never lift the FAB clear of a bottom
+     * bar, a cookie notice or a consent strip without reaching the button
+     * directly — which is precisely the case the knob exists for, and the one
+     * where whatever is doing the lifting has no idea the button exists.
+     */
+    inset-block-end: calc(
+      var(--pg-fab-inset, var(--pg-space-5)) + env(safe-area-inset-bottom, 0px)
+    );
+    inset-inline-end: calc(
+      var(--pg-fab-inset, var(--pg-space-5)) + var(--pg-fab-safe-inline)
+    );
+
+    inline-size: var(--pg-btn-height);
+    aspect-ratio: 1;
+
+    box-shadow: var(--pg-shadow-lg);
+
+    > svg {
+      inline-size: 1.5em;
+      block-size: 1.5em;
+    }
+
+    &:hover:not(:disabled, [aria-disabled="true"], [data-pg-loading]) {
+      box-shadow: var(--pg-shadow-xl);
+    }
+  }
+
+  /* The mirrored corner, for a layout whose thumb is on the other side or whose
+     end corner is already spoken for. */
+  .pg-btn.pg-fab--start {
+    inset-inline: calc(
+      var(--pg-fab-inset, var(--pg-space-5)) + var(--pg-fab-safe-inline)
+    ) auto;
+  }
+
+  /**
+   * Extended — an icon and a label in a pill.
+   *
+   * The shape a chat trigger usually wants: a bare circle asks the reader to
+   * recognise a glyph, and "Chat with us" does not. It is a separate modifier
+   * because the circle is right once a product has taught the icon.
+   */
+  .pg-btn.pg-fab--extended {
+    --pg-btn-padding-x: calc(var(--pg-control-padding-x-lg) * var(--pg-density));
+
+    inline-size: auto;
+    aspect-ratio: auto;
+  }
+
+  /* Smaller, for a FAB that shares a corner with content it must not dominate. */
+  .pg-btn.pg-fab--sm {
+    --pg-btn-height: calc(var(--pg-control-height-lg) * var(--pg-density));
+    --pg-btn-font-size: var(--pg-text-xs);
+  }
+}

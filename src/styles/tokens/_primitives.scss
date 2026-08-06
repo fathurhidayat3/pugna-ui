@@ -97,6 +97,9 @@ $containers: (
   --pg-control-height-sm: 1.75rem;
   --pg-control-height-md: 2.25rem;
   --pg-control-height-lg: 2.75rem;
+  /* Not a fourth button size. This is the reach-target scale — a control that
+     floats over content and is aimed at with a thumb rather than a cursor. */
+  --pg-control-height-xl: 3.5rem;
   --pg-control-padding-x-sm: var(--pg-space-2);
   --pg-control-padding-x-md: var(--pg-space-3);
   --pg-control-padding-x-lg: var(--pg-space-5);

@@ -19,6 +19,7 @@ const ICON = {
   chevron: `<svg class="pg-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>`,
   menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`,
   copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>`,
+  expand: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5 5 5-5"/></svg>`,
   search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
 };
 
@@ -123,10 +124,118 @@ function renderPager(container) {
       : `<span></span>`}`;
 }
 
-/** A copy button on every code sample. */
+/**
+ * The language a sample is written in, read off the sample itself.
+ *
+ * Every snippet gets a label, which means labelling a hundred of them, which
+ * means either an attribute on each — and the guard in
+ * `tests/docs-snippets.test.ts` matches the wrapper's exact shape, so an
+ * attribute there is a thing to keep in step — or a look at the text. The text
+ * is unambiguous enough here: samples are markup, a rule set, a shell command,
+ * or JavaScript, and the four do not resemble each other.
+ *
+ * `data-docs-lang` overrides it where the guess would be wrong.
+ */
+function languageOf(source) {
+  const code = source.trim();
+  if (code.startsWith("<") || code.startsWith("<!--")) return "HTML";
+  if (/^(npm|pnpm|yarn|bun|npx|node|git|curl)\b/m.test(code)) return "Shell";
+
+  /**
+   * CSS is recognised by its declarations, not by a rule block.
+   *
+   * Several samples here are a handful of bare declarations with no selector
+   * around them — the point being made is which token to reach for, and a
+   * wrapper would be noise. Looking for `{` called those JavaScript.
+   *
+   * The JS check is what keeps `import "pugna-ui/tokens.css";` and an options
+   * object out: an object literal's `key: value` looks exactly like a
+   * declaration, so the language is decided by what surrounds it.
+   */
+  const declares =
+    /^\s*--[\w-]+\s*:/m.test(code) ||
+    /^\s*[a-z-]+:\s[^;{]*;\s*$/m.test(code) ||
+    // A whole rule on one line — `.thing { border-radius: …; }` — which the
+    // token pages use to line several of them up for comparison.
+    /\{[^{}]*[a-z-]+\s*:[^{}]*;[^{}]*\}/.test(code);
+  const scripts = /\b(import|export|const|let|function|addEventListener)\b|=>/.test(code);
+  if (declares && !scripts) return "CSS";
+
+  return "JavaScript";
+}
+
+/**
+ * Upgrades every authored code sample into the shipped code block.
+ *
+ * The pages author the minimum — `<div class="docs-code"><code>…</code></div>`
+ * — and the component's anatomy is built here rather than typed into a hundred
+ * snippets. Two things that would otherwise go wrong:
+ *
+ * The sample's own source is what `tests/docs-snippets.test.ts` reads, and it
+ * matches that exact shape to check the markup inside is escaped. Building the
+ * anatomy at runtime keeps the authored source the thing the guard can see; an
+ * attribute added to the wrapper would slip a snippet out of the check without
+ * failing anything.
+ *
+ * The listing scrolls sideways, so it needs to be reachable from the keyboard.
+ * A scroll container that only a mouse can reach is a genuine barrier, not a
+ * nicety, and nothing else on the page gives access to what has scrolled out.
+ */
 function enhanceCode() {
   for (const block of document.querySelectorAll(".docs-code")) {
-    if (block.querySelector(".docs-code__copy")) continue;
+    if (block.querySelector(".pg-code__pre")) continue;
+
+    const code = block.querySelector("code");
+    if (!code) continue;
+
+    block.classList.add("pg-code");
+
+    const pre = document.createElement("pre");
+    pre.className = "pg-code__pre";
+    pre.tabIndex = 0;
+    code.replaceWith(pre);
+    pre.appendChild(code);
+
+    const header = document.createElement("div");
+    header.className = "pg-code__header";
+
+    const label = document.createElement("span");
+    label.className = "pg-code__label";
+    label.textContent = block.dataset.docsLang ?? languageOf(code.textContent ?? "");
+    header.appendChild(label);
+
+    const actions = document.createElement("div");
+    actions.className = "pg-code__actions";
+    header.appendChild(actions);
+    block.prepend(header);
+
+    /**
+     * A long sample is capped and opens on request.
+     *
+     * Measured after the block is in its final shape, and only acted on when
+     * the listing is genuinely taller than the cap — a toggle on a six-line
+     * snippet is furniture that does nothing.
+     */
+    const CAP = 24 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    if (pre.scrollHeight > CAP) {
+      block.classList.add("pg-code--scroll");
+
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className =
+        "pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral docs-code__expand";
+      toggle.innerHTML = ICON.expand;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Expand code");
+
+      toggle.addEventListener("click", () => {
+        const expanded = block.classList.toggle("pg-code--scroll");
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        toggle.setAttribute("aria-label", expanded ? "Expand code" : "Collapse code");
+      });
+
+      actions.appendChild(toggle);
+    }
 
     const button = document.createElement("button");
     button.type = "button";
@@ -151,7 +260,7 @@ function enhanceCode() {
       }
     });
 
-    block.appendChild(button);
+    actions.appendChild(button);
   }
 }
 
