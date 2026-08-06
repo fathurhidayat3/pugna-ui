@@ -20,6 +20,24 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+
+    /**
+     * Reserve the classic scrollbar's space permanently, so the layout width
+     * is one number rather than two.
+     *
+     * The reason this earns a line in a reset that otherwise stays out of the
+     * way: the scroll lock hides the page's overflow while a modal is open.
+     * Without a stable gutter that hands the scrollbar's ~15px back to the
+     * page the moment the dialog closes — mid-exit, while it is still visible
+     * and still centring itself against a viewport that just changed width.
+     * The dialog slides sideways on its way out and the page lurches behind
+     * it. Holding the gutter means locking and unlocking move nothing at all.
+     *
+     * A page growing past one screenful stops shifting its centred content
+     * too. No effect on overlay-scrollbar platforms, and a consumer who wants
+     * the space back can override it — this is a layer.
+     */
+    scrollbar-gutter: stable;
   }
 
   body {
