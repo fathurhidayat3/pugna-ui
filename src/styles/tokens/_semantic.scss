@@ -63,6 +63,17 @@ $intents: "primary", "accent", "info", "success", "warning", "danger";
   --pg-text-subtle: var(--pg-neutral-600);
   --pg-text-inverse: var(--pg-neutral-0);
 
+  /* The text tier as it reads on an inverse surface. Declared here, beside
+     --pg-text-inverse rather than once at :root, because a custom property
+     resolves its var() against the element that DECLARES it — a subtree
+     flipping its Color Scheme must re-derive these or they keep the outer
+     scheme's inverse colour. Percentages are read back by the token build, so
+     these are the only place they are written. */
+  --pg-text-inverse-muted: color-mix(in oklab, var(--pg-text-inverse) 78%, transparent);
+  --pg-text-inverse-subtle: color-mix(in oklab, var(--pg-text-inverse) 65%, transparent);
+  --pg-border-inverse-subtle: color-mix(in oklab, var(--pg-text-inverse) 20%, transparent);
+  --pg-border-inverse-default: color-mix(in oklab, var(--pg-text-inverse) 32%, transparent);
+
   /* Borders. Only `strong` and `focus` carry meaning and owe 3:1; `subtle`
      and `default` are decorative and deliberately lighter. */
   --pg-border-subtle: var(--pg-neutral-200);
@@ -112,6 +123,13 @@ $intents: "primary", "accent", "info", "success", "warning", "danger";
   --pg-text-muted: var(--pg-neutral-400);
   --pg-text-subtle: var(--pg-neutral-500);
   --pg-text-inverse: var(--pg-neutral-1000);
+
+  /* Same derivation as the light scheme, restated for the same reason: these
+     resolve against whichever element declares --pg-text-inverse. */
+  --pg-text-inverse-muted: color-mix(in oklab, var(--pg-text-inverse) 78%, transparent);
+  --pg-text-inverse-subtle: color-mix(in oklab, var(--pg-text-inverse) 65%, transparent);
+  --pg-border-inverse-subtle: color-mix(in oklab, var(--pg-text-inverse) 20%, transparent);
+  --pg-border-inverse-default: color-mix(in oklab, var(--pg-text-inverse) 32%, transparent);
 
   --pg-border-subtle: var(--pg-neutral-800);
   --pg-border-default: var(--pg-neutral-700);

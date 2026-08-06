@@ -15,6 +15,7 @@
  * for and fails AA in every one of these themes, so the check is not academic.
  */
 
+import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeWithRetry } from "./write-with-retry.mjs";
@@ -265,6 +266,48 @@ const STATUS_RAMPS = Object.fromEntries(
 );
 
 /**
+ * The inverse text tier's mix percentages, read out of the stylesheet that
+ * declares them.
+ *
+ * The light and dark blocks state the same pair, so both are collected and
+ * required to agree — if the two schemes ever diverge, one of them is going
+ * unchecked, and picking either silently would hide that.
+ */
+function readInverseMix() {
+  const source = readFileSync(resolve(ROOT, "src/styles/tokens/_semantic.scss"), "utf8");
+  const mix = {};
+
+  for (const tier of ["muted", "subtle"]) {
+    const found = [
+      ...source.matchAll(
+        new RegExp(
+          `--pg-text-inverse-${tier}:\\s*color-mix\\([^;]*?(\\d+(?:\\.\\d+)?)%`,
+          "g"
+        )
+      ),
+    ].map((match) => Number(match[1]));
+
+    if (found.length === 0) {
+      throw new Error(
+        `Could not read --pg-text-inverse-${tier} from _semantic.scss. The ` +
+          `contract check for the inverse surface reads its percentages from ` +
+          `there; it must not fall back to a guess.`
+      );
+    }
+    if (new Set(found).size > 1) {
+      throw new Error(
+        `--pg-text-inverse-${tier} is declared as ${found.join("% and ")}% in ` +
+          `different Color Schemes. One of them would go unverified.`
+      );
+    }
+
+    mix[tier] = found[0] / 100;
+  }
+
+  return mix;
+}
+
+/**
  * The pairings the semantic layer actually ships. These are contracts: if one
  * breaks, a real component becomes unreadable, so the build fails. Steps
  * outside this list are free to sit in the crossover band.
@@ -318,11 +361,14 @@ function contractChecks(primary, accent, neutral) {
    * 2.08:1 in the light scheme and 1.70:1 in dark, because the token it read
    * was mixed for the page rather than for the card under it.
    *
-   * The percentages mirror `_card.scss`. That is a real coupling: change one
-   * and this check stops describing what ships. It is worth the coupling,
-   * because the alternative is the failure above shipping again.
+   * The percentages are READ from `_semantic.scss` rather than restated here.
+   * Stating them twice would mean this check silently stopped describing what
+   * ships the first time someone tuned the stylesheet — the check would still
+   * pass, against numbers no longer in the product. Parsing the source of
+   * truth means a tuned value is re-verified automatically, and a value that
+   * cannot be found fails the build rather than defaulting to something.
    */
-  const INVERSE_MIX = { muted: 0.78, subtle: 0.65 };
+  const INVERSE_MIX = readInverseMix();
   for (const [scheme, surface, text] of [
     ["light", neutral.at(900), neutral.at(0)],
     ["dark", neutral.at(100), neutral.at(1000)],

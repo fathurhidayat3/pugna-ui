@@ -130,10 +130,10 @@
    * Remapping the tokens means anything reading the text tier — a paragraph,
    * a caption, a nested component — inverts with the card and stays legible.
    *
-   * Percentages are of the inverse text colour composited over the inverse
-   * surface, which is why they can be stated once and work in both schemes:
-   * light mixes white down toward a dark card, dark mixes near-black up toward
-   * a pale one, and the resulting ratios come out the same either way.
+   * The values themselves are semantic tokens, not mixes written here. A
+   * component stating `78%` would be a raw value in a component file, and it
+   * would put the number the token build verifies somewhere the token build
+   * cannot see it.
    *
    * This does not extend to the intent tiers. A `.pg-btn--primary` inside an
    * inverse card still paints its own solid fill, which is correct — it is an
@@ -142,10 +142,10 @@
    */
   .pg-card--inverse {
     --pg-text-default: var(--pg-text-inverse);
-    --pg-text-muted: color-mix(in oklab, var(--pg-text-inverse) 78%, transparent);
-    --pg-text-subtle: color-mix(in oklab, var(--pg-text-inverse) 65%, transparent);
-    --pg-border-subtle: color-mix(in oklab, var(--pg-text-inverse) 20%, transparent);
-    --pg-border-default: color-mix(in oklab, var(--pg-text-inverse) 32%, transparent);
+    --pg-text-muted: var(--pg-text-inverse-muted);
+    --pg-text-subtle: var(--pg-text-inverse-subtle);
+    --pg-border-subtle: var(--pg-border-inverse-subtle);
+    --pg-border-default: var(--pg-border-inverse-default);
 
     background: var(--pg-surface-inverse);
     border-color: transparent;
