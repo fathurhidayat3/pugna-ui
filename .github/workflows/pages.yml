@@ -49,20 +49,12 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      # The assembly itself lives in scripts/build-site.mjs, not here. Inline
+      # `cp -r` was reproducible on an Ubuntu runner and nowhere else: it could
+      # not be run locally to see what would deploy, and pointing any other host
+      # at this site meant transcribing these steps and letting the two drift.
       - name: Assemble site
-        run: |
-          mkdir -p _site
-          cp -r preview _site/preview
-          cp -r dist _site/dist
-          # Without this, Pages runs Jekyll, which silently drops files and
-          # directories whose names begin with an underscore — _docs.css,
-          # _shell.js and _nav.js among them.
-          touch _site/.nojekyll
-          # The landing page is a real file at the repo root, so what is
-          # previewed locally is byte-for-byte what deploys. It was a heredoc
-          # here once, which meant the site's front page could not be opened,
-          # styled or reviewed as HTML.
-          cp index.html _site/index.html
+        run: node scripts/build-site.mjs
 
       - uses: actions/upload-pages-artifact@v3
         with:

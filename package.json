@@ -52,6 +52,7 @@
     "build:css": "node scripts/build-css.mjs",
     "build:js": "node scripts/retry.mjs vite build && node scripts/retry.mjs tsc -p tsconfig.json",
     "build": "node scripts/build.mjs",
+    "build:site": "node scripts/build.mjs && node scripts/build-site.mjs",
     "dev": "vite",
     "watch:css": "sass --watch --load-path=src/styles src/styles/index.scss dist/pugna.css",
     "test": "node node_modules/vitest/vitest.mjs run",
