@@ -1,0 +1,38 @@
+/**
+ * Kbd — a key on a keyboard.
+ *
+ * The real `<kbd>` element, which already means "input from the user" to
+ * assistive technology. This gives it the shape of a physical key so a
+ * shortcut in a sentence reads as something to press rather than something to
+ * type.
+ *
+ * Sized in `em` deliberately, so a key inside a heading, a table cell or a menu
+ * row scales with the text around it instead of naming one size that is wrong
+ * in two of the three.
+ */
+
+@layer pugna.components {
+  .pg-kbd {
+    display: inline-block;
+
+    padding-inline: 0.4em;
+    /* Padding block is tight: a key taller than its line makes the line it
+       sits in taller than its neighbours, and a paragraph of shortcuts then
+       has uneven leading. */
+    padding-block: 0.15em;
+    min-inline-size: 1.6em;
+
+    background: var(--pg-surface-subtle);
+    border: 1px solid var(--pg-border-default);
+    /* The bottom edge reads as the key's depth. One shadow, not a bevel. */
+    border-block-end-width: 2px;
+    border-radius: var(--pg-radius-xs);
+
+    color: var(--pg-text-default);
+    font-family: var(--pg-font-mono);
+    font-size: 0.85em;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+}

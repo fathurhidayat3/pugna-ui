@@ -145,6 +145,67 @@
           </div>
         </section>
 
+        <section class="docs-section" id="divider">
+          <h2>Divider</h2>
+          <p>
+            A rule between regions. Horizontally it is a real <code>&lt;hr&gt;</code>, which
+            already carries the separator role — one class on the element the platform has.
+          </p>
+
+          <div class="docs-specimen docs-specimen--stack">
+            <hr class="pg-divider">
+            <hr class="pg-divider pg-divider--strong">
+            <div class="pg-divider pg-divider--labelled" role="separator"><span>or</span></div>
+          </div>
+
+          <div class="docs-code"><code>&lt;hr class="pg-divider"&gt;
+&lt;hr class="pg-divider pg-divider--strong"&gt;
+
+&lt;!-- A labelled divider is a div, not an hr: hr is a void element, so a
+     span written inside one is parsed out as a sibling. --&gt;
+&lt;div class="pg-divider pg-divider--labelled" role="separator"&gt;&lt;span&gt;or&lt;/span&gt;&lt;/div&gt;</code></div>
+
+          <h3>Vertical</h3>
+          <p>
+            Between items in a row. This one is decoration rather than structure — announcing
+            "separator" between every pair of buttons is noise — so it is a
+            <code>&lt;div&gt;</code> marked <code>aria-hidden</code>, and it stretches to the
+            height of the row it sits in.
+          </p>
+
+          <div class="docs-specimen">
+            <div style="display:flex;align-items:center">
+              <button class="pg-btn pg-btn--sm pg-btn--ghost pg-btn--neutral" type="button">Copy</button>
+              <div class="pg-divider pg-divider--vertical" aria-hidden="true"></div>
+              <button class="pg-btn pg-btn--sm pg-btn--ghost pg-btn--neutral" type="button">Duplicate</button>
+              <div class="pg-divider pg-divider--vertical" aria-hidden="true"></div>
+              <button class="pg-btn pg-btn--sm pg-btn--ghost pg-btn--danger" type="button">Delete</button>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-divider pg-divider--vertical" aria-hidden="true"&gt;&lt;/div&gt;</code></div>
+        </section>
+
+        <section class="docs-section" id="kbd">
+          <h2>Keyboard key</h2>
+          <p>
+            A real <code>&lt;kbd&gt;</code>, which already means "input from the user". Sized in
+            <code>em</code>, so a key inside a heading, a table cell or a menu row scales with the
+            text around it.
+          </p>
+
+          <div class="docs-specimen">
+            <p>
+              Press <kbd class="pg-kbd">/</kbd> to search, or
+              <kbd class="pg-kbd">Ctrl</kbd> + <kbd class="pg-kbd">K</kbd> to open the palette.
+              <kbd class="pg-kbd">Esc</kbd> closes it.
+            </p>
+          </div>
+
+          <div class="docs-code"><code>&lt;p&gt;Press &lt;kbd class="pg-kbd"&gt;/&lt;/kbd&gt; to search.&lt;/p&gt;
+&lt;kbd class="pg-kbd"&gt;Ctrl&lt;/kbd&gt; + &lt;kbd class="pg-kbd"&gt;K&lt;/kbd&gt;</code></div>
+        </section>
+
         <section class="docs-section" id="card">
           <h2>Card</h2>
           <p>

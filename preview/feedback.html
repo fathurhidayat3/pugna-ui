@@ -237,6 +237,59 @@ toaster.show(myToastElement, { duration: 0 }); // stays until dismissed</code></
           </div>
         </section>
 
+        <section class="docs-section" id="spinner">
+          <h2>Spinner</h2>
+          <p>
+            An indeterminate activity indicator, for when neither the shape of what is coming nor
+            how long it will take is known. Where the shape <em>is</em> known, a skeleton is the
+            better answer — it reserves the space and tells the reader what to expect.
+          </p>
+
+          <div class="docs-specimen">
+            <span class="pg-spinner pg-spinner--sm" aria-hidden="true"></span>
+            <span class="pg-spinner" aria-hidden="true"></span>
+            <span class="pg-spinner pg-spinner--lg" aria-hidden="true"></span>
+          </div>
+
+          <div class="docs-code"><code>&lt;!-- Decoration: the status goes in text, because a spinning box
+     announces nothing to a screen reader. --&gt;
+&lt;span class="pg-spinner" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="pg-visually-hidden" role="status"&gt;Loading invoices…&lt;/span&gt;
+
+&lt;span class="pg-spinner pg-spinner--sm"&gt;&lt;/span&gt;
+&lt;span class="pg-spinner pg-spinner--lg"&gt;&lt;/span&gt;</code></div>
+
+          <h3>On a coloured surface</h3>
+          <p>
+            <code>--current</code> draws the spinner from the text colour it sits beside, so it
+            works inside an alert or an inverse panel without naming a colour.
+          </p>
+
+          <div class="docs-specimen">
+            <div class="pg-alert pg-alert--info" role="status">
+              <span class="pg-spinner pg-spinner--sm pg-spinner--current" aria-hidden="true"></span>
+              <div class="pg-alert__content">
+                <p class="pg-alert__message">Importing 2,410 records…</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-alert pg-alert--info" role="status"&gt;
+  &lt;span class="pg-spinner pg-spinner--sm pg-spinner--current" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;div class="pg-alert__content"&gt;
+    &lt;p class="pg-alert__message"&gt;Importing 2,410 records…&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              Reduced motion slows the rotation rather than stopping it. A frozen ring reads as
+              broken, and here the movement is the entire message rather than decoration on top
+              of one.
+            </p>
+          </div>
+        </section>
+
         <section class="docs-section" id="empty">
           <h2>Empty state</h2>
           <p>

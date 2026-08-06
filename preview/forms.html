@@ -99,7 +99,7 @@
                 <input class="pg-input" id="ff-pw" type="password" autocomplete="current-password">
                 <span class="pg-field__affix" data-pg-affix="end">
                   <button type="button" class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
-                          aria-controls="ff-pw" data-pg-password-toggle>
+                          aria-controls="ff-pw" aria-label="Show password" data-pg-password-toggle>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                   </button>
                 </span>
@@ -112,8 +112,10 @@
   &lt;div class="pg-field__control"&gt;
     &lt;input class="pg-input" id="pw" type="password"&gt;
     &lt;span class="pg-field__affix" data-pg-affix="end"&gt;
+      &lt;!-- Named in the markup, not only by the behavior: until the script
+           attaches, this is an icon button with no accessible name. --&gt;
       &lt;button type="button" class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
-              aria-controls="pw" data-pg-password-toggle&gt;&lt;/button&gt;
+              aria-controls="pw" aria-label="Show password" data-pg-password-toggle&gt;&lt;/button&gt;
     &lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></div>
@@ -173,6 +175,92 @@
 &lt;select class="pg-select"&gt;&lt;option&gt;Owner&lt;/option&gt;&lt;/select&gt;
 &lt;textarea class="pg-textarea" rows="3"&gt;&lt;/textarea&gt;</code></div>
 
+        </section>
+
+        <section class="docs-section" id="range">
+          <h2>Range</h2>
+          <p>
+            The native slider, styled directly. Keyboard stepping, the value in the
+            accessibility tree and form participation all come from the platform — none of which
+            a div-and-drag slider gets without rebuilding it.
+          </p>
+
+          <div class="docs-specimen docs-specimen--stack">
+            <div class="pg-field">
+              <label class="pg-field__label" for="rg-vol">Volume</label>
+              <div class="pg-field__control">
+                <input class="pg-range" id="rg-vol" type="range" min="0" max="100" value="60">
+              </div>
+            </div>
+            <div class="pg-field">
+              <label class="pg-field__label" for="rg-off">Disabled</label>
+              <div class="pg-field__control">
+                <input class="pg-range" id="rg-off" type="range" min="0" max="100" value="30" disabled>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-field"&gt;
+  &lt;label class="pg-field__label" for="volume"&gt;Volume&lt;/label&gt;
+  &lt;div class="pg-field__control"&gt;
+    &lt;input class="pg-range" id="volume" type="range" min="0" max="100" value="60"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              The track behind the thumb is filled in Firefox and not in Chromium, which cannot
+              paint it without a script writing the percentage back into a custom property. That
+              is a progressive enhancement rather than a promise: a design system does not get to
+              require JavaScript to draw a control. Pair the slider with a number beside it when
+              the exact value matters.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="file">
+          <h2>File input</h2>
+          <p>
+            The real <code>&lt;input type="file"&gt;</code> rather than a label proxying for a
+            hidden one, so it keeps focus, keyboard activation, drag-and-drop and the file list
+            the browser writes itself.
+          </p>
+
+          <div class="docs-specimen docs-specimen--stack">
+            <div class="pg-field">
+              <label class="pg-field__label" for="fl-doc">Attachment</label>
+              <div class="pg-field__control">
+                <input class="pg-file" id="fl-doc" type="file">
+              </div>
+              <p class="pg-field__help">PDF or PNG, up to 10&nbsp;MB.</p>
+            </div>
+            <div class="pg-field">
+              <label class="pg-field__label" for="fl-off">Disabled</label>
+              <div class="pg-field__control">
+                <input class="pg-file" id="fl-off" type="file" disabled>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-code"><code>&lt;div class="pg-field"&gt;
+  &lt;label class="pg-field__label" for="attachment"&gt;Attachment&lt;/label&gt;
+  &lt;div class="pg-field__control"&gt;
+    &lt;input class="pg-file" id="attachment" type="file" accept=".pdf,.png"&gt;
+  &lt;/div&gt;
+  &lt;p class="pg-field__help"&gt;PDF or PNG, up to 10&amp;nbsp;MB.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Sizes match the other controls. --&gt;
+&lt;input class="pg-file pg-file--sm" type="file"&gt;
+&lt;input class="pg-file pg-file--lg" type="file"&gt;</code></div>
+
+          <div class="docs-note">
+            <p>
+              The button's label — "Choose file", "Browse…" — belongs to the browser and its
+              locale, and cannot be set from CSS. Put any wording your interface depends on in
+              the field's label or hint rather than expecting the button to carry it.
+            </p>
+          </div>
         </section>
 
         <section class="docs-section" id="choice">

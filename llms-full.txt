@@ -588,6 +588,33 @@ Docs: feedback.html#skeleton
 <p class="pg-visually-hidden" role="status">Loading invoices…</p>
 ```
 
+## Spinner
+
+An indeterminate activity indicator, for when neither the shape of what is coming nor how long it will take is known.
+
+Docs: feedback.html#spinner
+
+```html
+<!-- Decoration: the status goes in text, because a spinning box
+     announces nothing to a screen reader. -->
+<span class="pg-spinner" aria-hidden="true"></span>
+<span class="pg-visually-hidden" role="status">Loading invoices…</span>
+
+<span class="pg-spinner pg-spinner--sm"></span>
+<span class="pg-spinner pg-spinner--lg"></span>
+```
+
+### On a coloured surface
+
+```html
+<div class="pg-alert pg-alert--info" role="status">
+  <span class="pg-spinner pg-spinner--sm pg-spinner--current" aria-hidden="true"></span>
+  <div class="pg-alert__content">
+    <p class="pg-alert__message">Importing 2,410 records…</p>
+  </div>
+</div>
+```
+
 ## Empty state
 
 Three different situations share this shape and need different words.
@@ -635,8 +662,10 @@ Docs: forms.html#field
   <div class="pg-field__control">
     <input class="pg-input" id="pw" type="password">
     <span class="pg-field__affix" data-pg-affix="end">
+      <!-- Named in the markup, not only by the behavior: until the script
+           attaches, this is an icon button with no accessible name. -->
       <button type="button" class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
-              aria-controls="pw" data-pg-password-toggle></button>
+              aria-controls="pw" aria-label="Show password" data-pg-password-toggle></button>
     </span>
   </div>
 </div>
@@ -661,6 +690,41 @@ Docs: forms.html#inputs
 <input class="pg-input pg-input--sm">
 <select class="pg-select"><option>Owner</option></select>
 <textarea class="pg-textarea" rows="3"></textarea>
+```
+
+## Range
+
+The native slider, styled directly.
+
+Docs: forms.html#range
+
+```html
+<div class="pg-field">
+  <label class="pg-field__label" for="volume">Volume</label>
+  <div class="pg-field__control">
+    <input class="pg-range" id="volume" type="range" min="0" max="100" value="60">
+  </div>
+</div>
+```
+
+## File input
+
+The real <input type="file"> rather than a label proxying for a hidden one, so it keeps focus, keyboard activation, drag-and-drop and the file list the browser writes itself.
+
+Docs: forms.html#file
+
+```html
+<div class="pg-field">
+  <label class="pg-field__label" for="attachment">Attachment</label>
+  <div class="pg-field__control">
+    <input class="pg-file" id="attachment" type="file" accept=".pdf,.png">
+  </div>
+  <p class="pg-field__help">PDF or PNG, up to 10&nbsp;MB.</p>
+</div>
+
+<!-- Sizes match the other controls. -->
+<input class="pg-file pg-file--sm" type="file">
+<input class="pg-file pg-file--lg" type="file">
 ```
 
 ## Choice controls
@@ -842,6 +906,38 @@ Docs: layout.html#app-shell
     </div>
   </aside>
 </div>
+```
+
+## Divider
+
+A rule between regions.
+
+Docs: layout.html#divider
+
+```html
+<hr class="pg-divider">
+<hr class="pg-divider pg-divider--strong">
+
+<!-- A labelled divider is a div, not an hr: hr is a void element, so a
+     span written inside one is parsed out as a sibling. -->
+<div class="pg-divider pg-divider--labelled" role="separator"><span>or</span></div>
+```
+
+### Vertical
+
+```html
+<div class="pg-divider pg-divider--vertical" aria-hidden="true"></div>
+```
+
+## Keyboard key
+
+A real <kbd>, which already means "input from the user".
+
+Docs: layout.html#kbd
+
+```html
+<p>Press <kbd class="pg-kbd">/</kbd> to search.</p>
+<kbd class="pg-kbd">Ctrl</kbd> + <kbd class="pg-kbd">K</kbd>
 ```
 
 ## Card

@@ -30,6 +30,8 @@ export const nav = [
       { label: "App shell", href: "layout.html" },
       { label: "Card", href: "layout.html#card" },
       { label: "Breadcrumb", href: "layout.html#breadcrumb" },
+      { label: "Divider", href: "layout.html#divider" },
+      { label: "Keyboard key", href: "layout.html#kbd" },
     ],
   },
   {
@@ -45,6 +47,8 @@ export const nav = [
     items: [
       { label: "Field", href: "forms.html" },
       { label: "Text inputs", href: "forms.html#inputs" },
+      { label: "Range", href: "forms.html#range" },
+      { label: "File input", href: "forms.html#file" },
       { label: "Choice controls", href: "forms.html#choice" },
     ],
   },
@@ -67,6 +71,7 @@ export const nav = [
       { label: "Toast", href: "feedback.html#toast" },
       { label: "Tooltip", href: "feedback.html#tooltip" },
       { label: "Progress", href: "feedback.html#progress" },
+      { label: "Spinner", href: "feedback.html#spinner" },
       { label: "Skeleton", href: "feedback.html#skeleton" },
       { label: "Empty state", href: "feedback.html#empty" },
     ],

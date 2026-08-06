@@ -1,0 +1,143 @@
+/**
+ * File input.
+ *
+ * `<input type="file">` renders as a button the page cannot style plus a text
+ * node it cannot reach, and the split is the whole problem: the button is a
+ * shadow pseudo-element, the "No file chosen" text is not addressable at all,
+ * and its wording is the browser's and the user's locale rather than the
+ * page's.
+ *
+ * So the input itself becomes the surface, and `::file-selector-button` is
+ * styled to look like a `.pg-btn` sitting inside it. Nothing is hidden and no
+ * label proxies for the control: the real input keeps focus, keyboard
+ * activation, drag-and-drop, and the file list the browser writes itself.
+ *
+ * Anatomy:
+ *   .pg-file            the input
+ *   .pg-file--invalid   or [aria-invalid], matching the other controls
+ */
+
+@layer pugna.components {
+  .pg-file {
+    --pg-file-height: calc(var(--pg-control-height-md) * var(--pg-density));
+    --pg-file-padding-inline: var(--pg-space-2);
+    --pg-file-font-size: var(--pg-text-sm);
+    --pg-file-radius: var(--pg-radius-sm);
+    --pg-file-border: var(--pg-border-default);
+
+    inline-size: 100%;
+    min-inline-size: 0;
+    flex: 1;
+
+    block-size: var(--pg-file-height);
+
+    /**
+     * Centred by the line box, not by flex.
+     *
+     * The button and the file name live in the UA's shadow tree and are laid
+     * out inline, so `display: flex` on the input does not reach them —
+     * `align-items: center` is silently inert and the content sits against the
+     * top border, which is what this looked like. Filling the content box with
+     * one line box centres them instead, and the button opts into it with
+     * `vertical-align: middle` below.
+     *
+     * Borders are subtracted because the box is `border-box`: line-height is a
+     * content-box measure, and using the full height would push the content
+     * down by the two border widths.
+     */
+    line-height: calc(var(--pg-file-height) - 2px);
+    padding-inline: var(--pg-file-padding-inline);
+
+    background: var(--pg-surface-default);
+    border: 1px solid var(--pg-file-border);
+    border-radius: var(--pg-file-radius);
+
+    color: var(--pg-text-muted);
+    font-family: inherit;
+    font-size: var(--pg-file-font-size);
+    cursor: pointer;
+
+    transition:
+      border-color var(--pg-duration-fast) var(--pg-ease-standard),
+      box-shadow var(--pg-duration-fast) var(--pg-ease-standard);
+
+    &:hover:not(:disabled) {
+      --pg-file-border: var(--pg-border-strong);
+    }
+
+    &:focus-visible {
+      --pg-file-border: var(--pg-primary-border);
+      outline: none;
+      box-shadow: 0 0 0 var(--pg-focus-ring-width)
+        color-mix(in oklab, var(--pg-primary-border) 35%, transparent);
+    }
+
+    &[aria-invalid="true"],
+    &:user-invalid {
+      --pg-file-border: var(--pg-danger-border);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+      background: var(--pg-surface-subtle);
+    }
+  }
+
+  /**
+   * The button inside the control.
+   *
+   * Deliberately a subtle neutral rather than a solid primary: it opens a
+   * picker, and the action that submits the form is the one that earns the
+   * emphasis. Its label is the browser's ("Choose file", "Browse…") and cannot
+   * be set from CSS — a consumer who needs specific wording puts it in the
+   * field's label or hint.
+   */
+  .pg-file::file-selector-button {
+    /* Sits on the middle of the line box the input establishes, rather than on
+       its baseline — a baseline-aligned button hangs below the file name. */
+    vertical-align: middle;
+    /* The button's own text, independent of the tall line-height above. */
+    line-height: 1;
+
+    block-size: calc(var(--pg-control-height-sm) * var(--pg-density));
+    padding-inline: calc(var(--pg-control-padding-x-sm) * var(--pg-density));
+    margin-inline-end: var(--pg-space-1);
+
+    background: var(--pg-surface-subtle);
+    border: 1px solid var(--pg-border-default);
+    border-radius: var(--pg-radius-xs);
+
+    color: var(--pg-text-default);
+    font-family: inherit;
+    font-size: var(--pg-text-xs);
+    font-weight: var(--pg-weight-semibold);
+    cursor: pointer;
+
+    transition: background-color var(--pg-duration-fast) var(--pg-ease-standard);
+  }
+
+  .pg-file:hover:not(:disabled)::file-selector-button {
+    background: var(--pg-neutral-200);
+  }
+
+  .pg-file:disabled::file-selector-button {
+    cursor: not-allowed;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Sizes — the same three the other controls carry.
+   * ------------------------------------------------------------------ */
+  .pg-file--sm {
+    --pg-file-height: calc(var(--pg-control-height-sm) * var(--pg-density));
+    --pg-file-font-size: var(--pg-text-xs);
+    --pg-file-radius: var(--pg-radius-xs);
+  }
+
+  .pg-file--lg {
+    --pg-file-height: calc(var(--pg-control-height-lg) * var(--pg-density));
+    --pg-file-padding-inline: var(--pg-space-3);
+    --pg-file-font-size: var(--pg-text-md);
+    --pg-file-radius: var(--pg-radius-md);
+  }
+}

@@ -1,0 +1,100 @@
+# Changelog
+
+Notable changes to Pugna UI. This project follows [semantic versioning];
+[ADR 0005](docs/adr/0005-public-api-surface-and-versioning.md) settles what the
+public API surface is and therefore what a breaking change means.
+
+The changelog starts at 1.0.0. Nothing before it was published, so nothing
+before it can have broken anyone.
+
+[semantic versioning]: https://semver.org
+
+## 1.0.0
+
+First published release.
+
+### The stylesheet
+
+Thirty-one components, each one a set of classes applied to markup the consumer
+owns: accordion, alert, avatar, badge, breadcrumb, button, card, choice controls
+(checkbox / radio / switch), code block, divider, drawer, empty state, field,
+file input, floating action button, input / select / textarea, kbd, layout
+shell, list, menu, modal, nav, pagination, progress, range, skeleton, spinner,
+table, tabs, toast, and tooltip.
+
+Variant, intent, and size are independent axes rather than an enumeration, so
+seven intents across four variants cost eleven rule blocks instead of
+twenty-eight and a new intent costs one.
+
+### Tokens
+
+Two tiers — primitives with no meaning attached, and semantic tokens naming a
+job. Component styles read only the semantic tier, which is what makes theming
+and dark mode a remapping rather than an edit.
+
+Five themes (`default`, `comfort`, `candy`, `sport`, `mint`) and two colour
+schemes, orthogonal: every theme exists in both, and either can be set on any
+element so a subtree runs its own. Colour ramps are generated in OKLCH and
+chroma-clipped to sRGB.
+
+The build verifies 290 contrast pairings across every theme in both schemes and
+exits non-zero on a regression, so a palette that fails WCAG cannot ship.
+
+### Behaviors
+
+`Modal`, `Menu`, `Tooltip`, `Toaster`, `Tabs`, `Sidebar`, `PasswordToggle`,
+`Dismissible`, and `autoInit` for pages with no build step. Drawer and accordion
+need none, which is the goal rather than an omission.
+
+Every behavior attaches to DOM the consumer already owns and never creates
+component markup. `detach()` reverses `attach()` completely, including restoring
+attributes to their absence — this is what makes them safe inside client-side
+routing and component unmount.
+
+### For AI assistants
+
+`llms.txt` and `llms-full.txt` ship inside the package, so they describe the
+installed version rather than whatever is deployed to a docs site. The full
+reference is generated from the documentation, which a test holds to having
+copyable markup for every documented variant.
+
+A `pugna` CLI, with no dependencies:
+
+- `pugna check` reports every `pg-` class in a project that this version does not
+  define, and exits non-zero. It is the only thing in a normal toolchain that
+  catches the failure — a wrong class name parses as valid HTML, matches no rule,
+  and renders unstyled with an empty console.
+- `pugna init` writes agent instructions into `AGENTS.md`, `CLAUDE.md` or
+  `.cursorrules` and installs the skill, rewriting its own block in place.
+- `pugna component`, `pugna tokens`, and `pugna rules` print one part of the
+  reference.
+
+An installable agent skill at `skills/building-with-pugna`.
+
+### Distribution
+
+ESM with type declarations, zero runtime dependencies. Entry points:
+`pugna-ui`, `pugna-ui/css`, `pugna-ui/tokens.css`, and `pugna-ui/scss`. Modern
+Node (20.19+, 22.12+) can `require()` the behaviors; older runtimes need
+`import`.
+
+Pugna names a typeface and deliberately ships none — see
+[ADR 0004](docs/adr/0004-named-typeface-not-bundled.md).
+
+### Known limitations at 1.0.0
+
+These are decisions and gaps rather than surprises, recorded so adopters can
+judge them:
+
+- **No automated accessibility or visual-regression testing yet.** The suite
+  covers logic and CSS contracts; it does not catch a missing label, a broken
+  focus order, or a layout defect. Those are found by measuring in a browser
+  until the Playwright and `axe-core` pass lands.
+- **No combobox.** A native `<select>` is the recommended default. The custom
+  combobox is deliberately last, being the component most often shipped broken.
+- **Right-to-left is unverified.** Logical properties are used throughout, so it
+  should largely work, but "should" is not "tested".
+- **The range control's filled track** is drawn in Firefox and not in Chromium,
+  which cannot paint it without a script. It is a progressive enhancement.
+- **The collapsed sidebar rail requires icons**; a text-only nav opts out with
+  `.pg-app--no-rail`.

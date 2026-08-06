@@ -1,0 +1,82 @@
+/**
+ * Divider — a rule between regions.
+ *
+ * A real `<hr>`, which carries the separator role without an ARIA attribute,
+ * so a horizontal rule is one class on the element the platform already has.
+ * The vertical form is the exception: `<hr>` is a thematic break in the flow of
+ * content, and a divider standing between two items in a toolbar is decoration
+ * — that one is a `<div>` marked `aria-hidden`, because announcing "separator"
+ * between every pair of buttons is noise.
+ *
+ * Anatomy:
+ *   hr.pg-divider                                    between blocks
+ *   div.pg-divider.pg-divider--vertical[aria-hidden]  within a row
+ *   div.pg-divider.pg-divider--labelled[role=separator] > span
+ *
+ * The labelled form is a `<div>` and not an `<hr>` for a reason that is easy to
+ * discover the hard way: `hr` is a void element, so it cannot contain the label
+ * — a `<span>` written inside one is parsed out as a sibling and the rule
+ * renders empty above stray text.
+ */
+
+@layer pugna.components {
+  .pg-divider {
+    --pg-divider-color: var(--pg-border-subtle);
+    --pg-divider-space: var(--pg-space-5);
+
+    /* The UA gives `hr` a border on all four sides and a default margin. */
+    border: 0;
+    margin-block: var(--pg-divider-space);
+    margin-inline: 0;
+
+    block-size: 1px;
+    inline-size: 100%;
+    background: var(--pg-divider-color);
+  }
+
+  .pg-divider--strong {
+    --pg-divider-color: var(--pg-border-default);
+  }
+
+  .pg-divider--vertical {
+    margin-block: 0;
+    margin-inline: var(--pg-space-3);
+
+    inline-size: 1px;
+    /* Fills the row it sits in rather than naming a height, so a toolbar of
+       mixed control sizes keeps one rule the height of its tallest item. */
+    block-size: auto;
+    align-self: stretch;
+    /* A minimum for the case where nothing stretches it, so the divider never
+       collapses to nothing in a container that is not a flex row. */
+    min-block-size: 1em;
+  }
+
+  /**
+   * A labelled divider — "or" between two sign-in methods.
+   *
+   * Grid rather than a pseudo-element on each side: the label sizes itself and
+   * the two rules divide what is left, so a long label does not overflow and a
+   * short one does not leave the rules uneven.
+   */
+  .pg-divider--labelled {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--pg-space-3);
+
+    /* It is no longer a line itself; the two ::before/::after are. */
+    block-size: auto;
+    background: none;
+
+    color: var(--pg-text-subtle);
+    font-size: var(--pg-text-sm);
+
+    &::before,
+    &::after {
+      content: "";
+      block-size: 1px;
+      background: var(--pg-divider-color);
+    }
+  }
+}

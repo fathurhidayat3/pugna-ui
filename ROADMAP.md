@@ -1,9 +1,10 @@
 # Roadmap
 
-Where Pugna is, and what is left before it can be published.
+Where Pugna is, and what is left.
 
 Status is honest rather than aspirational: "done" means built, tested, and
-verified in a browser. Nothing here is published to npm yet.
+verified in a browser. 1.0.0 is published; see [CHANGELOG.md](CHANGELOG.md) for
+what it contains and the limitations it ships with.
 
 ---
 
@@ -21,9 +22,10 @@ verified in a browser. Nothing here is published to npm yet.
 
 **Components**
 Accordion, alert, avatar, badge, breadcrumb, button, card, choice controls
-(checkbox / radio / switch), code block, drawer, empty state, field, floating
-action button, input / select / textarea, layout shell, list, menu, modal, nav,
-pagination, progress, skeleton, table, tabs, toast, tooltip.
+(checkbox / radio / switch), code block, divider, drawer, empty state, field,
+file input, floating action button, input / select / textarea, kbd, layout
+shell, list, menu, modal, nav, pagination, progress, range, skeleton, spinner,
+table, tabs, toast, tooltip.
 
 **Behaviors**
 `Modal`, `Menu`, `Tooltip`, `Toaster`, `Tabs`, `Sidebar`, `PasswordToggle`,
@@ -39,7 +41,7 @@ pagination, progress, skeleton, table, tabs, toast, tooltip.
 
 **Infrastructure**
 - Vite library build, ESM + IIFE, with type declarations.
-- 149 tests, including CSS contract tests that compile the stylesheet and assert
+- 172 tests, including CSS contract tests that compile the stylesheet and assert
   on it.
 - Documentation site with a generated search index and scroll-spy.
 - A visually-hidden utility, the one utility Pugna ships, in its own cascade
@@ -122,14 +124,14 @@ that benefits most from the three items above already being in place.
 - Per-component API tables generated from the TypeScript declarations rather
   than written by hand, so they cannot drift.
 
-### 6. Publishing
+### 5. Post-1.0 publishing work
 
-- Publish `pugna-ui@1.0.0`. The name is checked and free; `pugna` itself is
-  taken by an unrelated package. The public API surface and what semver
-  covers are settled in [ADR 0005](docs/adr/0005-public-api-surface-and-versioning.md).
-- Changesets for versioning, and a CHANGELOG. The changelog starts at
-  1.0.0: nothing before it was published, so nothing before it can have
-  broken anyone.
+- Changesets for versioning. The CHANGELOG exists and starts at 1.0.0.
+- A release workflow, so publishing is not a local command run by hand.
+
+1.0.0 shipped ahead of the accessibility and visual-regression work above, which
+is a deliberate trade rather than an oversight: the limitations are listed in the
+changelog so an adopter can weigh them, and closing them is what 1.1 is for.
 
 ---
 

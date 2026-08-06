@@ -1,0 +1,114 @@
+/**
+ * Range — the native slider.
+ *
+ * `<input type="range">` styled directly, so keyboard stepping, the value in
+ * the accessibility tree, and form participation all come from the platform.
+ * A div-and-drag slider has to rebuild every one of those and usually rebuilds
+ * only the first.
+ *
+ * The track and thumb are two pseudo-elements per engine and cannot be
+ * grouped: a selector list containing one vendor's pseudo-element is dropped
+ * whole by the other, so `::-webkit-slider-thumb` and `::-moz-range-thumb`
+ * must be written as separate rules with the same body. That is the reason
+ * this file repeats itself, and the repetition is load-bearing.
+ */
+
+@layer pugna.components {
+  .pg-range {
+    --pg-range-track: var(--pg-surface-subtle);
+    --pg-range-fill: var(--pg-primary-solid-bg);
+    --pg-range-thumb: var(--pg-surface-default);
+    --pg-range-thumb-border: var(--pg-primary-solid-bg);
+    --pg-range-thumb-size: 1.125rem;
+    --pg-range-track-size: 0.375rem;
+
+    /* The UA widget is replaced wholesale; every part below is drawn here. */
+    appearance: none;
+    -webkit-appearance: none;
+    inline-size: 100%;
+    min-inline-size: 0;
+    flex: 1;
+    background: transparent;
+    cursor: pointer;
+
+    /* A touch target the size of the thumb alone is under the 24px minimum,
+       so the control keeps a full control-height row while the track stays
+       thin. Padding would offset the thumb's travel; height does not. */
+    block-size: calc(var(--pg-control-height-md) * var(--pg-density));
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    /* The ring goes on the thumb rather than the whole row, which is 100% wide
+       and would draw a rectangle across the form. */
+    &:focus { outline: none; }
+  }
+
+  /* ---- track ---- */
+  .pg-range::-webkit-slider-runnable-track {
+    block-size: var(--pg-range-track-size);
+    border-radius: var(--pg-radius-full);
+    background: var(--pg-range-track);
+  }
+
+  .pg-range::-moz-range-track {
+    block-size: var(--pg-range-track-size);
+    border-radius: var(--pg-radius-full);
+    background: var(--pg-range-track);
+  }
+
+  /* Firefox alone can paint the portion behind the thumb. Chromium cannot
+     without JavaScript writing the percentage back into a custom property, and
+     a design system does not get to require a script to draw a control — so
+     the filled track is a progressive enhancement rather than a promise. */
+  .pg-range::-moz-range-progress {
+    block-size: var(--pg-range-track-size);
+    border-radius: var(--pg-radius-full);
+    background: var(--pg-range-fill);
+  }
+
+  /* ---- thumb ---- */
+  .pg-range::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    inline-size: var(--pg-range-thumb-size);
+    block-size: var(--pg-range-thumb-size);
+    border-radius: var(--pg-radius-full);
+    background: var(--pg-range-thumb);
+    border: 2px solid var(--pg-range-thumb-border);
+    /* Centres the thumb on a track thinner than it is. WebKit lays the thumb
+       out from the track's top edge, so without this it rides high. */
+    margin-block-start: calc(
+      (var(--pg-range-track-size) - var(--pg-range-thumb-size)) / 2
+    );
+    transition: box-shadow var(--pg-duration-fast) var(--pg-ease-standard);
+  }
+
+  .pg-range::-moz-range-thumb {
+    inline-size: var(--pg-range-thumb-size);
+    block-size: var(--pg-range-thumb-size);
+    border-radius: var(--pg-radius-full);
+    background: var(--pg-range-thumb);
+    border: 2px solid var(--pg-range-thumb-border);
+    box-sizing: border-box;
+    transition: box-shadow var(--pg-duration-fast) var(--pg-ease-standard);
+  }
+
+  .pg-range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 var(--pg-focus-ring-width) var(--pg-border-focus);
+  }
+
+  .pg-range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 var(--pg-focus-ring-width) var(--pg-border-focus);
+  }
+
+  .pg-range:disabled::-webkit-slider-thumb {
+    --pg-range-thumb-border: var(--pg-border-strong);
+  }
+
+  .pg-range:disabled::-moz-range-thumb {
+    --pg-range-thumb-border: var(--pg-border-strong);
+  }
+}

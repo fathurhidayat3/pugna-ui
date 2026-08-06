@@ -393,9 +393,10 @@ framework wrapper packages or an icon set — both were declined on purpose.
 ## State
 
 Shipped components: accordion, alert, avatar, badge, breadcrumb, button, card,
-choice controls (checkbox/radio/switch), code block, drawer, empty state, field,
-floating action button, input/select/textarea, layout shell, list, menu, modal,
-nav, pagination, progress, skeleton, table, tabs, toast, tooltip.
+choice controls (checkbox/radio/switch), code block, divider, drawer, empty
+state, field, file input, floating action button, input/select/textarea, kbd,
+layout shell, list, menu, modal, nav, pagination, progress, range, skeleton,
+spinner, table, tabs, toast, tooltip.
 
 The code block ships colour slots and no lexer — `data-pg-token` on a span,
 filled by whatever produced the highlighted output. The FAB is composed on the

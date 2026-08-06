@@ -1,0 +1,68 @@
+/**
+ * Spinner — an indeterminate activity indicator.
+ *
+ * The button carries its own spinner, drawn from `currentColor` so it matches
+ * whatever variant painted it. This is the standalone one: a panel loading, a
+ * page transition, a region waiting on a fetch.
+ *
+ * Prefer a skeleton where the shape of what is coming is known — it tells the
+ * reader what to expect and reserves the space. A spinner is the honest choice
+ * when neither the shape nor the duration is known.
+ *
+ * It is decoration, so it is `aria-hidden` and the status goes in text beside
+ * it: a spinning box announces nothing, and a screen reader user otherwise
+ * hears silence while the page waits.
+ *
+ *   <span class="pg-spinner" aria-hidden="true"></span>
+ *   <span class="pg-visually-hidden" role="status">Loading invoices…</span>
+ */
+
+@layer pugna.components {
+  .pg-spinner {
+    --pg-spinner-size: 1.25rem;
+    --pg-spinner-width: 2px;
+    --pg-spinner-track: var(--pg-border-subtle);
+    --pg-spinner-indicator: var(--pg-primary-solid-bg);
+
+    display: inline-block;
+    flex-shrink: 0;
+
+    inline-size: var(--pg-spinner-size);
+    block-size: var(--pg-spinner-size);
+
+    border: var(--pg-spinner-width) solid var(--pg-spinner-track);
+    /* One side in the indicator colour is what makes the rotation legible; a
+       full ring of one colour spins invisibly. */
+    border-block-start-color: var(--pg-spinner-indicator);
+    border-radius: var(--pg-radius-full);
+
+    animation: pg-spinner-turn var(--pg-duration-slower) linear infinite;
+  }
+
+  .pg-spinner--sm { --pg-spinner-size: 1rem; --pg-spinner-width: 2px; }
+  .pg-spinner--lg { --pg-spinner-size: 2rem; --pg-spinner-width: 3px; }
+
+  /* Follows the text it sits beside, for a spinner inside a coloured surface
+     such as an alert or an inverse panel. */
+  .pg-spinner--current {
+    --pg-spinner-track: color-mix(in oklab, currentColor 25%, transparent);
+    --pg-spinner-indicator: currentColor;
+  }
+
+  @keyframes pg-spinner-turn {
+    to { rotate: 360deg; }
+  }
+
+  /**
+   * Reduced motion slows the rotation rather than stopping it.
+   *
+   * The element still has to say "working", and a frozen ring says "broken" —
+   * the guidance is to remove movement that is decorative, and this movement is
+   * the entire message.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .pg-spinner {
+      animation-duration: 1600ms;
+    }
+  }
+}

@@ -25,11 +25,14 @@
 @use "components/card";
 @use "components/choice";
 @use "components/code";
+@use "components/divider";
 @use "components/drawer";
 @use "components/empty";
 @use "components/fab";
 @use "components/field";
+@use "components/file";
 @use "components/input";
+@use "components/kbd";
 @use "components/layout";
 @use "components/list";
 @use "components/menu";
@@ -37,7 +40,9 @@
 @use "components/nav";
 @use "components/pagination";
 @use "components/progress";
+@use "components/range";
 @use "components/skeleton";
+@use "components/spinner";
 @use "components/table";
 @use "components/tabs";
 @use "components/toast";
