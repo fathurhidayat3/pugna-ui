@@ -46,9 +46,21 @@
     flex-shrink: 0;
     inline-size: var(--pg-choice-size);
     block-size: var(--pg-choice-size);
-    /* Optically centres the control against the cap height of the first line
-       rather than the line box, which sits it too low. */
-    margin-block-start: calc((var(--pg-leading-snug) * 1em - var(--pg-choice-size)) / 2);
+    /**
+     * Centres the control on the first line box of its label, which lands
+     * within half a pixel of the cap-height centre — as close as this can get
+     * without font metrics, which CSS cannot read.
+     *
+     * The label's size is named outright rather than reached for with `em`.
+     * `em` on this element resolves against the INPUT's font-size, and the
+     * reset gives form controls `font: inherit` — so it measured the 16px it
+     * inherited from the row while aligning to a 14px label, and pushed every
+     * checkbox, radio and switch 1.85px below the cap height it was aiming
+     * for. A relative unit here silently measures the wrong element.
+     */
+    margin-block-start: calc(
+      (var(--pg-text-sm) * var(--pg-leading-snug) - var(--pg-choice-size)) / 2
+    );
 
     background: var(--pg-surface-default);
     border: 1px solid var(--pg-border-strong);
@@ -140,7 +152,11 @@
     flex-shrink: 0;
     inline-size: var(--pg-switch-width);
     block-size: var(--pg-switch-height);
-    margin-block-start: calc((var(--pg-leading-snug) * 1em - var(--pg-switch-height)) / 2);
+    /* Same correction as the checkbox: the label's size named, not inherited
+       through `em`. See the note there. */
+    margin-block-start: calc(
+      (var(--pg-text-sm) * var(--pg-leading-snug) - var(--pg-switch-height)) / 2
+    );
 
     border: 0;
     border-radius: var(--pg-radius-full);
