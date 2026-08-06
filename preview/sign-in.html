@@ -1,0 +1,117 @@
+<!doctype html>
+<!--
+  Pattern — sign in.
+
+  Included for reference value rather than coverage. It introduces no component
+  the other Patterns do not already show, which is the argument against it; the
+  argument for it is that it is the most copied screen in any admin product and
+  the first one anybody sees, so it is worth having a version that is correct
+  rather than improvised.
+
+  What it demonstrates that a screenshot cannot: the error state is real
+  `:user-invalid` styling on a real form, the password reveal is the
+  PasswordToggle behavior rather than a second field, and the whole thing is one
+  card on a centred canvas with no layout shell at all — patterns do not have to
+  be `.pg-app`.
+-->
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pugna — sign in</title>
+  <link rel="stylesheet" href="./_font.css">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <link rel="stylesheet" href="./_pattern.css">
+</head>
+<body class="pat-centred">
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+
+  <main class="pat-authbox" id="content" tabindex="-1">
+    <div class="pat-auth__brand">
+      <span class="pat-auth__mark" aria-hidden="true"></span>
+      <span>Pugna CMS</span>
+    </div>
+
+    <div class="pg-card pg-card--raised">
+      <div class="pg-card__body">
+        <h1 class="pat-section__title">Sign in</h1>
+        <p class="pat-section__hint">Use the account your workspace administrator created.</p>
+
+        <div class="pg-alert pg-alert--danger" role="alert" id="signin-error" hidden>
+          <svg class="pg-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.5v.5"/></svg>
+          <div class="pg-alert__content">
+            <p class="pg-alert__message">That email and password do not match an account.</p>
+          </div>
+        </div>
+
+        <form id="signin" novalidate style="margin-block-start: var(--pg-space-5)">
+          <div class="pg-field">
+            <label class="pg-field__label" for="email">Email</label>
+            <div class="pg-field__control">
+              <input class="pg-input" id="email" name="email" type="email" required
+                     autocomplete="username" placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div class="pg-field" style="margin-block-start: var(--pg-space-4)">
+            <label class="pg-field__label" for="password">Password</label>
+            <div class="pg-field__control">
+              <input class="pg-input" id="password" name="password" type="password" required
+                     autocomplete="current-password">
+              <span class="pg-field__affix" data-pg-affix="end">
+                <button type="button" class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+                        aria-controls="password" data-pg-password-toggle>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </span>
+            </div>
+          </div>
+
+          <div class="pat-auth__row">
+            <div class="pg-choice">
+              <input class="pg-checkbox" type="checkbox" id="remember" checked>
+              <label for="remember">Keep me signed in</label>
+            </div>
+            <a href="#" class="pat-auth__link">Forgot password?</a>
+          </div>
+
+          <button class="pg-btn pg-btn--lg pat-auth__submit" type="submit">Sign in</button>
+        </form>
+      </div>
+    </div>
+
+    <p class="pat-auth__foot">
+      <a href="index.html">Back to the documentation</a>
+    </p>
+  </main>
+
+  <script type="module">
+    import { autoInit } from "../dist/pugna.js";
+    autoInit();
+
+    // A sign-in form that always succeeds teaches nothing. The failure path is
+    // the one worth showing, so the wrong password produces the real error
+    // state — alert, aria-invalid, and focus moved to the field at fault.
+    const form = document.getElementById("signin");
+    const error = document.getElementById("signin-error");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const valid = email.value.trim() !== "" && password.value === "pugna";
+
+      error.hidden = valid;
+      for (const field of [email, password]) {
+        field.setAttribute("aria-invalid", String(!valid));
+      }
+
+      if (valid) {
+        location.href = "content-list.html";
+      } else {
+        (email.value.trim() === "" ? email : password).focus();
+      }
+    });
+  </script>
+</body>
+</html>

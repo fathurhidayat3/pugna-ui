@@ -55,7 +55,23 @@
   margin-block-end: var(--pg-space-5);
 }
 
-.pat-toolbar__search { flex: 1 1 16rem; min-inline-size: 0; }
+/**
+ * Filters are sized, not left to fill.
+ *
+ * `flex: 1 1 16rem` let the search box take 419px of a 715px toolbar — more
+ * than half the row for a field holding a dozen characters, with the status
+ * filter squeezed beside it. A search box wants to look like a search box at
+ * any width, so it grows to a limit and then stops.
+ */
+.pat-toolbar__search {
+  flex: 1 1 18rem;
+  max-inline-size: 24rem;
+  min-inline-size: 0;
+}
+
+/* Every other filter shares one width, so the row reads as a set. */
+.pat-toolbar__filter { flex: 0 1 11rem; min-inline-size: 0; }
+
 .pat-toolbar__spacer { margin-inline-start: auto; }
 
 /* A cell holding an avatar beside a name. */
@@ -138,4 +154,71 @@
   justify-content: flex-end;
   gap: var(--pg-space-3);
   margin-block-start: var(--pg-space-6);
+}
+
+/* ------------------------------------------------------------------ *
+ * Auth screens
+ *
+ * A Pattern does not have to be an application shell. Sign-in is one card on
+ * a centred canvas, so it needs its own small arrangement rather than
+ * `.pg-app`, which would put an empty sidebar beside a login box.
+ * ------------------------------------------------------------------ */
+.pat-centred {
+  margin: 0;
+  min-block-size: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--pg-space-6);
+  background: var(--pg-surface-canvas);
+  color: var(--pg-text-default);
+  font-family: var(--pg-font-sans);
+  line-height: var(--pg-leading-normal);
+}
+
+.pat-authbox {
+  inline-size: min(24rem, 100%);
+  display: grid;
+  gap: var(--pg-space-5);
+}
+
+.pat-auth__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pg-space-3);
+  font-weight: var(--pg-weight-bold);
+  letter-spacing: var(--pg-tracking-tight);
+}
+
+.pat-auth__mark {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: var(--pg-radius-md);
+  background: var(--pg-primary-solid-bg);
+}
+
+/* "Keep me signed in" and the reset link share a line, and wrap rather than
+   crush at narrow widths. */
+.pat-auth__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pg-space-3);
+  margin-block: var(--pg-space-5);
+}
+
+.pat-auth__link {
+  font-size: var(--pg-text-sm);
+  color: var(--pg-primary-text);
+}
+
+/* The one action on the screen; full width says so. */
+.pat-auth__submit { inline-size: 100%; }
+
+.pat-auth__foot {
+  margin: 0;
+  text-align: center;
+  font-size: var(--pg-text-sm);
+  color: var(--pg-text-muted);
 }

@@ -97,6 +97,18 @@
        number on screen. */
     .lp-section { padding-block-start: var(--pg-space-16); }
     .lp-section__head { max-inline-size: 40rem; margin-block-end: var(--pg-space-10); }
+
+    /* The theme switcher belongs beside the claim it demonstrates, not at the
+       foot of the section where the reader has already stopped looking. */
+    .lp-section__head--split {
+      max-inline-size: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--pg-space-6);
+    }
+    .lp-section__head--split > div { max-inline-size: 40rem; }
     .lp-section__title {
       margin: 0; font-size: var(--pg-text-3xl);
       letter-spacing: var(--pg-tracking-tight); line-height: var(--pg-leading-tight);
@@ -133,6 +145,14 @@
     }
 
     /* ---- features ---- */
+    .lp-patterns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: var(--pg-space-5);
+    }
+    .lp-pattern { text-decoration: none; color: inherit; }
+    .lp-pattern p { margin: 0; color: var(--pg-text-muted); }
+
     .lp-features { display: grid; grid-template-columns: 1fr; gap: var(--pg-space-8); }
     @media (min-width: 48rem) { .lp-features { grid-template-columns: 1fr 1fr; } }
     .lp-feature__title { margin: 0 0 var(--pg-space-2); font-size: var(--pg-text-lg); letter-spacing: var(--pg-tracking-tight); }
@@ -149,7 +169,7 @@
       line-height: var(--pg-leading-relaxed);
     }
 
-    .lp-swatches { display: flex; gap: var(--pg-space-3); margin-block-start: var(--pg-space-8); }
+    .lp-swatches { display: flex; gap: var(--pg-space-3); }
     /* Each swatch carries its own data-pg-theme, so --pg-primary-solid-bg
        resolves to the theme it selects rather than the active one. */
     .lp-swatch {
@@ -177,7 +197,7 @@
       <span class="lp-bar__brand"><span class="lp-bar__mark"></span>Pugna UI</span>
       <nav class="lp-bar__links">
         <a class="lp-bar__link" href="./preview/index.html">Docs</a>
-        <a class="lp-bar__link" href="./preview/app.html">Pattern</a>
+        <a class="lp-bar__link" href="./preview/app.html">Patterns</a>
         <a class="lp-bar__link" href="https://github.com/fathurhidayat3/pugna-ui">GitHub</a>
         <div class="pg-choice">
           <input class="pg-switch" type="checkbox" id="lp-dark">
@@ -199,7 +219,7 @@
           </div>
           <div class="lp-cta">
             <a class="pg-btn pg-btn--lg" href="./preview/index.html">Read the docs</a>
-            <a class="pg-btn pg-btn--lg pg-btn--outline pg-btn--neutral" href="./preview/app.html">See the dashboard pattern</a>
+            <a class="pg-btn pg-btn--lg pg-btn--outline pg-btn--neutral" href="#patterns">See the patterns</a>
           </div>
         </div>
 
@@ -230,12 +250,21 @@
       </section>
 
       <section class="lp-section" aria-labelledby="lp-themes-h">
-        <div class="lp-section__head">
-          <h2 class="lp-section__title" id="lp-themes-h">Five themes on one page, from one stylesheet</h2>
-          <p class="lp-section__lede">
-            Same markup in every card. Each asks for a theme with one attribute — no second
-            build, no second stylesheet.
-          </p>
+        <div class="lp-section__head lp-section__head--split">
+          <div>
+            <h2 class="lp-section__title" id="lp-themes-h">Five themes on one page, from one stylesheet</h2>
+            <p class="lp-section__lede">
+              Same markup in every card. Each asks for a theme with one attribute — no second
+              build, no second stylesheet. Try the whole page:
+            </p>
+          </div>
+          <div class="lp-swatches" role="group" aria-label="Page theme">
+            <button class="lp-swatch" type="button" data-pg-theme="default" data-theme="default" aria-pressed="true" aria-label="Default theme"></button>
+            <button class="lp-swatch" type="button" data-pg-theme="comfort" data-theme="comfort" aria-pressed="false" aria-label="Comfort theme"></button>
+            <button class="lp-swatch" type="button" data-pg-theme="candy" data-theme="candy" aria-pressed="false" aria-label="Candy theme"></button>
+            <button class="lp-swatch" type="button" data-pg-theme="sport" data-theme="sport" aria-pressed="false" aria-label="Sport theme"></button>
+            <button class="lp-swatch" type="button" data-pg-theme="mint" data-theme="mint" aria-pressed="false" aria-label="Mint theme"></button>
+          </div>
         </div>
 
         <div class="lp-themes">
@@ -269,14 +298,6 @@
             <div class="lp-theme__row"><span class="pg-badge pg-badge--info">Info</span><span class="pg-badge pg-badge--success pg-badge--solid">Paid</span></div>
             <progress class="pg-progress" value="0.7"></progress>
           </div>
-        </div>
-
-        <div class="lp-swatches" role="group" aria-label="Page theme">
-          <button class="lp-swatch" type="button" data-pg-theme="default" data-theme="default" aria-pressed="true" aria-label="Default theme"></button>
-          <button class="lp-swatch" type="button" data-pg-theme="comfort" data-theme="comfort" aria-pressed="false" aria-label="Comfort theme"></button>
-          <button class="lp-swatch" type="button" data-pg-theme="candy" data-theme="candy" aria-pressed="false" aria-label="Candy theme"></button>
-          <button class="lp-swatch" type="button" data-pg-theme="sport" data-theme="sport" aria-pressed="false" aria-label="Sport theme"></button>
-          <button class="lp-swatch" type="button" data-pg-theme="mint" data-theme="mint" aria-pressed="false" aria-label="Mint theme"></button>
         </div>
       </section>
 
@@ -313,6 +334,46 @@
               <span class="pg-badge pg-badge--danger pg-badge--solid">Overdue</span>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Patterns are reference screens a reader copies, so all of them are
+           reachable — linking only the dashboard undersold the set. -->
+      <section class="lp-section" id="patterns" aria-labelledby="lp-patterns-h">
+        <div class="lp-section__head">
+          <h2 class="lp-section__title" id="lp-patterns-h">Whole screens, not just parts</h2>
+          <p class="lp-section__lede">
+            Patterns are complete screens built from the components — reference to copy and
+            rename, not shipped API. A CMS, an order queue and a user directory are the same
+            few screens with different nouns.
+          </p>
+        </div>
+
+        <div class="lp-patterns">
+          <a class="pg-card pg-card--interactive lp-pattern" href="./preview/app.html">
+            <div class="pg-card__body">
+              <h3 class="lp-feature__title">Admin dashboard</h3>
+              <p>Summary figures, a recent-activity table, and the collapsible app shell.</p>
+            </div>
+          </a>
+          <a class="pg-card pg-card--interactive lp-pattern" href="./preview/content-list.html">
+            <div class="pg-card__body">
+              <h3 class="lp-feature__title">Content list</h3>
+              <p>Filterable table, row actions, an edit drawer, pagination and an empty state.</p>
+            </div>
+          </a>
+          <a class="pg-card pg-card--interactive lp-pattern" href="./preview/settings.html">
+            <div class="pg-card__body">
+              <h3 class="lp-feature__title">Settings</h3>
+              <p>Tabbed sections, forms that save, and a destructive action behind a confirmation.</p>
+            </div>
+          </a>
+          <a class="pg-card pg-card--interactive lp-pattern" href="./preview/sign-in.html">
+            <div class="pg-card__body">
+              <h3 class="lp-feature__title">Sign in</h3>
+              <p>One card, a real error state, and the password reveal as a behavior.</p>
+            </div>
+          </a>
         </div>
       </section>
 
