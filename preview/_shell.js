@@ -1,5 +1,6 @@
 import { autoInit } from "../dist/pugna.js";
 import { nav, pages } from "./_nav.js";
+import { version } from "./_version.js";
 
 /**
  * Renders the documentation chrome into every page.
@@ -59,7 +60,7 @@ function renderSidebar(container) {
 
   container.innerHTML = `
     <div class="pg-app__sidebar-header">
-      <a class="pg-app__brand" href="index.html">Pugna</a>
+      <a class="pg-app__brand" href="../index.html">Pugna UI</a>
       <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
               data-pg-sidebar-toggle aria-label="Toggle navigation">${ICON.menu}</button>
     </div>
@@ -67,7 +68,7 @@ function renderSidebar(container) {
       <nav class="pg-nav" aria-label="Documentation">${groups}</nav>
     </div>
     <div class="pg-app__sidebar-footer">
-      <span class="docs-version" data-pg-rail-hide>v2.0.0-alpha</span>
+      <span class="docs-version" data-pg-rail-hide>v${version}</span>
     </div>`;
 }
 

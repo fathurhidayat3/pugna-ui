@@ -222,3 +222,24 @@
   font-size: var(--pg-text-sm);
   color: var(--pg-text-muted);
 }
+
+/* ------------------------------------------------------------------ *
+ * Sidebar ordering
+ *
+ * Administration and account settings belong at the foot of a sidebar, under
+ * the work the application is actually for. Putting them second from the top,
+ * as a plain source-order list does, gives them the weight of a primary
+ * destination.
+ *
+ * The scheme toggle sits directly above that group rather than in the sidebar
+ * footer, so the bottom of the sidebar reads as one block: appearance, then
+ * administration.
+ * ------------------------------------------------------------------ */
+.pat-sidebar { display: flex; flex-direction: column; }
+
+.pat-sidebar__bottom {
+  margin-block-start: auto;
+  padding-block-start: var(--pg-space-5);
+  display: grid;
+  gap: var(--pg-space-4);
+}
