@@ -1,0 +1,123 @@
+# Pugna UI
+
+> A framework-agnostic design system: a themeable stylesheet, design tokens, and
+> headless JavaScript behaviors. You write the markup; Pugna styles it. Works in
+> plain HTML, Rails, Django, Laravel, Astro, React, Vue, Svelte, or none of them.
+
+Load the stylesheet and apply classes. Every class is prefixed `pg-`.
+
+```html
+<link rel="stylesheet" href="node_modules/pugna-ui/dist/pugna.css">
+<button class="pg-btn pg-btn--danger pg-btn--outline">Delete</button>
+```
+
+The complete class reference, with markup for every component and variant, is in
+[llms-full.txt](llms-full.txt). This file holds the rules that decide how those
+classes combine — apply them first, then look up the class.
+
+## Three axes, combined rather than enumerated
+
+Variant, intent, and size are separate and independent. Reach for one of each.
+
+- **Variant** — emphasis: `--solid` (default), `--subtle`, `--outline`, `--ghost`
+- **Intent** — meaning: `--primary` (default), `--accent`, `--info`, `--success`, `--warning`, `--danger`, `--neutral`
+- **Size** — scale: `--sm`, `--md` (default), `--lg`
+
+`pg-btn--danger` sets the colours; `pg-btn--outline` decides which of them to
+paint with; together they are an outlined danger button. A bare `pg-btn` is
+already a solid, primary, medium button, so a "primary button" needs no modifier
+at all.
+
+## State lives in the DOM
+
+Express state with the attribute that carries it, so behaviour and appearance
+cannot disagree: `disabled`, `aria-expanded`, `aria-current="page"`,
+`aria-selected`, `aria-invalid`, `aria-pressed`, `open`, `[popover]`.
+
+A `disabled` button is unavailable to a pointer, a keyboard and a screen reader
+at once. Styling alone leaves it clickable and in the tab order.
+
+## The platform does the work
+
+Reach for the native element; Pugna styles it and the browser supplies focus
+handling, keyboard support and assistive-technology semantics:
+
+| Component | Element |
+| --- | --- |
+| Modal, drawer | `<dialog class="pg-modal">` |
+| Accordion | `<details class="pg-accordion__item">` |
+| Menu, tooltip | `[popover]` |
+| Select | `<select class="pg-select">` |
+| Progress | `<progress class="pg-progress">` |
+| Table | `<table class="pg-table">` |
+
+## Composed components name both classes
+
+A drawer is a modal, and a floating action button is a button. Carry both
+classes, because the second only overrides the first:
+
+```html
+<dialog class="pg-modal pg-drawer pg-drawer--end">…</dialog>
+<button class="pg-btn pg-btn--primary pg-fab">…</button>
+```
+
+## Icons are slots
+
+Pugna ships no icon set. Pass any SVG as a child; it sizes itself to the label
+beside it. An icon-only control carries its own name:
+
+```html
+<button class="pg-btn pg-btn--icon" aria-label="Settings"><svg …></svg></button>
+```
+
+## Behaviors attach and detach
+
+Components that need interaction take a headless behavior. Importing one is safe
+anywhere, including on a server — nothing touches the DOM until you call
+`attach`.
+
+```js
+import { Modal } from "pugna-ui";
+
+const modal = Modal.attach(dialogElement);
+modal.detach(); // reverses everything attach did
+```
+
+Behaviors: `Modal`, `Menu`, `Tooltip`, `Toaster`, `Tabs`, `Sidebar`,
+`PasswordToggle`, `Dismissible`, and `autoInit()` for pages with no build step.
+Drawer and accordion need none.
+
+Events are `pg:<component>:<event>` and bubble. A cancelable one is named as a
+request and carries a reason: `pg:modal:request-close`.
+
+## Theming is two attributes
+
+```html
+<html data-pg-theme="candy" data-pg-scheme="dark">
+```
+
+Themes: `default`, `comfort`, `candy`, `sport`, `mint`. Schemes: `light`, `dark`.
+They are orthogonal — every theme exists in both. Either attribute works on any
+element, so a subtree can run its own theme or scheme.
+
+Set them server-side where you can. Reading a stored preference and applying it
+after paint is what causes a flash of the wrong theme.
+
+## Styling around it
+
+Pugna's rules live in `@layer pugna`, so any unlayered rule you write beats them
+whatever its specificity. Override by writing ordinary CSS — `!important` is
+never the answer here.
+
+Build on the semantic tokens, which follow the active theme and scheme:
+`--pg-surface-default`, `--pg-text-default`, `--pg-text-muted`,
+`--pg-border-subtle`, `--pg-primary-solid-bg`, `--pg-danger-text`, and the same
+shape for every intent. Density is `--pg-density`, a scalar on spacing and
+control heights.
+
+## Reference
+
+- [llms-full.txt](llms-full.txt) — every component, variant, and its markup
+- [CONTEXT.md](CONTEXT.md) — what each word means in this project
+- [AGENTS.md](AGENTS.md) — for working on Pugna itself, rather than with it
+- Documentation site: https://fathurhidayat3.github.io/pugna-ui/

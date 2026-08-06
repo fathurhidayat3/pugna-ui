@@ -47,6 +47,11 @@ async function main() {
   // locally is byte-for-byte what deploys.
   await cp(resolve(ROOT, "index.html"), resolve(OUT, "index.html"));
 
+  // Served at the site root, where an agent looks for them by convention.
+  for (const file of ["llms.txt", "llms-full.txt", "CONTEXT.md", "AGENTS.md"]) {
+    await cp(resolve(ROOT, file), resolve(OUT, file));
+  }
+
   await writeFile(resolve(OUT, ".nojekyll"), "");
 
   console.log("Site assembled in _site/ — publish that directory.");

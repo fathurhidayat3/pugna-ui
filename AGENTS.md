@@ -29,6 +29,7 @@ npm run build        # tokens -> CSS -> JS + types. Fails on a contrast regressi
 npm test             # vitest, ~100 tests
 npm run typecheck    # tsc --noEmit
 npm run dev          # Vite dev server; docs at /preview/index.html
+npm run build:site   # Assembles _site/ — what any static host publishes
 ```
 
 `npm run build` runs `build:tokens`, `build:css`, then `build:js`. The token step
@@ -59,6 +60,10 @@ preview/             The documentation site (plain HTML + the shell in _shell.js
 tests/               Contract tests that compile the CSS and assert on it
 docs/adr/            Architecture decision records
 CONTEXT.md           Glossary. The vocabulary is enforced; read it before naming things.
+llms.txt             For an agent building WITH Pugna, not on it: the rules that
+                     decide how classes combine. Hand-written, and its class
+                     names are asserted against the stylesheet.
+llms-full.txt        Every component and its markup, generated from the docs.
 ```
 
 ---
@@ -333,7 +338,9 @@ Drawer and accordion have none. That is the goal, not a shortcut.
       where its source should be.
 - [ ] Snippets are written, not pasted from the demo: minimum markup, plus the
       parts that are easy to get wrong.
-- [ ] `node scripts/build-docs-index.mjs` so search finds it.
+- [ ] `node scripts/build-docs-index.mjs` so search finds it. `npm run build`
+      does this and regenerates `llms-full.txt` from the same pages, so the
+      agent-facing reference cannot drift from the documentation.
 
 ### 6. Before calling it done
 

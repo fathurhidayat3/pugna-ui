@@ -69,6 +69,11 @@ async function main() {
   // means it cannot drift from the pages it describes.
   console.log("\n> docs index");
   runNode("scripts/build-docs-index.mjs", "build:docs-index");
+
+  // Derived from the same pages, and stale the moment they change, so it is
+  // generated here rather than remembered.
+  console.log("\n> llm reference");
+  runNode("scripts/build-llms.mjs", "build:llms");
 }
 
 main()

@@ -1,0 +1,1291 @@
+# Pugna UI — complete class reference
+
+Generated from the documentation site. Every snippet below is the markup
+the documentation itself ships, so it is correct by construction.
+
+Read llms.txt first: it holds the composition rules that decide which of
+these classes combine, which this file does not repeat.
+
+## Button
+
+Docs: actions.html#button
+
+### Variants
+
+```html
+<button class="pg-btn">Solid</button>
+<button class="pg-btn pg-btn--subtle">Subtle</button>
+<button class="pg-btn pg-btn--outline">Outline</button>
+<button class="pg-btn pg-btn--ghost">Ghost</button>
+```
+
+### Intents
+
+```html
+<button class="pg-btn pg-btn--primary">Primary</button>
+<button class="pg-btn pg-btn--success">Success</button>
+<button class="pg-btn pg-btn--danger">Danger</button>
+<button class="pg-btn pg-btn--neutral">Neutral</button>
+```
+
+### Variant × intent
+
+```html
+<!-- The intent assigns the colours; the variant decides which to paint with. -->
+<button class="pg-btn pg-btn--danger">Solid</button>
+<button class="pg-btn pg-btn--subtle pg-btn--danger">Subtle</button>
+<button class="pg-btn pg-btn--outline pg-btn--danger">Outline</button>
+<button class="pg-btn pg-btn--ghost pg-btn--danger">Ghost</button>
+```
+
+### Sizes
+
+```html
+<button class="pg-btn pg-btn--sm">Small</button>
+<button class="pg-btn">Medium</button>
+<button class="pg-btn pg-btn--lg">Large</button>
+```
+
+### States
+
+```html
+<!-- The real attribute, so the button is actually unavailable. -->
+<button class="pg-btn" disabled>Disabled</button>
+
+<!-- Keeps its width and blocks clicks while busy. -->
+<button class="pg-btn" data-pg-loading>Loading</button>
+
+<!-- Stays focusable, so a keyboard user can reach it and learn why. -->
+<button class="pg-btn" aria-disabled="true">Submit</button>
+```
+
+### Icons
+
+```html
+<!-- Icons are slots: pass any SVG. Pugna bundles no icon set. -->
+<button class="pg-btn">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M12 5v14M5 12h14"/>
+  </svg>
+  New invoice
+</button>
+
+<!-- Icon-only needs its own name; there is no text to fall back on. -->
+<button class="pg-btn pg-btn--icon" aria-label="Settings">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="3"/>
+    <path d="M12 3v2m0 14v2M3 12h2m14 0h2"/>
+  </svg>
+</button>
+```
+
+### Groups
+
+```html
+<!-- aria-pressed marks the active choice; a class alone is invisible
+     to assistive technology. -->
+<div class="pg-btn-group">
+  <button class="pg-btn pg-btn--outline pg-btn--neutral" aria-pressed="true">Day</button>
+  <button class="pg-btn pg-btn--outline pg-btn--neutral">Week</button>
+  <button class="pg-btn pg-btn--outline pg-btn--neutral">Month</button>
+</div>
+```
+
+## Menu
+
+A dropdown of actions.
+
+Docs: actions.html#menu
+
+```html
+<button class="pg-btn" data-pg-menu="#actions">Actions</button>
+
+<div class="pg-menu" id="actions" role="menu">
+  <button class="pg-menu__item" role="menuitem" data-pg-value="rename">Rename</button>
+  <hr class="pg-menu__separator">
+  <button class="pg-menu__item" role="menuitem" data-pg-intent="danger">Delete</button>
+</div>
+```
+
+### Reacting to a selection
+
+```html
+menu.addEventListener("pg:menu:select", (event) => {
+  console.log(event.detail.value);
+});
+```
+
+## Floating action button
+
+One persistent action, pinned to the viewport instead of placed in the flow of the page — most often the trigger for a chat panel.
+
+Docs: actions.html#fab
+
+```html
+<!-- Icon only, so it needs a name. A tooltip supplements a name; it is not one. -->
+<button class="pg-btn pg-btn--primary pg-fab" type="button" aria-label="Open chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/>
+  </svg>
+</button>
+```
+
+### Extended
+
+```html
+<button class="pg-btn pg-btn--primary pg-fab pg-fab--extended" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/>
+  </svg>
+  Chat with us
+</button>
+```
+
+### Placement and size
+
+```html
+<button class="pg-btn pg-btn--accent pg-fab pg-fab--start pg-fab--sm"
+        type="button" aria-label="Add">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" aria-hidden="true">
+    <path d="M12 5v14M5 12h14"/>
+  </svg>
+</button>
+```
+
+```html
+/* Lifted clear of a bottom bar or a consent strip. Set it on any ancestor:
+   whatever is doing the lifting does not have to know the button exists. */
+body:has(.bottom-bar) {
+  --pg-fab-inset: 5rem;
+}
+```
+
+### Opening a panel
+
+```html
+<button class="pg-btn pg-btn--primary pg-fab pg-fab--extended"
+        popovertarget="chat" type="button">Chat with us</button>
+
+<div class="chat-panel" id="chat" popover>
+  <div class="pg-card pg-card--raised">
+    <div class="pg-card__header">
+      <h2 class="pg-card__title">Support</h2>
+      <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+              type="button" popovertarget="chat" popovertargetaction="hide"
+              aria-label="Close chat">&times;</button>
+    </div>
+    <div class="pg-card__body">We usually reply within a few minutes.</div>
+  </div>
+</div>
+```
+
+```html
+.chat-panel:popover-open {
+  /* Every UA default, answered. Miss one and it shows. */
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+
+  /* Clear of the button, and never wider than a phone. */
+  inset-block-end: calc(var(--pg-control-height-xl) + var(--pg-space-8));
+  inset-inline-end: var(--pg-space-5);
+  inline-size: min(20rem, 100% - var(--pg-space-8));
+}
+```
+
+
+## Themes
+
+A theme decides which hues the system uses.
+
+Docs: colour.html#themes
+
+```html
+<html data-pg-theme="candy" data-pg-scheme="dark">
+```
+
+## Ramps
+
+Each theme produces eleven steps from one hue, with a shared lightness and chroma curve.
+
+Docs: colour.html#ramps
+
+### Status
+
+```html
+/* Components never read a ramp step directly. Use the semantic tier: */
+.thing {
+  background: var(--pg-primary-solid-bg);
+  color: var(--pg-primary-solid-text);
+  border: 1px solid var(--pg-primary-border);
+}
+
+/* Switching theme or scheme is an attribute, not a stylesheet swap. */
+<html data-pg-theme="candy" data-pg-scheme="dark">
+```
+
+## Semantic tokens
+
+Component styles never read a ramp step.
+
+Docs: colour.html#semantic
+
+```html
+/* What a component is allowed to use */
+background: var(--pg-surface-default);
+color: var(--pg-text-muted);
+border-color: var(--pg-border-strong);
+
+/* What it is not */
+background: var(--pg-primary-500);
+color: #434738;
+```
+
+## Contrast is enforced, not hoped for
+
+The token generator verifies every pairing the stylesheet ships — solid fills, subtle fills, link text, interactive borders, focus rings — in both schemes across all five themes, and fails the build if one drops below its WCAG target.
+
+Docs: colour.html#contrast
+
+```html
+# The generator verifies every shipped pairing and fails the build
+# if one drops below its WCAG target in any theme.
+npm run build:tokens
+```
+
+
+## Table
+
+A real <table>, wrapped so it can scroll sideways on narrow screens rather than squashing columns into unreadable slivers.
+
+Docs: data.html#table
+
+```html
+<div class="pg-table-wrap">
+  <table class="pg-table pg-table--hoverable">
+    <thead>
+      <tr><th>Invoice</th><th data-pg-numeric>Amount</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>INV-2026-101</td><td data-pg-numeric>3.450.000</td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+### Variants
+
+```html
+<div class="pg-table-wrap">
+  <table class="pg-table pg-table--striped pg-table--compact pg-table--bordered">
+    <thead>
+      <tr><th>Region</th><th data-pg-numeric>Q1</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Jakarta</td><td data-pg-numeric>1.204</td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+### Empty state
+
+```html
+<!-- colspan must span every column, or the message sits under the
+     first one and the table looks broken rather than empty. -->
+<tr>
+  <td class="pg-table__empty" colspan="3">No invoices match these filters.</td>
+</tr>
+
+<!-- For a table that is empty because nothing exists yet, rather than
+     because a filter excluded everything, use the fuller empty state
+     and offer the action that creates the first record. -->
+<tr>
+  <td colspan="3">
+    <div class="pg-empty pg-empty--compact">
+      <h3 class="pg-empty__title">No invoices yet</h3>
+      <p class="pg-empty__message">Invoices you create will appear here.</p>
+      <div class="pg-empty__actions">
+        <button class="pg-btn">Create invoice</button>
+      </div>
+    </div>
+  </td>
+</tr>
+```
+
+## List
+
+For records that are not tabular — notifications, search results, settings rows.
+
+Docs: data.html#list
+
+```html
+<ul class="pg-list">
+  <li class="pg-list__item">
+    <div class="pg-list__content">
+      <p class="pg-list__title">Invoice paid</p>
+      <p class="pg-list__meta">Aksara Studio &middot; 2 hours ago</p>
+    </div>
+    <div class="pg-list__actions">
+      <span class="pg-badge pg-badge--success">Paid</span>
+    </div>
+  </li>
+</ul>
+```
+
+## Badge
+
+A compact status or count.
+
+Docs: data.html#badge
+
+```html
+<span class="pg-badge">Neutral</span>
+<span class="pg-badge pg-badge--success">Paid</span>
+<span class="pg-badge pg-badge--warning">Pending</span>
+
+<!-- Variants combine with intents, as everywhere else. -->
+<span class="pg-badge pg-badge--solid pg-badge--danger">Overdue</span>
+<span class="pg-badge pg-badge--outline pg-badge--info">Draft</span>
+<span class="pg-badge pg-badge--pill">Pill</span>
+```
+
+```html
+<span class="pg-badge">Draft</span>
+<span class="pg-badge pg-badge--success">Paid</span>
+<span class="pg-badge pg-badge--danger pg-badge--solid">Overdue</span>
+<span class="pg-badge pg-badge--info pg-badge--outline">Beta</span>
+
+<!-- With a status dot; the label carries the meaning, not the colour -->
+<span class="pg-badge pg-badge--success">
+  <span class="pg-badge__dot"></span>Online
+</span>
+```
+
+## Tabs
+
+Implements the authoring practices' keyboard model:
+
+Docs: data.html#tabs
+
+```html
+<div class="pg-tabs">
+  <div class="pg-tabs__list" role="tablist" aria-label="Invoice details">
+    <button class="pg-tabs__tab" role="tab" id="tab-1"
+            aria-controls="panel-1" aria-selected="true">Summary</button>
+  </div>
+  <div class="pg-tabs__panel" role="tabpanel" id="panel-1"
+       aria-labelledby="tab-1" tabindex="0">
+    <p>Issued 4 August 2026, due in 30 days.</p>
+  </div>
+</div>
+```
+
+### Pills
+
+```html
+<!-- A segmented control rather than an underline. The markup and the
+     keyboard model are identical; only the class differs. -->
+<div class="pg-tabs pg-tabs--pills">
+  <div class="pg-tabs__list" role="tablist" aria-label="Range">
+    <button class="pg-tabs__tab" role="tab" id="tab-day"
+            aria-controls="panel-day" aria-selected="true">Day</button>
+    <button class="pg-tabs__tab" role="tab" id="tab-week"
+            aria-controls="panel-week">Week</button>
+  </div>
+  <div class="pg-tabs__panel" role="tabpanel" id="panel-day"
+       aria-labelledby="tab-day" tabindex="0">
+    <p>Today's figures.</p>
+  </div>
+  <div class="pg-tabs__panel" role="tabpanel" id="panel-week"
+       aria-labelledby="tab-week" tabindex="0" hidden>
+    <p>This week's figures.</p>
+  </div>
+</div>
+```
+
+## Accordion
+
+Native <details> and <summary>.
+
+Docs: data.html#accordion
+
+```html
+<div class="pg-accordion">
+  <!-- A shared name makes the group exclusive. Both are native. -->
+  <details class="pg-accordion__item" name="faq">
+    <summary class="pg-accordion__trigger">
+      Does this need JavaScript?
+      <svg class="pg-accordion__chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </summary>
+    <div class="pg-accordion__panel">No — it is a native details element.</div>
+  </details>
+</div>
+```
+
+## Pagination
+
+Links whenever each page has its own URL — that is what makes a page shareable, bookmarkable, and openable in a new tab.
+
+Docs: data.html#pagination
+
+```html
+<nav class="pg-pagination" aria-label="Pagination">
+  <a class="pg-pagination__item" href="?page=3" rel="prev" aria-label="Previous page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg>
+  </a>
+  <a class="pg-pagination__item" href="?page=1" data-pg-page>1</a>
+  <span class="pg-pagination__gap" aria-hidden="true">…</span>
+  <a class="pg-pagination__item" href="?page=4" aria-current="page">4</a>
+</nav>
+```
+
+### First and last page
+
+```html
+<!-- aria-disabled rather than removing the link: the control keeps its
+     place, so the row does not shift under the reader. -->
+<a class="pg-pagination__item" aria-disabled="true" aria-label="Previous page">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg>
+</a>
+```
+
+## Avatar
+
+An avatar almost always sits beside a name that is already on screen.
+
+Docs: data.html#avatar
+
+```html
+<span class="pg-avatar"><img src="/me.jpg" alt=""></span>
+<span class="pg-avatar pg-avatar--lg" aria-hidden="true">FH</span>
+```
+
+### Presence
+
+```html
+<!-- The dot is colour only, so it needs a text equivalent beside it. -->
+<span class="pg-avatar-wrap">
+  <span class="pg-avatar">ON</span>
+  <span class="pg-avatar__status" data-pg-status="online" title="Online"></span>
+</span>
+```
+
+### Group
+
+```html
+<div class="pg-avatar-group">
+  <span class="pg-avatar pg-avatar--sm">FH</span>
+  <span class="pg-avatar pg-avatar--sm pg-avatar--accent">AK</span>
+  <span class="pg-avatar pg-avatar--sm pg-avatar--count">+7</span>
+</div>
+```
+
+## Code block
+
+A listing of source, shown rather than executed.
+
+Docs: data.html#code
+
+```html
+<!-- tabindex makes the listing reachable by keyboard once it scrolls. -->
+<div class="pg-code">
+  <pre class="pg-code__pre" tabindex="0"><code>npm install pugna</code></pre>
+</div>
+```
+
+### With a header
+
+```html
+<figure class="pg-code">
+  <figcaption class="pg-code__header">
+    <span class="pg-code__label">vite.config.ts</span>
+    <div class="pg-code__actions">
+      <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+              type="button" aria-label="Copy code">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="11" height="11" rx="2"/>
+          <path d="M5 15V5a2 2 0 0 1 2-2h8"/>
+        </svg>
+      </button>
+    </div>
+  </figcaption>
+  <pre class="pg-code__pre" tabindex="0"><code>export default { publicDir: false }</code></pre>
+</figure>
+```
+
+### Syntax slots
+
+```html
+<span class="pg-code__token" data-pg-token="keyword">const</span>
+<span class="pg-code__token" data-pg-token="string">"#confirm"</span>
+<span class="pg-code__token" data-pg-token="number">120</span>
+<span class="pg-code__token" data-pg-token="comment">// …</span>
+```
+
+### Wrapping and long listings
+
+```html
+<div class="pg-code pg-code--wrap">…</div>
+
+<!-- Capped at 24rem, then scrolls. -->
+<div class="pg-code pg-code--scroll">…</div>
+
+<!-- Or set the cap yourself. -->
+<div class="pg-code" style="--pg-code-max-block-size: 12rem">…</div>
+```
+
+### Inline code
+
+```html
+<p>Call <code class="pg-code-inline">Modal.attach()</code> once the dialog is in the document.</p>
+```
+
+
+## Alert
+
+An inline message about the state of something on the page.
+
+Docs: feedback.html#alert
+
+```html
+<div class="pg-alert pg-alert--danger" role="alert">
+  <svg class="pg-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5m0 3v.5"/>
+  </svg>
+  <div class="pg-alert__content">
+    <p class="pg-alert__title">Payment failed</p>
+    <p class="pg-alert__message">The card ending 4419 was declined.</p>
+  </div>
+</div>
+```
+
+## Toast
+
+Transient notifications stacked in a corner.
+
+Docs: feedback.html#toast
+
+```html
+import { Toaster } from "pugna-ui";
+
+const toaster = Toaster.attach(document.getElementById("toasts"), {
+  duration: 4000,
+  limit: 4,
+});
+
+toaster.show(myToastElement);
+toaster.show(myToastElement, { duration: 0 }); // stays until dismissed
+```
+
+## Tooltip
+
+Shown on hover and on keyboard focus.
+
+Docs: feedback.html#tooltip
+
+```html
+<button class="pg-btn pg-btn--icon" aria-label="Delete" data-pg-tooltip="#tip">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/>
+  </svg>
+</button>
+<div class="pg-tooltip" id="tip" role="tooltip">Delete this invoice</div>
+```
+
+## Progress
+
+The native <progress>:
+
+Docs: feedback.html#progress
+
+```html
+<progress class="pg-progress" value="70" max="100"></progress>
+<progress class="pg-progress"></progress>  <!-- indeterminate -->
+```
+
+### Indeterminate
+
+```html
+<!-- No value attribute: the element is indeterminate natively. -->
+<progress class="pg-progress" aria-label="Working"></progress>
+```
+
+## Skeleton
+
+A placeholder for content that has not arrived.
+
+Docs: feedback.html#skeleton
+
+```html
+<div class="pg-skeleton-group" aria-hidden="true">
+  <span class="pg-skeleton pg-skeleton--heading"></span>
+  <span class="pg-skeleton pg-skeleton--text"></span>
+</div>
+<p class="pg-visually-hidden" role="status">Loading invoices…</p>
+```
+
+## Empty state
+
+Three different situations share this shape and need different words.
+
+Docs: feedback.html#empty
+
+### No results for “overdue”
+
+```html
+<div class="pg-empty">
+  <svg class="pg-empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="1.5" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>
+  </svg>
+  <h3 class="pg-empty__title">No invoices yet</h3>
+  <p class="pg-empty__message">Invoices you create will appear here.</p>
+  <div class="pg-empty__actions">
+    <button class="pg-btn">Create invoice</button>
+  </div>
+</div>
+```
+
+
+## Field
+
+The wrapper that gives a control its label, help text, error, and any addons.
+
+Docs: forms.html#field
+
+```html
+<div class="pg-field">
+  <label class="pg-field__label" for="email">Email</label>
+  <div class="pg-field__control">
+    <input class="pg-input" id="email" type="email" aria-describedby="email-help">
+  </div>
+  <p class="pg-field__help" id="email-help">We only use this for sign-in.</p>
+</div>
+```
+
+### Password toggle
+
+```html
+<div class="pg-field">
+  <label class="pg-field__label" for="pw">Password</label>
+  <div class="pg-field__control">
+    <input class="pg-input" id="pw" type="password">
+    <span class="pg-field__affix" data-pg-affix="end">
+      <button type="button" class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+              aria-controls="pw" data-pg-password-toggle></button>
+    </span>
+  </div>
+</div>
+```
+
+## Text inputs
+
+Swapping <select> for a scripted listbox costs tens of kilobytes to rebuild what the platform already has.
+
+Docs: forms.html#inputs
+
+```html
+<div class="pg-field">
+  <label class="pg-field__label" for="email">Email address</label>
+  <div class="pg-field__control">
+    <input class="pg-input" id="email" type="email" aria-describedby="email-help">
+  </div>
+  <p class="pg-field__help" id="email-help">We only use this for sign-in.</p>
+</div>
+
+<!-- Sizes: --sm and --lg on the control itself -->
+<input class="pg-input pg-input--sm">
+<select class="pg-select"><option>Owner</option></select>
+<textarea class="pg-textarea" rows="3"></textarea>
+```
+
+## Choice controls
+
+Checkbox, radio, and switch all style the real <input> with appearance:
+
+Docs: forms.html#choice
+
+### Checkbox
+
+```html
+<div class="pg-choice">
+  <input class="pg-checkbox" type="checkbox" id="terms">
+  <label for="terms">Email notifications
+    <span class="pg-choice__description">Sent when someone mentions you.</span>
+  </label>
+</div>
+
+<!-- Indeterminate is a property, not an attribute; set it in script. -->
+<script>el.indeterminate = true;</script>
+```
+
+### Radio
+
+```html
+<!-- A radio group needs a fieldset and legend: the legend is the
+     question, and each label is only an answer to it. -->
+<fieldset class="pg-fieldset">
+  <legend class="pg-fieldset__legend">Billing period</legend>
+  <div class="pg-choice-group pg-choice-group--inline">
+    <div class="pg-choice">
+      <input class="pg-radio" type="radio" name="billing" id="monthly" checked>
+      <label for="monthly">Monthly</label>
+    </div>
+  </div>
+</fieldset>
+```
+
+### Switch
+
+```html
+<!-- A switch is a checkbox that applies immediately. Use a checkbox
+     when the change only takes effect on submit. -->
+<div class="pg-choice">
+  <input class="pg-switch" type="checkbox" id="public">
+  <label for="public">Public profile</label>
+</div>
+```
+
+### With a description
+
+```html
+<div class="pg-choice">
+  <input class="pg-checkbox" type="checkbox" id="notify" checked>
+  <label for="notify">Email notifications
+    <span class="pg-choice__description">Sent when someone mentions you.</span>
+  </label>
+</div>
+```
+
+
+## The whole contract
+
+Three rules cover every integration.
+
+Docs: frameworks.html#rules
+
+## Plain HTML
+
+With no build step, one call wires every component on the page.
+
+Docs: frameworks.html#plain
+
+```html
+<link rel="stylesheet" href="/node_modules/pugna-ui/dist/pugna.css">
+
+<button class="pg-btn" data-pg-modal="#confirm">Delete</button>
+<dialog class="pg-modal" id="confirm" aria-labelledby="confirm-title">
+  <div class="pg-modal__header">
+    <h2 class="pg-modal__title" id="confirm-title">Delete project</h2>
+  </div>
+  <div class="pg-modal__body"><p>This cannot be undone.</p></div>
+  <div class="pg-modal__footer">
+    <button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal">Cancel</button>
+    <button class="pg-btn pg-btn--danger">Delete</button>
+  </div>
+</dialog>
+
+<script type="module">
+  import { autoInit } from "/node_modules/pugna-ui/dist/pugna.js";
+  autoInit();
+</script>
+```
+
+## React
+
+Attach in useEffect and return the detach.
+
+Docs: frameworks.html#react
+
+```html
+import { useEffect, useRef } from "react";
+import { Modal } from "pugna-ui";
+import "pugna-ui/css";
+
+export function ConfirmDialog({ open, onClose, children }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const modal = Modal.attach(ref.current);
+    return () => modal.detach();
+  }, []);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    const onCloseEvent = () => onClose();
+    dialog.addEventListener("pg:modal:close", onCloseEvent);
+    return () => dialog.removeEventListener("pg:modal:close", onCloseEvent);
+  }, [onClose]);
+
+  useEffect(() => {
+    // Drive it from props by calling the behavior, not by re-rendering it.
+    const dialog = ref.current;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  return (
+    <dialog className="pg-modal" ref={ref}>
+      <div className="pg-modal__body">{children}</div>
+    </dialog>
+  );
+}
+```
+
+## Vue
+
+Attach in onMounted, detach in onBeforeUnmount.
+
+Docs: frameworks.html#vue
+
+```html
+<script setup>
+import { ref, onMounted, onBeforeUnmount } from "vue";
+import { Tabs } from "pugna-ui";
+import "pugna-ui/css";
+
+const el = ref(null);
+let tabs;
+
+onMounted(() => { tabs = Tabs.attach(el.value); });
+onBeforeUnmount(() => tabs?.detach());
+</script>
+
+<template>
+  <div class="pg-tabs" ref="el">
+    <div class="pg-tabs__list" role="tablist" aria-label="Invoice details">
+      <button class="pg-tabs__tab" role="tab" id="tab-1"
+              aria-controls="panel-1" aria-selected="true">Summary</button>
+    </div>
+    <div class="pg-tabs__panel" role="tabpanel" id="panel-1"
+         aria-labelledby="tab-1" tabindex="0">
+      <p>Issued 4 August 2026.</p>
+    </div>
+  </div>
+</template>
+```
+
+## Svelte
+
+An action is the natural fit:
+
+Docs: frameworks.html#svelte
+
+```html
+<script>
+  import { Menu } from "pugna-ui";
+  import "pugna-ui/css";
+
+  function menu(node, target) {
+    const behavior = Menu.attach(node, document.querySelector(target));
+    return { destroy: () => behavior.detach() };
+  }
+</script>
+
+<button class="pg-btn" use:menu={"#actions"}>Actions</button>
+<div class="pg-menu" id="actions" role="menu">
+  <button class="pg-menu__item" role="menuitem" data-pg-value="rename">Rename</button>
+  <button class="pg-menu__item" role="menuitem" data-pg-intent="danger">Delete</button>
+</div>
+```
+
+## Server rendering
+
+The stylesheet needs no JavaScript, so server-rendered markup is styled at first paint — no flash, no hydration step, no layout shift.
+
+Docs: frameworks.html#ssr
+
+```html
+// Safe on the server: no DOM access happens until you call attach.
+import { Modal } from "pugna-ui";
+```
+
+```html
+Pugna: Modal.attach needs a DOM. Call it from a client-side lifecycle
+(useEffect, onMounted, onMount) rather than during server rendering.
+```
+
+```html
+<html data-pg-theme="candy" data-pg-scheme="dark">
+```
+
+## Events
+
+Behaviors report through CustomEvents on the element, which bubble.
+
+Docs: frameworks.html#events
+
+```html
+dialog.addEventListener("pg:modal:request-close", (event) => {
+  if (event.detail.reason !== "dismiss" && formIsDirty) {
+    event.preventDefault();
+  }
+});
+```
+
+
+## Install
+
+The stylesheet is the whole design system.
+
+Docs: index.html#install
+
+```html
+npm install pugna-ui
+```
+
+```html
+import "pugna-ui/css";
+import { autoInit } from "pugna-ui";
+
+// Plain HTML, no build step: wire everything on the page.
+autoInit();
+```
+
+```html
+import { Modal } from "pugna-ui";
+
+const modal = Modal.attach(dialogElement);
+// later
+modal.detach();
+```
+
+## How it is put together
+
+Docs: index.html#principles
+
+## Browser support
+
+Pugna targets browsers from 2024 onward.
+
+Docs: index.html#browsers
+
+
+## App shell
+
+The sidebar has two modes, and the stylesheet decides which is active.
+
+Docs: layout.html#app-shell
+
+```html
+<div class="pg-app">
+  <div class="pg-app__scrim" aria-hidden="true"></div>
+
+  <aside class="pg-app__sidebar">
+    <div class="pg-app__sidebar-header">
+      <a class="pg-app__brand" href="/">Pugna Admin</a>
+      <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+              data-pg-sidebar-toggle aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <div class="pg-app__sidebar-body">
+      <nav class="pg-nav" aria-label="Main">
+        <ul class="pg-nav__list">
+          <li><a class="pg-nav__item" href="/" aria-current="page">
+            <!-- The rail is icon-only, so every item needs an icon. -->
+            <svg class="pg-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2"><path d="M3 12 12 4l9 8"/><path d="M5 10v10h14V10"/></svg>
+            <span class="pg-nav__label">Dashboard</span>
+          </a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="pg-app__main">
+    <header class="pg-app__header">
+      <h1 class="pg-app__title">Invoices</h1>
+    </header>
+    <main class="pg-app__content" id="content" tabindex="-1">
+      <p>Your page goes here.</p>
+    </main>
+    <footer class="pg-app__footer">
+      <p>&copy; 2026 Pugna Admin</p>
+    </footer>
+  </div>
+</div>
+```
+
+### Navigation
+
+```html
+<nav class="pg-nav" aria-label="Main">
+  <p class="pg-nav__section-label" id="nav-main">Main</p>
+  <ul class="pg-nav__list" aria-labelledby="nav-main">
+    <li><a class="pg-nav__item" href="/" aria-current="page">
+      <span class="pg-nav__label">Dashboard</span>
+    </a></li>
+  </ul>
+</nav>
+```
+
+### Sidebar without a rail
+
+```html
+<!-- Opting out of the rail, so text items may go without an icon. -->
+<div class="pg-app pg-app--no-rail">
+  <aside class="pg-app__sidebar">
+    <div class="pg-app__sidebar-body">
+      <nav class="pg-nav" aria-label="Main">
+        <ul class="pg-nav__list">
+          <li><a class="pg-nav__item" href="/invoices">
+            <span class="pg-nav__label">Invoices</span>
+          </a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+</div>
+```
+
+## Card
+
+The Surface primitive:
+
+Docs: layout.html#card
+
+### Inverse
+
+```html
+<div class="pg-card">
+  <div class="pg-card__header">
+    <h3 class="pg-card__title">Revenue
+      <span class="pg-card__subtitle">Last 30 days</span>
+    </h3>
+    <div class="pg-card__actions">
+      <button class="pg-btn pg-btn--sm pg-btn--ghost pg-btn--neutral">Export</button>
+    </div>
+  </div>
+  <div class="pg-card__body">
+    <p>Rp 48,2 jt</p>
+  </div>
+  <div class="pg-card__footer pg-card__footer--actions">
+    <button class="pg-btn pg-btn--sm">View report</button>
+  </div>
+</div>
+```
+
+## Breadcrumb
+
+An ordered list inside a labelled <nav> — the order is meaningful, so <ol> is the right element.
+
+Docs: layout.html#breadcrumb
+
+```html
+<nav class="pg-breadcrumb" aria-label="Breadcrumb">
+  <ol class="pg-breadcrumb__list">
+    <li class="pg-breadcrumb__item"><a href="/">Home</a></li>
+    <li class="pg-breadcrumb__item"><a href="/invoices">Invoices</a></li>
+    <li class="pg-breadcrumb__item"><span aria-current="page">INV-2026-104</span></li>
+  </ol>
+</nav>
+```
+
+
+## Modal
+
+Docs: overlays.html#modal
+
+```html
+<button class="pg-btn" data-pg-modal="#confirm">Delete</button>
+
+<dialog class="pg-modal" id="confirm" aria-labelledby="confirm-title">
+  <div class="pg-modal__header">
+    <h2 class="pg-modal__title" id="confirm-title">Delete project</h2>
+  </div>
+  <div class="pg-modal__body">
+    <p>This removes the project and all of its data. It cannot be undone.</p>
+  </div>
+  <div class="pg-modal__footer">
+    <button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal">Cancel</button>
+    <button class="pg-btn pg-btn--danger">Delete</button>
+  </div>
+</dialog>
+```
+
+### Refusing to close
+
+```html
+modal.element.addEventListener("pg:modal:request-close", (event) => {
+  if (event.detail.reason !== "dismiss" && formIsDirty) {
+    event.preventDefault();
+  }
+});
+```
+
+### Sizes
+
+```html
+<!-- Only the size class differs; the contents are the same in each. -->
+<dialog class="pg-modal pg-modal--sm"><div class="pg-modal__body">24rem</div></dialog>
+<dialog class="pg-modal"><div class="pg-modal__body">32rem, the default</div></dialog>
+<dialog class="pg-modal pg-modal--lg"><div class="pg-modal__body">44rem</div></dialog>
+<dialog class="pg-modal pg-modal--full"><div class="pg-modal__body">Fills the viewport</div></dialog>
+```
+
+## Drawer
+
+A panel entering from an edge.
+
+Docs: overlays.html#drawer
+
+```html
+<!-- Both classes: the drawer's rules are overrides of the modal's. -->
+<dialog class="pg-modal pg-drawer pg-drawer--end" aria-labelledby="filters-title">
+  <div class="pg-modal__header">
+    <h2 class="pg-modal__title" id="filters-title">Filters</h2>
+  </div>
+  <div class="pg-modal__body"><p>Panel content.</p></div>
+  <div class="pg-modal__footer">
+    <button class="pg-btn" data-pg-dismiss="modal">Done</button>
+  </div>
+</dialog>
+```
+
+
+## Tokens on their own
+
+If you want Pugna's colour system, spacing and type scale without any component styles:
+
+Docs: tokens.html#import
+
+```html
+import "pugna-ui/tokens.css";
+```
+
+## Space
+
+A 4px grid, expressed in rem so it respects the reader's font settings.
+
+Docs: tokens.html#space
+
+```html
+.thing {
+  padding: var(--pg-space-4);        /* 1rem  */
+  gap: var(--pg-space-2);            /* 0.5rem */
+  margin-block-end: var(--pg-space-6); /* 1.5rem */
+}
+```
+
+## Type
+
+Sizes are pixel-clean rather than a strict geometric ratio.
+
+Docs: tokens.html#type
+
+### Typeface
+
+```html
+<!-- quickest way to get it; these pages self-host the same file instead -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
+```
+
+```html
+:root {
+  --pg-font-sans: "Your Face", ui-sans-serif, system-ui, sans-serif;
+}
+```
+
+```html
+.invoice-title {
+  font-family: var(--pg-font-sans);
+  font-size: var(--pg-text-2xl);        /* 1.5rem   */
+  font-weight: var(--pg-weight-bold);   /* 700      */
+  line-height: var(--pg-leading-tight);
+  letter-spacing: var(--pg-tracking-tight);
+}
+
+.invoice-meta {
+  font-size: var(--pg-text-sm);         /* 0.875rem */
+  line-height: var(--pg-leading-normal);
+  color: var(--pg-text-muted);
+}
+```
+
+### Weights
+
+```html
+.thing {
+  font-size: var(--pg-text-sm);
+  font-weight: var(--pg-weight-semibold);
+  line-height: var(--pg-leading-snug);
+  letter-spacing: var(--pg-tracking-wide);
+}
+```
+
+## Radius
+
+A deliberate scale rather than ad-hoc values, sitting slightly soft overall — rounded corners carry the friendly character the design is built on.
+
+Docs: tokens.html#radius
+
+```html
+.thing  { border-radius: var(--pg-radius-md); }
+.pill   { border-radius: var(--pg-radius-full); }
+```
+
+## Elevation
+
+Layered shadows tinted with the theme's own neutral rather than pure black.
+
+Docs: tokens.html#elevation
+
+```html
+.card    { box-shadow: var(--pg-shadow-sm); }
+.popover { box-shadow: var(--pg-shadow-lg); }
+```
+
+## Motion
+
+Four durations and four easings.
+
+Docs: tokens.html#motion
+
+```html
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pg-duration-fast: 0ms;
+    --pg-duration-base: 0ms;
+    --pg-duration-slow: 0ms;
+    --pg-duration-slower: 0ms;
+  }
+}
+```
+
+## Density
+
+A scalar applied to control heights, control padding, and row padding — never to colour, radius, or type, so a compact region still looks like Pugna.
+
+Docs: tokens.html#density
+
+```html
+<!-- Every control in the subtree scales; nothing else changes. -->
+<div style="--pg-density: 0.75">
+  <button class="pg-btn">Save</button>
+  <input class="pg-input" aria-label="Search" placeholder="Search">
+</div>
+```
+
+
+## Patterns
+
+Whole screens composed from the components above — copy and rename them
+rather than importing them. They are not part of the shipped API.
+
+- preview/app.html
+- preview/content-list.html
+- preview/shop.html
+- preview/sign-in.html
