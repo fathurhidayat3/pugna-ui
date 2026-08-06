@@ -28,13 +28,14 @@
   <link rel="stylesheet" href="./_font.css">
   <link rel="stylesheet" href="../dist/pugna.css">
   <link rel="stylesheet" href="./_pattern.css">
+  <link rel="stylesheet" href="./_preview.css">
 </head>
 <body class="pat-shop">
   <a class="pg-skip-link" href="#content">Skip to content</a>
 
   <header class="pat-shop__bar">
     <div class="pat-shop__inner pat-shop__barinner">
-      <a class="pat-shop__brand" href="#">
+      <a class="pat-shop__brand" href="../index.html">
         <span class="pat-auth__mark" aria-hidden="true"></span>
         Aksara
       </a>
@@ -138,9 +139,44 @@
 
   <footer class="pat-shop__foot">
     <div class="pat-shop__inner">
-      <p>Pugna &mdash; shop homepage reference pattern. <a href="index.html">Back to the documentation</a></p>
+      <p>Pugna &mdash; shop homepage reference pattern.</p>
     </div>
   </footer>
+
+  <!--
+    The chat trigger. A storefront is where a floating action button earns its
+    place: the one thing a browsing visitor might want at any point on a long
+    page, and the only control worth following them down it.
+  -->
+  <button class="pg-btn pg-btn--primary pg-fab pg-fab--extended"
+          type="button" popovertarget="chat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/></svg>
+    Chat with us
+  </button>
+
+  <div class="pat-chat" id="chat" popover>
+    <div class="pg-card pg-card--raised">
+      <div class="pg-card__header">
+        <h2 class="pg-card__title">Aksara support</h2>
+        <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+                type="button" popovertarget="chat" popovertargetaction="hide" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="pg-card__body">
+        <div class="pat-chat__log">
+          <p class="pat-chat__msg">Hello — we usually reply within a few minutes.</p>
+          <p class="pat-chat__msg pat-chat__msg--mine">Does the Tegal desk ship flat-packed?</p>
+        </div>
+        <div class="pg-field">
+          <label class="pg-field__label pg-visually-hidden" for="chat-message">Message</label>
+          <div class="pg-field__control">
+            <input class="pg-input pg-input--sm" id="chat-message" placeholder="Write a message">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <dialog class="pg-modal pg-drawer pg-drawer--end" id="cart" aria-labelledby="cart-title">
     <div class="pg-modal__header">
@@ -206,5 +242,6 @@
 
     autoInit();
   </script>
+  <script type="module" src="./_preview.js"></script>
 </body>
 </html>

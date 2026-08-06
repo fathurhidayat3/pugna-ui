@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="./_font.css">
   <link rel="stylesheet" href="../dist/pugna.css">
   <link rel="stylesheet" href="./_pattern.css">
+  <link rel="stylesheet" href="./_preview.css">
 </head>
 <body>
   <a class="pg-skip-link" href="#content">Skip to content</a>
@@ -31,7 +32,7 @@
 
     <aside class="pg-app__sidebar">
       <div class="pg-app__sidebar-header">
-        <a class="pg-app__brand" href="#">Pugna CMS</a>
+        <a class="pg-app__brand" href="../index.html">Pugna CMS</a>
         <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
                 data-pg-sidebar-toggle aria-label="Toggle navigation">
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -64,13 +65,6 @@
 
 
           <div class="pat-sidebar__bottom">
-            <div class="pat-sidebar__appearance">
-              <span data-pg-rail-hide>Dark mode</span>
-              <div class="pg-choice">
-                <input class="pg-switch" type="checkbox" id="scheme-toggle">
-                <label for="scheme-toggle"><span class="pg-visually-hidden">Dark mode</span></label>
-              </div>
-            </div>
           <p class="pg-nav__section-label" id="nav-admin">Admin</p>
           <ul class="pg-nav__list" aria-labelledby="nav-admin">
             <li>
@@ -99,17 +93,6 @@
         </button>
         <h1 class="pg-app__title">Articles</h1>
         <div class="pg-app__header-actions">
-          <a class="pg-btn pg-btn--sm pg-btn--ghost pg-btn--neutral pat-hide-sm" href="index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-            Back to docs
-          </a>
-          <select class="pg-select pg-select--sm" id="theme" aria-label="Theme" style="inline-size:auto">
-            <option value="default">Default</option>
-            <option value="comfort">Comfort</option>
-            <option value="candy">Candy</option>
-            <option value="sport">Sport</option>
-            <option value="mint">Mint</option>
-          </select>
           <button class="pg-btn pg-btn--sm" data-pg-modal="#new-article">New article</button>
           <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
                   data-pg-menu="#account-menu" aria-label="Account">
@@ -310,12 +293,6 @@
     import { autoInit, Toaster } from "../dist/pugna.js";
     autoInit();
 
-    const root = document.documentElement;
-    document.getElementById("theme").addEventListener("change", (e) =>
-      root.setAttribute("data-pg-theme", e.target.value));
-    document.getElementById("scheme-toggle").addEventListener("change", (e) =>
-      root.setAttribute("data-pg-scheme", e.target.checked ? "dark" : "light"));
-
     const articles = [
       ["Designing for density", "Sari Wibowo", "success", "Published", "2 hours ago"],
       ["What the cascade layer actually buys you", "Damar Prakoso", "warning", "In review", "yesterday"],
@@ -389,5 +366,6 @@
     document.getElementById("simulate-empty").addEventListener("click", () => setEmpty(true));
     document.getElementById("clear-filters").addEventListener("click", () => setEmpty(false));
   </script>
+  <script type="module" src="./_preview.js"></script>
 </body>
 </html>

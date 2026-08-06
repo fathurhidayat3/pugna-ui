@@ -1,0 +1,105 @@
+/**
+ * The preview harness — the documentation's controls, floating over a Pattern.
+ *
+ * A Pattern is meant to show what a real application built from Pugna looks
+ * like. Every control the *documentation* needs — a theme picker, a colour
+ * scheme toggle, a way back — is therefore a control the pattern must not
+ * contain. Putting them in the application's own header made the demo lie about
+ * itself: an admin product does not ship a five-theme dropdown beside its
+ * primary action, and the row did not even fit on a phone, which is why an
+ * earlier version hid the picker under 40rem rather than solve it.
+ *
+ * So the harness sits above the pattern instead of inside it, the way a theme
+ * marketplace frames a demo. It is documentation chrome and ships nothing.
+ *
+ * It deliberately does NOT load `_docs.css`: `tests/docs-snippets.test.ts`
+ * identifies a documentation page by exactly that stylesheet, and a Pattern
+ * pulled into that test would be asked for a copyable snippet beside every
+ * heading of a whole working screen.
+ *
+ * The bar runs the opposite Color Scheme to the page under it — see
+ * `_preview.js` — which is what keeps it legible on a light pattern and on a
+ * dark one without a single colour being hand-picked here.
+ */
+
+.pv {
+  position: fixed;
+  inset-block-end: calc(var(--pg-space-4) + env(safe-area-inset-bottom, 0px));
+  inset-inline: 0;
+  z-index: var(--pg-z-tooltip);
+
+  display: flex;
+  justify-content: center;
+
+  /* The strip spans the page so the bar can centre in it, so it must not
+     swallow clicks on the pattern behind. Each control takes them back. */
+  pointer-events: none;
+}
+
+.pv__bar,
+.pv__handle {
+  pointer-events: auto;
+}
+
+.pv__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pg-space-2);
+
+  inline-size: fit-content;
+  max-inline-size: calc(100% - var(--pg-space-6));
+  padding: var(--pg-space-2);
+
+  background: var(--pg-surface-default);
+  border: 1px solid var(--pg-border-subtle);
+  /* Fully round while it is one row; the radius token stops the corners going
+     circular when it wraps to two on a phone. */
+  border-radius: var(--pg-radius-xl);
+  box-shadow: var(--pg-shadow-xl);
+
+  font-family: var(--pg-font-sans);
+}
+
+/* A divider between "where am I" and "how does it look". */
+.pv__sep {
+  inline-size: 1px;
+  block-size: var(--pg-space-5);
+  background: var(--pg-border-subtle);
+}
+
+.pv__select {
+  inline-size: auto;
+}
+
+.pv__scheme {
+  padding-inline: var(--pg-space-2);
+}
+
+.pv__handle {
+  border-radius: var(--pg-radius-full);
+  box-shadow: var(--pg-shadow-lg);
+}
+
+/**
+ * Below the wrap point the words go and the icons stay.
+ *
+ * Two selects, a switch, a link and a dismiss do fit at 390px once the labels
+ * are gone — and the labels are the part a reader can infer from an accessible
+ * name, which every control here still has.
+ */
+@media (max-width: 30rem) {
+  .pv__label {
+    /* Same treatment as .pg-visually-hidden: removed from view, kept for
+       assistive technology. */
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -188,6 +188,10 @@
   gap: var(--pg-space-3);
   font-weight: var(--pg-weight-bold);
   letter-spacing: var(--pg-tracking-tight);
+  /* It is a link home, and a brand mark reading as a link would be the only
+     underlined thing on the screen. The focus ring still names it as one. */
+  color: inherit;
+  text-decoration: none;
 }
 
 .pat-auth__mark {
@@ -230,11 +234,9 @@
  * Second from the top gives account settings the weight of a primary
  * destination, which no real product does.
  *
- * The block is separated by a rule and shares the nav's own indentation, so
- * the scheme toggle reads as part of the sidebar rather than a control
- * dropped between two groups. Getting that wrong is what made an earlier
- * version look unfinished: a bare switch floating in the gap with none of the
- * padding its neighbours have.
+ * The block is separated by a rule and shares the nav's own indentation, so it
+ * reads as the last group in the sidebar rather than as something dropped into
+ * the gap below the others.
  * ------------------------------------------------------------------ */
 .pat-sidebar { display: flex; flex-direction: column; }
 
@@ -248,19 +250,6 @@
   padding-inline: var(--pg-space-2);
   padding-block-start: var(--pg-space-3);
   border-block-start: 1px solid var(--pg-border-subtle);
-}
-
-/* Matches the padding a .pg-nav__item uses, so the toggle lines up with the
-   labels above and below it instead of hanging in the margin. */
-.pat-sidebar__appearance {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--pg-space-3);
-  padding: var(--pg-space-2) var(--pg-space-3);
-  margin-block-end: var(--pg-space-2);
-  font-size: var(--pg-text-sm);
-  color: var(--pg-text-muted);
 }
 
 /* ------------------------------------------------------------------ *
@@ -466,16 +455,63 @@
   font-size: var(--pg-text-sm);
 }
 
-/**
- * Pattern header actions on a phone.
+/* ------------------------------------------------------------------ *
+ * Chat panel
  *
- * "Back to docs", a five-option theme picker and an account menu do not fit
- * beside a page title at 390px — they pushed the document wider than the
- * viewport. The theme picker is the one that exists for the documentation
- * rather than for the pattern, so it is the one that goes.
- */
+ * The surface a floating action button opens. It is a positioned wrapper with
+ * a card inside rather than a card carrying the `popover` attribute itself:
+ * the UA stylesheet hands every popover its own position, inset, margin,
+ * padding, border, background, colour and overflow, and a card that answers
+ * none of them is centred in the middle of the viewport with a scrollbar,
+ * nowhere near the button pressed to open it. Answering them on a wrapper
+ * keeps every one of those overrides off the component.
+ *
+ * Every line below is load-bearing, and the ones that look like padding for
+ * the list are the ones that bit: unanswered, `border: solid` drew a 3px white
+ * rectangle around the card and `background-color: Canvas` filled the gap it
+ * opened with a second, wrong surface.
+ * ------------------------------------------------------------------ */
+.pat-chat:popover-open {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+
+  inset-block-end: calc(var(--pg-control-height-xl) + var(--pg-space-8));
+  inset-inline-end: var(--pg-space-5);
+  inline-size: min(20rem, 100% - var(--pg-space-8));
+}
+
+.pat-chat__log {
+  display: grid;
+  gap: var(--pg-space-3);
+  margin-block-end: var(--pg-space-4);
+  font-size: var(--pg-text-sm);
+}
+
+.pat-chat__msg {
+  margin: 0;
+  padding: var(--pg-space-3);
+  border-radius: var(--pg-radius-md);
+  background: var(--pg-surface-subtle);
+  max-inline-size: 85%;
+}
+
+/* The visitor's own line, aligned and coloured the other way, which is the
+   whole of what makes a transcript readable at a glance. */
+.pat-chat__msg--mine {
+  margin-inline-start: auto;
+  background: var(--pg-primary-subtle-bg);
+  color: var(--pg-primary-subtle-text);
+}
+
+/* A phone gives a header row very little to work with, and what is left in one
+   is the application's own actions. The controls that used to overflow it were
+   the documentation's, and they live in the preview harness now. */
 @media (max-width: 40rem) {
   .pg-app__header-actions { gap: var(--pg-space-2); }
-  .pg-app__header-actions #theme,
-  .pg-app__header-actions .pat-hide-sm { display: none; }
 }
