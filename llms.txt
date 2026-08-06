@@ -118,6 +118,8 @@ control heights.
 ## Reference
 
 - [llms-full.txt](llms-full.txt) — every component, variant, and its markup
+- `skills/building-with-pugna/` — the same guidance as an installable agent
+  skill; copy it into `.claude/skills/`
 - [CONTEXT.md](CONTEXT.md) — what each word means in this project
 - [AGENTS.md](AGENTS.md) — for working on Pugna itself, rather than with it
 - Documentation site: https://fathurhidayat3.github.io/pugna-ui/

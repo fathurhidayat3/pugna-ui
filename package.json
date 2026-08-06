@@ -30,7 +30,10 @@
   ],
   "files": [
     "dist",
-    "src/styles"
+    "src/styles",
+    "skills",
+    "llms.txt",
+    "llms-full.txt"
   ],
   "exports": {
     ".": {

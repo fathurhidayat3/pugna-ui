@@ -26,6 +26,10 @@ const css = sass.compile(resolve(ROOT, "src/styles/index.scss"), {
  * components they describe.
  */
 const reference = readFileSync(resolve(ROOT, "llms.txt"), "utf8");
+const skill = readFileSync(
+  resolve(ROOT, "skills/building-with-pugna/SKILL.md"),
+  "utf8"
+);
 
 /**
  * Every `pg-` class named in prose or markup.
@@ -74,5 +78,52 @@ describe("llms.txt", () => {
     // The pointer in llms.txt promises the full reference covers every
     // component; a truncated generation would still contain the button.
     expect(contents.length).toBeGreaterThan(10_000);
+  });
+});
+
+/**
+ * The skill teaches the same class names to the same kind of reader, so it
+ * carries the same risk and gets the same guard.
+ *
+ * Its `pg-button` and `pg-card-header` are quoted deliberately, as examples of
+ * plausible names that do not exist — the one thing the skill exists to stop.
+ * They are excluded by name rather than by loosening the check, so a third
+ * invented class still fails.
+ */
+const DELIBERATE_COUNTEREXAMPLES = ["pg-button", "pg-button--primary", "pg-card-header"];
+
+describe("building-with-pugna skill", () => {
+  const named = classesNamed(skill).filter(
+    (name) => !DELIBERATE_COUNTEREXAMPLES.includes(name)
+  );
+
+  it("names enough classes for the check to mean something", () => {
+    expect(named.length).toBeGreaterThan(10);
+  });
+
+  it("names only classes the stylesheet actually ships", () => {
+    const missing = named.filter((name) => !css.includes(`.${name}`));
+    expect(missing).toEqual([]);
+  });
+
+  it("still shows the counterexamples it warns about", () => {
+    // If these ever became real classes, the warning would be teaching a
+    // mistake of its own.
+    for (const name of DELIBERATE_COUNTEREXAMPLES) {
+      expect(skill, `${name} is quoted as a wrong name`).toContain(name);
+      expect(css, `${name} now exists, so the warning is wrong`).not.toContain(
+        `.${name}`
+      );
+    }
+  });
+
+  it("declares itself model-invoked, with triggers", () => {
+    // The agent has to reach this on its own: nobody types a skill name when
+    // they ask for a settings page. A description is what makes that possible.
+    const frontmatter = /^---\n([\s\S]*?)\n---/.exec(skill)?.[1] ?? "";
+    expect(frontmatter).toMatch(/^name: building-with-pugna$/m);
+    expect(frontmatter).toMatch(/^description: \S/m);
+    expect(frontmatter).not.toMatch(/disable-model-invocation:\s*true/);
+    expect(frontmatter).toContain("Use when");
   });
 });
