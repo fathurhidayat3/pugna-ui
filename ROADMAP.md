@@ -42,9 +42,56 @@ skeleton, table, tabs, toast, tooltip.
 
 ## Next
 
-### 1. Remaining components
+Ordered by what keeps the system trustworthy, not by what is most visible.
+Everything here comes before the last component, deliberately: a component
+added to a system that cannot yet catch its own regressions is one more thing
+to verify by hand.
 
-Ordered by how often an admin interface actually needs them.
+The order is set by evidence rather than instinct. A recent manual pass found
+four real defects, and what would have caught each is the argument for the
+sequence below:
+
+| Defect | Caught by |
+| --- | --- |
+| Inverse card text at 2.08:1, both schemes | axe |
+| Drawer rendering as a centred modal | visual regression |
+| Choice controls sitting 1.85px below their label | visual regression |
+| Rail collapsing to blank rows | neither — the links kept their accessible names |
+
+Two of four are visual, one is contrast, and one is neither. That last row is
+worth keeping in view: a harness narrows the gap, it does not close it.
+
+### 1. Automated accessibility testing
+
+Playwright plus `axe-core`, run over every documentation page, in both colour
+schemes and all five themes.
+
+The current tests cover logic and CSS contracts. They do not catch a missing
+label or a broken focus order, and the token build only checks pairings someone
+thought to list — the inverse-surface failure shipped because nothing was
+looking at it.
+
+### 2. Visual regression baseline
+
+Screenshots per component, per scheme, per theme, compared on every change.
+
+This is promoted out of publishing because it is what would have caught the
+largest share of recent defects. Both the drawer and the choice-control
+misalignment were correct-looking CSS that produced the wrong picture, which no
+assertion about the stylesheet can see. It shares the Playwright harness with
+the accessibility pass, so once that exists the marginal cost is small — which
+is the other reason these two sit together and first.
+
+### 3. Continuous integration
+
+Build, test, typecheck, the accessibility pass, and the visual comparison, on
+every pull request.
+
+Promoted out of publishing for the same reason: a guard that only runs when
+someone remembers to run it is a guard with a gap in it. This is the point at
+which the three items above stop depending on discipline.
+
+### 4. Remaining components
 
 | Component | Notes |
 | --- | --- |
@@ -55,19 +102,10 @@ already the recommended default. A custom combobox is only worth building for
 search-as-you-type and multi-select, and it is the component most often shipped
 broken: it needs the full `role="combobox"` pattern, `aria-activedescendant`,
 managed focus that never leaves the input, and correct behaviour on mobile. It
-should be built last, deliberately, not squeezed in.
+should be built last, deliberately, not squeezed in — and it is the component
+that benefits most from the three items above already being in place.
 
-### 2. Automated accessibility testing
-
-The current tests cover logic and CSS contracts. They do not catch a missing
-label or a broken focus order. Add Playwright plus `axe-core`, run over every
-documentation page, in both colour schemes and all five themes.
-
-This is the highest-value remaining infrastructure work: nearly every defect
-found by manual review so far has been an accessibility or contrast issue that a
-machine could have caught.
-
-### 3. Documentation site
+### 5. Documentation site
 
 - Move from hand-written HTML to a static site generator. The current pages
   share a shell through `preview/_shell.js`, and the navigation is already plain
@@ -76,13 +114,10 @@ machine could have caught.
 - Per-component API tables generated from the TypeScript declarations rather
   than written by hand, so they cannot drift.
 
-### 4. Publishing
+### 6. Publishing
 
 - Decide the package name. `pugna` is unverified on npm.
 - Changesets for versioning, and a CHANGELOG.
-- CI: build, test, typecheck, and the accessibility pass on every pull request.
-- A visual regression baseline, so a token change that shifts every component is
-  visible in review rather than discovered later.
 
 ---
 
