@@ -21,9 +21,9 @@ verified in a browser. Nothing here is published to npm yet.
 
 **Components**
 Accordion, alert, avatar, badge, breadcrumb, button, card, choice controls
-(checkbox / radio / switch), drawer, empty state, field, input / select /
-textarea, layout shell, list, menu, modal, nav, pagination, progress,
-skeleton, table, tabs, toast, tooltip.
+(checkbox / radio / switch), code block, drawer, empty state, field, floating
+action button, input / select / textarea, layout shell, list, menu, modal, nav,
+pagination, progress, skeleton, table, tabs, toast, tooltip.
 
 **Behaviors**
 `Modal`, `Menu`, `Tooltip`, `Toaster`, `Tabs`, `Sidebar`, `PasswordToggle`,
@@ -31,7 +31,7 @@ skeleton, table, tabs, toast, tooltip.
 
 **Infrastructure**
 - Vite library build, ESM + IIFE, with type declarations.
-- 133 tests, including CSS contract tests that compile the stylesheet and assert
+- 149 tests, including CSS contract tests that compile the stylesheet and assert
   on it.
 - Documentation site with a generated search index and scroll-spy.
 - A visually-hidden utility, the one utility Pugna ships, in its own cascade

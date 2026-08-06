@@ -54,6 +54,8 @@ src/core/            Headless behaviors (TypeScript, no framework)
   internal/          Shared plumbing: bindings, scroll lock, positioning, floating
 scripts/             Build scripts, including the colour-ramp generator
 preview/             The documentation site (plain HTML + the shell in _shell.js)
+                     Patterns load _preview.js instead: the harness that keeps
+                     theme and scheme controls OUT of the pattern's own chrome.
 tests/               Contract tests that compile the CSS and assert on it
 docs/adr/            Architecture decision records
 CONTEXT.md           Glossary. The vocabulary is enforced; read it before naming things.
@@ -148,6 +150,33 @@ emitted first and lost every contested declaration. The drawer rendered as a
 centred dialog that scaled in from the middle of the screen. Nothing failed; the
 component simply was not the component. Name both classes in the selector.
 → `tests/cascade-order.test.ts`
+
+**A comment described behaviour that no rule implemented.** `_avatar.scss` said
+the stacked group reversed its paint order "so earlier avatars sit on top —
+otherwise each one is obscured by the next". Nothing in the file did it, so each
+avatar *was* obscured by the next: the overlap plus the 2px ring ate the side of
+the circle holding the second of two initials, and "FH AK DP" rendered as
+"F A D". It survived because a stack of overlapping circles looks like a stack
+of overlapping circles either way — the defect was in what you could read, not
+in what you could see. Two lessons, and the second is the expensive one: CSS
+cannot count siblings from the end, so a reversed paint order has to be
+enumerated; and a comment stating an invariant is not evidence the invariant
+holds. Grep the file for the rule before believing it.
+→ `tests/avatar-stack.test.ts`
+
+**A local custom property declared on the component cannot be set from
+outside.** `--pg-fab-inset` was written on `.pg-btn.pg-fab` itself, and a value
+on the element beats an inherited one — so a page could never lift the button
+clear of a bottom bar without reaching the button directly, which is exactly the
+case where the thing doing the lifting does not know the button exists. A knob
+meant to be turned from above is a `var()` **fallback**, not a declaration.
+
+**`overscroll-behavior: contain` on a code block stops the page.** It was added
+to keep a listing scrolled to its horizontal end from handing the gesture on —
+real, and worth containing. On the block axis it means a wheel over any code
+block halts the document, including the majority with nothing to scroll
+vertically, so a reader has to move the pointer off the sample to carry on.
+Contain the axis with the problem: `overscroll-behavior-x`.
 
 **`100vw` is wider than the page.** It counts the classic scrollbar, so a panel
 told to fill the width resolves ~15px past the edge it is anchored to and hangs
@@ -351,9 +380,13 @@ framework wrapper packages or an icon set — both were declined on purpose.
 ## State
 
 Shipped components: accordion, alert, avatar, badge, breadcrumb, button, card,
-choice controls (checkbox/radio/switch), drawer, empty state, field,
-input/select/textarea, layout shell, list, menu, modal, nav, pagination,
-progress, skeleton, table, tabs, toast, tooltip.
+choice controls (checkbox/radio/switch), code block, drawer, empty state, field,
+floating action button, input/select/textarea, layout shell, list, menu, modal,
+nav, pagination, progress, skeleton, table, tabs, toast, tooltip.
+
+The code block ships colour slots and no lexer — `data-pg-token` on a span,
+filled by whatever produced the highlighted output. The FAB is composed on the
+button, so every rule in `_fab.scss` names `.pg-btn` as well.
 
 Behaviors: `Modal`, `Menu`, `Tooltip`, `Toaster`, `Tabs`, `Sidebar`,
 `PasswordToggle`, `Dismissible`, plus `autoInit`. Drawer and accordion
