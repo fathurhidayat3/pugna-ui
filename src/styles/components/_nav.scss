@@ -163,7 +163,7 @@
    * name and screen-reader users are unaffected by a purely visual collapse.
    * On hover or keyboard focus the label flies out as a pill.
    * ------------------------------------------------------------------ */
-  .pg-app[data-pg-sidebar="collapsed"] {
+  .pg-app[data-pg-sidebar="collapsed"]:not(.pg-app--no-rail) {
     .pg-nav__section-label {
       /* Keeps the label for assistive technology while hiding it visually. */
       position: absolute;

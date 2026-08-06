@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>App shell — Pugna</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../dist/pugna.css">
   <link rel="stylesheet" href="./_docs.css">
 </head>
 <body>
   <a class="pg-skip-link" href="#content">Skip to content</a>
-  <div class="pg-app">
+  <div class="pg-app pg-app--no-rail">
     <div class="pg-app__scrim" aria-hidden="true"></div>
     <aside class="pg-app__sidebar" data-docs-sidebar></aside>
 
@@ -88,6 +87,26 @@
             In rail mode the labels are clipped visually but kept in the accessibility tree, so a
             purely cosmetic collapse does not remove information from screen-reader users.
           </p>
+
+          <h3>Sidebar without a rail</h3>
+          <p>
+            The rail is icon-only: 60px wide, labels hidden. That is a contract rather than a
+            style — a nav whose items carry no <code>.pg-nav__icon</code> collapses to a column of
+            blank rows. If your navigation is text, say so and the sidebar keeps its full width on
+            desktop. These documentation pages use it; the
+            <a href="app.html">dashboard pattern</a> does not, because its items have icons.
+          </p>
+          <div class="docs-code"><code>&lt;div class="pg-app pg-app--no-rail"&gt;
+  &lt;aside class="pg-app__sidebar"&gt;…&lt;/aside&gt;
+&lt;/div&gt;</code></div>
+          <div class="docs-note">
+            <p>
+              Drawer mode below <code>lg</code> is unaffected — a narrow screen still needs the
+              sidebar out of the way, and the drawer shows labels. The desktop width is pinned
+              rather than the toggle merely hidden, so calling <code>sidebar.collapse()</code>
+              directly cannot produce the blank rail either.
+            </p>
+          </div>
 
           <div class="docs-specimen">
             <a class="pg-btn" href="app.html">See the full dashboard pattern</a>

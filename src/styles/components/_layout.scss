@@ -58,7 +58,7 @@
   }
 
   /* Rail: collapsed on desktop. */
-  .pg-app[data-pg-sidebar="collapsed"] .pg-app__sidebar {
+  .pg-app[data-pg-sidebar="collapsed"]:not(.pg-app--no-rail) .pg-app__sidebar {
     inline-size: var(--pg-sidebar-rail-width);
 
     /**
@@ -87,11 +87,40 @@
   }
 
   /**
+   * Opting out of the rail.
+   *
+   * A rail is icon-only: 60px wide, labels hidden. That is a contract rather
+   * than a style — a nav whose items carry no `.pg-nav__icon` collapses to a
+   * column of blank rows, which is exactly what this project's own
+   * documentation sidebar did, because its nav is text.
+   *
+   * Every rail rule carries `:not(.pg-app--no-rail)` rather than this block
+   * undoing them one at a time. The collapsed state is therefore inert on
+   * desktop for an opted-out shell — including when a consumer calls
+   * `sidebar.collapse()` directly, which is the path that would otherwise
+   * reintroduce the blank rail with the toggle merely hidden. Undoing rules
+   * downstream would also mean this block growing a matching line every time
+   * the rail learns to hide something new.
+   *
+   * Only the toggle needs handling here, because the control is markup rather
+   * than a rule: there is nothing left for it to do. Drawer mode below `lg` is
+   * untouched — a narrow screen still needs the sidebar out of the way, and
+   * the drawer shows labels — so the header's own toggle stays.
+   */
+  .pg-app--no-rail {
+    @include from("lg") {
+      .pg-app__sidebar-header [data-pg-sidebar-toggle] {
+        display: none;
+      }
+    }
+  }
+
+  /**
    * Content that has no room in the rail. Clipped rather than removed, so it
    * keeps naming its control for assistive technology — the dark-mode switch
    * still reads as "Dark mode" with its label visually gone.
    */
-  .pg-app[data-pg-sidebar="collapsed"] [data-pg-rail-hide] {
+  .pg-app[data-pg-sidebar="collapsed"]:not(.pg-app--no-rail) [data-pg-rail-hide] {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
