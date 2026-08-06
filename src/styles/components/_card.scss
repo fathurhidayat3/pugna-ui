@@ -116,20 +116,46 @@
     --pg-card-padding: var(--pg-space-6);
   }
 
-  /* For a panel that needs to sit forward of the page. When the card's
-     CONTENTS should invert too, prefer data-pg-scheme="dark" on the card:
-     hand-painted dark colours only invert what this rule names, while the
-     scheme attribute inverts every nested component correctly. */
+  /**
+   * For a panel that needs to sit forward of the page.
+   *
+   * The text tokens are remapped for the subtree rather than `color` being
+   * painted on the card and its two named children. Painting is what this rule
+   * used to do, and it only inverted what it named: a plain paragraph carrying
+   * `--pg-text-muted` kept the value mixed for the PAGE surface and landed at
+   * 2.08:1 on the inverted one in the light scheme, 1.70:1 in dark. A muted
+   * paragraph is the most ordinary thing anyone puts in a card, so the variant
+   * has to answer for it.
+   *
+   * Remapping the tokens means anything reading the text tier — a paragraph,
+   * a caption, a nested component — inverts with the card and stays legible.
+   *
+   * Percentages are of the inverse text colour composited over the inverse
+   * surface, which is why they can be stated once and work in both schemes:
+   * light mixes white down toward a dark card, dark mixes near-black up toward
+   * a pale one, and the resulting ratios come out the same either way.
+   *
+   * This does not extend to the intent tiers. A `.pg-btn--primary` inside an
+   * inverse card still paints its own solid fill, which is correct — it is an
+   * action, not body copy. For contents that must inverse WHOLESALE, including
+   * controls, `data-pg-scheme="dark"` on the card remains the right tool.
+   */
   .pg-card--inverse {
+    --pg-text-default: var(--pg-text-inverse);
+    --pg-text-muted: color-mix(in oklab, var(--pg-text-inverse) 78%, transparent);
+    --pg-text-subtle: color-mix(in oklab, var(--pg-text-inverse) 65%, transparent);
+    --pg-border-subtle: color-mix(in oklab, var(--pg-text-inverse) 20%, transparent);
+    --pg-border-default: color-mix(in oklab, var(--pg-text-inverse) 32%, transparent);
+
     background: var(--pg-surface-inverse);
     border-color: transparent;
     color: var(--pg-text-inverse);
 
     .pg-card__subtitle {
-      color: color-mix(in oklab, var(--pg-text-inverse) 75%, transparent);
+      color: var(--pg-text-muted);
     }
     .pg-card__footer {
-      border-block-start-color: color-mix(in oklab, var(--pg-text-inverse) 20%, transparent);
+      border-block-start-color: var(--pg-border-subtle);
     }
   }
 

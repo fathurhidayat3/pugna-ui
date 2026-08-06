@@ -96,6 +96,27 @@ const hexLuminance = (hex) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
+/**
+ * A translucent foreground resolved against what sits behind it.
+ *
+ * `color-mix(in oklab, C N%, transparent)` yields C at alpha N, and the alpha
+ * is then composited by the browser in sRGB — so the interpolation space of
+ * the mix does not enter into it, and this is a straight per-channel blend.
+ * Verified against the rendered result rather than assumed.
+ */
+const overlay = (fgHex, bgHex, alpha) => {
+  const channels = (hex) =>
+    [0, 2, 4].map((i) => parseInt(hex.replace("#", "").slice(i, i + 2), 16));
+  const [fg, bg] = [channels(fgHex), channels(bgHex)];
+  return (
+    "#" +
+    fg
+      .map((v, i) => Math.round(v * alpha + bg[i] * (1 - alpha)))
+      .map((v) => v.toString(16).padStart(2, "0"))
+      .join("")
+  );
+};
+
 /* ------------------------------------------------------------------ *
  * The shared curve
  * ------------------------------------------------------------------ */
@@ -234,6 +255,16 @@ function resolveOnColor(entry, neutral) {
 }
 
 /**
+ * Status ramps are theme-independent, so they are built once. They still have
+ * to be checked against each theme's neutral, because the pairings that use
+ * them — solid fill against paper-white text, link text against the page —
+ * involve both.
+ */
+const STATUS_RAMPS = Object.fromEntries(
+  Object.entries(STATUS).map(([name, def]) => [name, buildRamp(def)])
+);
+
+/**
  * The pairings the semantic layer actually ships. These are contracts: if one
  * breaks, a real component becomes unreadable, so the build fails. Steps
  * outside this list are free to sit in the crossover band.
@@ -244,7 +275,14 @@ function contractChecks(primary, accent, neutral) {
   const c = (a, b) => contrastFromLum(a.lum, b.lum);
 
   const cases = [];
-  for (const [name, ramp] of [["primary", primary], ["accent", accent]]) {
+  // Every intent in `$intents` gets the same token set from the same mixin —
+  // primary, accent, and the four status ramps alike — but only the first two
+  // were ever checked. The four status ramps do pass, and passed before they
+  // were listed here; the point is that nothing was verifying it. Half the
+  // shipped intents sat outside a build step whose whole purpose is to make
+  // contrast a thing that fails loudly rather than a thing someone notices.
+  const intents = [["primary", primary], ["accent", accent], ...Object.entries(STATUS_RAMPS)];
+  for (const [name, ramp] of intents) {
     cases.push(
       // Light scheme
       [`${name} solid fill / paper text`, c(ramp.at(700), paper), AA_TEXT],
@@ -268,6 +306,38 @@ function contractChecks(primary, accent, neutral) {
     ["body text / ink (dark)", c(neutral.at(200), ink), AA_TEXT],
     ["muted text / ink (dark)", c(neutral.at(400), ink), AA_TEXT]
   );
+
+  /**
+   * The inverse surface, where a card flips to the opposite end of the neutral
+   * ramp and takes its text tier with it.
+   *
+   * Checked because this is where the ramp maths stops being the whole story.
+   * Every pairing above is one shipped token against another; these are a
+   * translucent token composited over a surface, and the card variant got them
+   * wrong in a way no step-to-step check could see — muted body copy landed at
+   * 2.08:1 in the light scheme and 1.70:1 in dark, because the token it read
+   * was mixed for the page rather than for the card under it.
+   *
+   * The percentages mirror `_card.scss`. That is a real coupling: change one
+   * and this check stops describing what ships. It is worth the coupling,
+   * because the alternative is the failure above shipping again.
+   */
+  const INVERSE_MIX = { muted: 0.78, subtle: 0.65 };
+  for (const [scheme, surface, text] of [
+    ["light", neutral.at(900), neutral.at(0)],
+    ["dark", neutral.at(100), neutral.at(1000)],
+  ]) {
+    const label = scheme === "dark" ? " (dark)" : "";
+    cases.push([`inverse surface / its text${label}`, c(text, surface), AA_TEXT]);
+    for (const [tier, alpha] of Object.entries(INVERSE_MIX)) {
+      const composited = hexLuminance(overlay(text.hex, surface.hex, alpha));
+      cases.push([
+        `inverse surface / ${tier} text${label}`,
+        contrastFromLum(composited, surface.lum),
+        AA_TEXT,
+      ]);
+    }
+  }
   return cases.map(([label, ratio, min]) => ({ label, ratio, min, pass: ratio >= min }));
 }
 

@@ -13,7 +13,24 @@
     font-weight: var(--pg-weight-bold);
     line-height: var(--pg-leading-tight);
     letter-spacing: var(--pg-tracking-tight);
-    color: var(--pg-text-default);
+    /**
+     * Inherited, not named.
+     *
+     * `color: var(--pg-text-default)` here is a direct declaration, and a
+     * direct declaration beats an inherited one — so a heading ignored the
+     * colour of any surface that had inverted itself. `.pg-card--inverse` sets
+     * `color: var(--pg-text-inverse)` on the card and the title simply did not
+     * listen: in the light scheme it painted itself `--pg-text-default`, which
+     * resolves to the same neutral-900 the inverse surface uses as its
+     * BACKGROUND. The title was not low-contrast, it was the background
+     * colour exactly, and the dark scheme was the same failure mirrored.
+     *
+     * Inheriting costs nothing anywhere else — an unstyled heading inherits
+     * from body, which is `--pg-text-default` — and it means every surface
+     * that recolours itself recolours its headings with it, without each one
+     * having to remember.
+     */
+    color: inherit;
     text-wrap: balance;
   }
 
