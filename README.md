@@ -12,7 +12,7 @@ dark, switchable at runtime from a single stylesheet.
 ## Install
 
 ```bash
-npm install pugna
+npm install pugna-ui
 ```
 
 ## Use
@@ -21,7 +21,7 @@ Pugna styles markup you write yourself. There is no wrapper component and no
 framework requirement.
 
 ```html
-<link rel="stylesheet" href="node_modules/pugna/dist/pugna.css">
+<link rel="stylesheet" href="node_modules/pugna-ui/dist/pugna.css">
 
 <button class="pg-btn">Save</button>
 <button class="pg-btn pg-btn--outline pg-btn--danger">Delete</button>
@@ -31,7 +31,7 @@ Interactive components attach a behavior. Nothing touches the DOM at import
 time, so importing during server rendering is safe.
 
 ```js
-import { Modal } from "pugna";
+import { Modal } from "pugna-ui";
 
 const modal = Modal.attach(document.querySelector("#confirm"));
 modal.open();
@@ -41,7 +41,7 @@ modal.detach(); // reverses everything it did
 For plain HTML with no build step, one call wires everything on the page:
 
 ```js
-import { autoInit } from "pugna";
+import { autoInit } from "pugna-ui";
 autoInit();
 ```
 
@@ -72,10 +72,10 @@ webfont arrives, though it sets about 3% wider, so line breaks can still move.
 
 | Import | What it is |
 | --- | --- |
-| `pugna` | Behaviors (ESM, typed) |
-| `pugna/css` | The full stylesheet |
-| `pugna/tokens.css` | Tokens only, no component styles |
-| `pugna/scss` | Sass sources, for building your own subset |
+| `pugna-ui` | Behaviors (ESM, typed) |
+| `pugna-ui/css` | The full stylesheet |
+| `pugna-ui/tokens.css` | Tokens only, no component styles |
+| `pugna-ui/scss` | Sass sources, for building your own subset |
 
 ## Theming
 

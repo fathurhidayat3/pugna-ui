@@ -15,8 +15,17 @@ export type { MenuOptions } from "./menu.js";
 export { Tooltip } from "./tooltip.js";
 export type { TooltipOptions } from "./tooltip.js";
 
+/**
+ * `Placement` and its parts are here because they appear in `MenuOptions` and
+ * `TooltipOptions` — a consumer cannot type a call without them, so they are
+ * public whatever directory they live in.
+ *
+ * `computePosition` itself is not exported. It is the placement engine those
+ * two behaviors are built on, it is documented nowhere, and shipping it would
+ * make every detail of the maths a compatibility promise. Publishing it later
+ * is a minor version; withdrawing it after 1.0.0 would be a major one.
+ */
 export type { Placement, Side, Alignment } from "./internal/position.js";
-export { computePosition } from "./internal/position.js";
 
 export { Toaster } from "./toaster.js";
 export type { ToasterOptions, ToastOptions, ToastHandle } from "./toaster.js";

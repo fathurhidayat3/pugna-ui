@@ -1,6 +1,6 @@
 # Roadmap
 
-Where Pugna v2 is, and what is left before it can be published.
+Where Pugna is, and what is left before it can be published.
 
 Status is honest rather than aspirational: "done" means built, tested, and
 verified in a browser. Nothing here is published to npm yet.
@@ -116,8 +116,12 @@ that benefits most from the three items above already being in place.
 
 ### 6. Publishing
 
-- Decide the package name. `pugna` is unverified on npm.
-- Changesets for versioning, and a CHANGELOG.
+- Publish `pugna-ui@1.0.0`. The name is checked and free; `pugna` itself is
+  taken by an unrelated package. The public API surface and what semver
+  covers are settled in [ADR 0005](docs/adr/0005-public-api-surface-and-versioning.md).
+- Changesets for versioning, and a CHANGELOG. The changelog starts at
+  1.0.0: nothing before it was published, so nothing before it can have
+  broken anyone.
 
 ---
 

@@ -29,14 +29,14 @@
         <section class="docs-section" id="install">
           <h2>Install</h2>
           <p>The stylesheet is the whole design system. The behaviors are optional and only needed for components that have interaction.</p>
-          <div class="docs-code"><code>npm install pugna</code></div>
-          <div class="docs-code"><code>import "pugna/css";
-import { autoInit } from "pugna";
+          <div class="docs-code"><code>npm install pugna-ui</code></div>
+          <div class="docs-code"><code>import "pugna-ui/css";
+import { autoInit } from "pugna-ui";
 
 // Plain HTML, no build step: wire everything on the page.
 autoInit();</code></div>
           <p>In an application with a component lifecycle, attach behaviors explicitly instead, so teardown lines up with unmount.</p>
-          <div class="docs-code"><code>import { Modal } from "pugna";
+          <div class="docs-code"><code>import { Modal } from "pugna-ui";
 
 const modal = Modal.attach(dialogElement);
 // later
