@@ -366,12 +366,13 @@ component.
 Not built yet: combobox — the last one, and deliberately last, since it is the
 component most often shipped broken.
 
-Automated guards, and what they do **not** cover. The token build verifies 100
-contrast pairings. Seven CSS contract tests compile the stylesheet and assert on
+Automated guards, and what they do **not** cover. The token build verifies 290
+contrast pairings. Eight CSS contract tests compile the stylesheet and assert on
 it: `density` (tokens stay unscaled and components apply the scalar themselves),
 `discrete-transitions`, `popover-ua-defaults`, `docs-snippets`, `cascade-order`
-(a composed component's overrides actually win), `scrollbar-gutter`, and
-`no-bundled-assets` (the package names a typeface and ships none — ADR 0004).
+(a composed component's overrides actually win), `scrollbar-gutter`,
+`no-bundled-assets` (the package names a typeface and ships none — ADR 0004),
+and `inverse-surface` (a surface that inverts hands its text tier over).
 
 None of them catch a missing label, a broken focus order, or a layout defect.
 That is what the outstanding Playwright/axe pass is for; until it exists, those

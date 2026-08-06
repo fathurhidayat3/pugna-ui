@@ -13,7 +13,7 @@ verified in a browser. Nothing here is published to npm yet.
 - Two-tier token system — primitives and semantic tokens as runtime custom
   properties.
 - Colour ramps generated in OKLCH from five theme hues, chroma-clipped to sRGB.
-- Contrast verification in the build: 100 semantic pairings across five themes
+- Contrast verification in the build: 290 semantic pairings across five themes
   in both colour schemes. A regression fails the build.
 - Light and dark schemes, orthogonal to theme, switchable per subtree.
 - Density scalar, applied at the point of use.
@@ -31,7 +31,7 @@ skeleton, table, tabs, toast, tooltip.
 
 **Infrastructure**
 - Vite library build, ESM + IIFE, with type declarations.
-- 104 tests, including CSS contract tests that compile the stylesheet and assert
+- 133 tests, including CSS contract tests that compile the stylesheet and assert
   on it.
 - Documentation site with a generated search index and scroll-spy.
 - A visually-hidden utility, the one utility Pugna ships, in its own cascade
@@ -118,6 +118,10 @@ Recorded so they are decisions rather than surprises.
 - **Rail flyout labels are CSS, not the Tooltip behavior.** They cannot flip or
   shift to stay on screen. Moving them onto `Tooltip` would fix that and is
   worth doing when the rail gets more attention.
+- **The rail requires icons.** It is icon-only by construction, so a nav whose
+  items carry no `.pg-nav__icon` collapses to blank rows. A text nav opts out
+  with `.pg-app--no-rail` rather than the rail degrading on its own — degrading
+  would mean guessing which of the two the consumer meant.
 - **No right-to-left testing yet.** Logical properties are used throughout, so
   it should largely work, but "should" is not "verified".
 - **`field-sizing: content` on textarea** is progressive enhancement; where it
