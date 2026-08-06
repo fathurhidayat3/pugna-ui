@@ -155,5 +155,4 @@ What is built, what is next, and what was deliberately left out:
 
 ## License
 
-MIT. Originally by [Al Jazari Studio](https://github.com/aljazari-studio) and
-[Fathur Hidayat](https://github.com/fathurhidayat3).
+MIT. By [Fathur Hidayat](https://github.com/fathurhidayat3).
