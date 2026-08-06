@@ -1,0 +1,60 @@
+# Publishes pugna-ui to npm.
+#
+# Runs on a version tag, so the thing published is a commit that exists in the
+# history rather than whatever happened to be in someone's working directory.
+# The token lives in repository secrets and never leaves GitHub — nobody has to
+# hold registry credentials on a laptop to cut a release.
+#
+# `npm ci` then `npm publish` deliberately: publish triggers `prepack`, which
+# runs the build, the tests and the typecheck, so a tarball cannot be produced
+# unless all three pass. That is the same gate a local publish gets, enforced
+# where it cannot be skipped.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The existing version tag to publish, e.g. v1.0.0
+        required: true
+
+permissions:
+  contents: read
+  # Lets npm attach a provenance statement, so consumers can verify the tarball
+  # was built from this repository at this commit rather than uploaded by hand.
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+
+      # The tag is the source of truth for what is being released. A tag that
+      # disagrees with package.json would publish a version nobody asked for,
+      # and the mismatch is invisible once it is on the registry.
+      - name: Check the tag matches package.json
+        run: |
+          tag="${{ inputs.tag || github.ref_name }}"
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$tag" != "$version" ]; then
+            echo "Tag $tag does not match package.json ($version)." >&2
+            exit 1
+          fi
+
+      - name: Publish
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

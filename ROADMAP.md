@@ -127,7 +127,9 @@ that benefits most from the three items above already being in place.
 ### 5. Post-1.0 publishing work
 
 - Changesets for versioning. The CHANGELOG exists and starts at 1.0.0.
-- A release workflow, so publishing is not a local command run by hand.
+- The release workflow exists (`.github/workflows/release.yml`): it publishes on
+  a version tag, checks the tag against `package.json`, and attaches provenance.
+  It needs an `NPM_TOKEN` repository secret before it can run.
 
 1.0.0 shipped ahead of the accessibility and visual-regression work above, which
 is a deliberate trade rather than an oversight: the limitations are listed in the
