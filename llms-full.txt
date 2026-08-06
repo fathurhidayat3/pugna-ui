@@ -202,6 +202,22 @@ body:has(.bottom-bar) {
 ```
 
 
+## Check whether yours needs this
+
+Three questions, answerable from the reference and reliably guessed wrong without it.
+
+Docs: ai.html#check
+
+```html
+Before writing any Pugna markup, answer these:
+
+1. What is the class for a button?
+2. In `pg-btn--outline pg-btn--danger`, which is the variant and which the intent?
+3. What element is a modal, and which classes does a drawer carry?
+
+If you are unsure of any, read node_modules/pugna-ui/llms.txt first.
+```
+
 
 ## Contrast is enforced, not hoped for
 

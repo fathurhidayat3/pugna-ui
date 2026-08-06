@@ -16,13 +16,22 @@ you. `pg-button`, `pg-button--primary` and `pg-card-header` are all plausible
 and all inert; the real names are `pg-btn`, `pg-btn--primary` and
 `pg-card__header`.
 
+Three questions worth answering before you start, because getting one wrong is
+the signal that you are recalling rather than reading: what is the class for a
+button; in `pg-btn--outline pg-btn--danger`, which is the variant and which the
+intent; what element is a modal and which classes does a drawer carry. The
+reference below answers all three.
+
 ## Locate
 
 Find the component in the reference before writing any markup.
 
 - `node_modules/pugna-ui/llms-full.txt` — every component and its markup
 - `node_modules/pugna-ui/llms.txt` — the rules deciding how classes combine
-- Or https://fathurhidayat3.github.io/pugna-ui/llms-full.txt
+
+Prefer the installed copy over the hosted one at
+https://fathurhidayat3.github.io/pugna-ui/llms-full.txt — it ships inside the
+package, so it describes the version this project actually has.
 
 **Done when** you have the reference section for the component in front of you.
 If the reference has no section for what you need, Pugna does not ship it —

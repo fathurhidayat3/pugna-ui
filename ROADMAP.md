@@ -125,6 +125,28 @@ that benefits most from the three items above already being in place.
 
 ---
 
+## Open, from surveying how others do this
+
+Neither is decided. Both come from design systems that ship more machinery for
+agents than Pugna does, and both are real work rather than obvious wins.
+
+**A `pugna init` CLI.** Others generate the agent context file into the consumer's
+project and regenerate it on a version bump. Pugna gets most of that outcome for
+nothing, because `llms.txt` and `llms-full.txt` ship inside the package — an
+agent reading `node_modules/pugna-ui/llms.txt` is already reading the installed
+version, with nothing to regenerate and nothing to fall out of step. What a CLI
+would add is discovery and the copy of the skill into `.claude/skills/`, which
+is a documented two-line `cp` today. It would also be the first executable the
+package ships, and the first thing here that has to be kept working against
+someone else's directory layout.
+
+**An MCP server.** Retrieval — `search("dropdown")`, `get("Menu")` — rather than
+one file. It scales past what fits in a context window and lets an agent ask by
+intent rather than by name. Against it: 36 kB of reference is not yet a context
+problem, and a server is infrastructure to host, version and keep available,
+where a text file in the package is none. Worth revisiting if the reference
+outgrows a single read, or if consumers ask for it.
+
 ## Considered and deliberately not doing
 
 **Framework wrapper packages.** `@pugna/react` and friends are the obvious next

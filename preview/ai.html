@@ -43,11 +43,41 @@
           </p>
         </section>
 
+        <section class="docs-section" id="check">
+          <h2>Check whether yours needs this</h2>
+          <p>
+            Three questions, answerable from the reference and reliably guessed wrong without it.
+            Paste them in before letting an assistant write Pugna markup; an assistant that misses
+            any of them has been generating plausible inert classes.
+          </p>
+
+          <div class="docs-code" data-docs-lang="text"><code>Before writing any Pugna markup, answer these:
+
+1. What is the class for a button?
+2. In `pg-btn--outline pg-btn--danger`, which is the variant and which the intent?
+3. What element is a modal, and which classes does a drawer carry?
+
+If you are unsure of any, read node_modules/pugna-ui/llms.txt first.</code></div>
+
+          <p>
+            The answers are <code>pg-btn</code>; <code>--outline</code> is the variant and
+            <code>--danger</code> the intent, and they compose rather than replacing one another;
+            and a drawer is
+            <code>&lt;dialog class="pg-modal pg-drawer pg-drawer--end"&gt;</code> — it keeps the
+            modal class it is built on.
+          </p>
+        </section>
+
         <section class="docs-section" id="reference">
           <h2>The machine reference</h2>
           <p>
             Two files, at the root of the package and of this site. Point an agent at the first
             and it will reach the second on its own.
+          </p>
+          <p>
+            Prefer the copy in <code>node_modules</code>. It ships inside the package, so it
+            describes the version actually installed; the hosted copy describes whatever is
+            deployed here, which is a different question once a project pins a release.
           </p>
           <p>
             <a href="../llms.txt"><code>llms.txt</code></a> holds what Pugna is and the rules that
@@ -106,10 +136,27 @@ cp -r node_modules/pugna-ui/skills/building-with-pugna .claude/skills/</code></d
             lookup in front of the guess.
           </p>
 
-          <div class="docs-code" data-docs-lang="text"><code>UI in this project uses Pugna. Before writing any pg- class, read
-node_modules/pugna-ui/llms.txt for the composition rules, and
-node_modules/pugna-ui/llms-full.txt for the component's markup.
-Quote the markup from the reference rather than recalling class names.</code></div>
+          <p>
+            Paste this into whichever file your assistant already reads — <code>AGENTS.md</code>,
+            <code>CLAUDE.md</code>, <code>.cursorrules</code>, or the project's contributing
+            guide. Pointing at the installed copy rather than a URL keeps it true across version
+            bumps without anything to regenerate.
+          </p>
+
+          <div class="docs-code" data-docs-lang="markdown"><code>## UI
+
+This project styles its markup with Pugna. Every class is prefixed `pg-`, and a
+class that does not exist fails silently — it renders as an unstyled element.
+
+Before writing or changing any `pg-` markup:
+
+1. Read `node_modules/pugna-ui/llms.txt` for the rules that decide how classes
+   combine — the three axes, where state lives, which native element each
+   component is built on.
+2. Find the component in `node_modules/pugna-ui/llms-full.txt` and quote its
+   markup, keeping the element structure and class names exactly as written.
+3. Confirm every class you wrote exists:
+   `grep -q "\.CLASS[^a-z0-9_-]" node_modules/pugna-ui/dist/pugna.css`</code></div>
 
           <p>
             The three axes are the rule worth stating even in the shortest prompt, because they
