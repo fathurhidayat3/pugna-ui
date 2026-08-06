@@ -100,8 +100,18 @@
    * Stacked group.
    *
    * Overlapping avatars need a ring in the surface colour to stay separable,
-   * and the DOM order is reversed visually so earlier avatars sit on top —
-   * otherwise each one is obscured by the next.
+   * and earlier avatars must paint OVER later ones. Painting order otherwise
+   * follows the DOM, so every avatar is covered by the one after it — and a
+   * 30% overlap eats the right-hand third of a circle, which is where the
+   * second of two initials lives. A stack of "FH SW DP" read as "F S D" with
+   * a sliver of the next letter showing. The ring made it worse rather than
+   * better: it is drawn in the surface colour, so it took another 2px off the
+   * letter underneath.
+   *
+   * The z-index has to be enumerated because CSS cannot count siblings from
+   * the end. Ten covers the case: a stack longer than that wants the "+n"
+   * counter rather than more circles, and beyond ten the order simply reverts
+   * to the DOM's — worse, but not broken.
    */
   .pg-avatar-group {
     display: inline-flex;
@@ -112,13 +122,32 @@
       box-shadow: 0 0 0 2px var(--pg-surface-default);
       transition: translate var(--pg-duration-fast) var(--pg-ease-standard);
 
+      /**
+       * A quarter, not a third.
+       *
+       * At -0.3 the covered strip plus the 2px ring reached well past the start
+       * of two centred initials and the stack read as a row of single letters.
+       * A quarter clears a typical pair; it does not clear every pair, and it
+       * cannot. Coverage is `overlap + ring`, so guaranteeing the widest
+       * capitals at this font ratio would need roughly a sixth — shallow enough
+       * that the group stops reading as a stack at all. The stack answers "how
+       * many, roughly who"; hover raises one out of it to answer "which".
+       */
       &:not(:first-child) {
-        margin-inline-start: calc(var(--pg-avatar-size) * -0.3);
+        margin-inline-start: calc(var(--pg-avatar-size) * -0.25);
       }
 
+      /* Above every resting avatar, so the hovered one is fully legible
+         whichever end of the stack it sits at. */
       &:hover {
         translate: 0 -2px;
         z-index: var(--pg-z-raised);
+      }
+    }
+
+    @for $index from 1 through 10 {
+      .pg-avatar:nth-child(#{$index}) {
+        z-index: #{10 - $index};
       }
     }
   }
