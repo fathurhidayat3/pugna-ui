@@ -12,7 +12,6 @@
   .pg-select {
     --pg-input-height: calc(var(--pg-control-height-md) * var(--pg-density));
     --pg-input-padding-inline: var(--pg-space-3);
-    --pg-input-padding-block-start: 0;
     --pg-input-font-size: var(--pg-text-sm);
     --pg-input-radius: var(--pg-radius-sm);
     --pg-input-border: var(--pg-border-default);
@@ -22,7 +21,6 @@
     flex: 1;
 
     padding-inline: var(--pg-input-padding-inline);
-    padding-block-start: var(--pg-input-padding-block-start);
 
     background: var(--pg-surface-default);
     border: 1px solid var(--pg-input-border);
@@ -95,7 +93,6 @@
   .pg-textarea {
     min-block-size: calc(var(--pg-control-height-md) * var(--pg-density) * 2);
     padding-block: var(--pg-space-2);
-    padding-block-start: var(--pg-input-padding-block-start);
     line-height: var(--pg-leading-normal);
     resize: vertical;
     /* Grows with content where supported, so a long value is not hidden

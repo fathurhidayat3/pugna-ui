@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Field — Pugna</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../dist/pugna.css">
   <link rel="stylesheet" href="./_docs.css">
 </head>
 <body>
   <a class="pg-skip-link" href="#content">Skip to content</a>
-  <div class="pg-app">
+  <div class="pg-app pg-app--no-rail">
     <div class="pg-app__scrim" aria-hidden="true"></div>
     <aside class="pg-app__sidebar" data-docs-sidebar></aside>
 
@@ -85,25 +84,18 @@
             </p>
           </div>
 
-          <h3>Floating labels</h3>
+          <h3>Password toggle</h3>
           <p>
-            Pure CSS, driven by <code>:placeholder-shown</code> and <code>:autofill</code>. It needs
-            no JavaScript and works with JS disabled. The control needs
-            <code>placeholder=" "</code> so the browser can tell empty from filled.
+            A standard field with an end affix. <code>PasswordToggle</code> flips the input's
+            <code>type</code> and keeps <code>aria-pressed</code> in step, so the control announces
+            whether the password is currently visible.
           </p>
 
           <div class="docs-specimen docs-specimen--grid">
-            <div class="pg-field pg-field--floating">
+            <div class="pg-field">
+              <label class="pg-field__label" for="ff-pw">Password</label>
               <div class="pg-field__control">
-                <input class="pg-input" id="ff-name" type="text" placeholder=" " autocomplete="name">
-                <label class="pg-field__label" for="ff-name">Full name</label>
-              </div>
-            </div>
-
-            <div class="pg-field pg-field--floating">
-              <div class="pg-field__control">
-                <input class="pg-input" id="ff-pw" type="password" placeholder=" " autocomplete="current-password">
-                <label class="pg-field__label" for="ff-pw">Password</label>
+                <input class="pg-input" id="ff-pw" type="password" autocomplete="current-password">
                 <span class="pg-field__affix" data-pg-affix="end">
                   <button type="button" class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
                           aria-controls="ff-pw" data-pg-password-toggle>
@@ -114,17 +106,16 @@
             </div>
           </div>
 
-          <div class="docs-code"><code>&lt;div class="pg-field pg-field--floating"&gt;
+          <div class="docs-code"><code>&lt;div class="pg-field"&gt;
+  &lt;label class="pg-field__label" for="pw"&gt;Password&lt;/label&gt;
   &lt;div class="pg-field__control"&gt;
-    &lt;input class="pg-input" id="name" placeholder=" "&gt;
-    &lt;label class="pg-field__label" for="name"&gt;Full name&lt;/label&gt;
+    &lt;input class="pg-input" id="pw" type="password"&gt;
+    &lt;span class="pg-field__affix" data-pg-affix="end"&gt;
+      &lt;button type="button" class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+              aria-controls="pw" data-pg-password-toggle&gt;&lt;/button&gt;
+    &lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></div>
-          <p>
-            The label sits after the control so a sibling selector can react to its state.
-            <code>for</code> and <code>id</code> keep them associated regardless of order, so this
-            costs nothing in accessibility.
-          </p>
         </section>
 
         <section class="docs-section" id="inputs">

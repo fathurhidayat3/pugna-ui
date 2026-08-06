@@ -8,11 +8,17 @@
  *     .pg-field__help       <p id> referenced by aria-describedby
  *     .pg-field__error      <p id> referenced by aria-describedby
  *
- * The label is associated with for/id in every variant, including the
- * floating one. A bare <label> positioned over an input announces nothing to a
- * screen reader, and focusing it by walking the DOM from the input is fragile:
- * indented markup puts a whitespace text node in the way. The float itself is
- * pure CSS, so it costs no script and survives with JavaScript disabled.
+ * The label is associated with for/id in every variant. A bare <label>
+ * positioned over an input announces nothing to a screen reader, and focusing
+ * it by walking the DOM from the input is fragile: indented markup puts a
+ * whitespace text node in the way.
+ *
+ * There is deliberately no floating-label variant. It reads as a label until
+ * it is focused, then becomes a caption in a size the rest of the system never
+ * uses, and the label has to be moved after the control in the DOM so a
+ * sibling combinator can see the control's state — source order that exists
+ * for a CSS trick rather than for the reader. Every other Field variant here
+ * puts the label above or beside the control and keeps it there.
  */
 
 @layer pugna.components {
@@ -136,74 +142,6 @@
   }
   .pg-field__control:has(.pg-field__affix[data-pg-affix="end"]) .pg-input {
     padding-inline-end: var(--pg-space-8);
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Floating label
-   *
-   * Entirely CSS. The control needs `placeholder=" "` so `:placeholder-shown`
-   * can tell empty from filled; `:autofill` covers the browser filling the
-   * field without ever firing an input event — otherwise only detectable by
-   * polling.
-   * ------------------------------------------------------------------ */
-  .pg-field--floating {
-    gap: var(--pg-space-1);
-
-    .pg-field__control {
-      /* Room for the label to sit above the value. */
-      --pg-input-padding-block-start: var(--pg-space-5);
-    }
-
-    .pg-field__label {
-      position: absolute;
-      inset-inline-start: var(--pg-space-3);
-      inset-block-start: 50%;
-      translate: 0 -50%;
-      transform-origin: left center;
-
-      display: block;
-      max-inline-size: calc(100% - var(--pg-space-6));
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-
-      font-weight: var(--pg-weight-normal);
-      color: var(--pg-text-subtle);
-      pointer-events: none;
-
-      transition:
-        translate var(--pg-duration-fast) var(--pg-ease-standard),
-        scale var(--pg-duration-fast) var(--pg-ease-standard),
-        color var(--pg-duration-fast) var(--pg-ease-standard);
-    }
-
-    /* Label lives after the control in the DOM so a sibling combinator can
-       react to the control's state. `for`/`id` keeps them associated
-       regardless of order, so this costs nothing in accessibility. */
-    .pg-input:focus ~ .pg-field__label,
-    .pg-input:not(:placeholder-shown) ~ .pg-field__label,
-    .pg-input:autofill ~ .pg-field__label,
-    .pg-select ~ .pg-field__label,
-    .pg-textarea:focus ~ .pg-field__label,
-    .pg-textarea:not(:placeholder-shown) ~ .pg-field__label {
-      inset-block-start: var(--pg-space-2);
-      translate: 0 0;
-      scale: 0.8;
-    }
-
-    .pg-input:focus ~ .pg-field__label,
-    .pg-textarea:focus ~ .pg-field__label {
-      color: var(--pg-primary-text);
-    }
-
-    .pg-input:user-invalid ~ .pg-field__label,
-    .pg-input[aria-invalid="true"] ~ .pg-field__label {
-      color: var(--pg-danger-text);
-    }
-
-    .pg-textarea {
-      --pg-input-padding-block-start: var(--pg-space-6);
-    }
   }
 
   /* ------------------------------------------------------------------ *
