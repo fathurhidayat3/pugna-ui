@@ -78,23 +78,21 @@
       text-wrap: pretty;
     }
     .lp-cta { display: flex; flex-wrap: wrap; gap: var(--pg-space-3); margin-block-start: var(--pg-space-8); }
+    /* The same code block, sized to its one line. A hero command wants no
+       header and no room to grow, and that is the whole of the difference. */
     .lp-install {
-      display: flex; align-items: center; gap: var(--pg-space-3);
       margin-block-start: var(--pg-space-6);
-      padding: var(--pg-space-3) var(--pg-space-4);
       inline-size: fit-content;
-      background: var(--pg-surface-sunken);
-      border: 1px solid var(--pg-border-subtle);
-      border-radius: var(--pg-radius-md);
-      font-family: var(--pg-font-mono); font-size: var(--pg-text-sm);
+      max-inline-size: 100%;
     }
-    .lp-install__prompt { color: var(--pg-text-subtle); }
+    .lp-install__prompt { color: var(--pg-text-subtle); user-select: none; }
 
     /* ---- sections ---- */
-    /* Start only. Padding on both edges doubles at every boundary — 80px above
-       plus 80px below put 160px between neighbouring sections, which read as a
-       gap rather than a rhythm. One edge means the number in this file is the
-       number on screen. */
+    /* Start edge only. Spacing on both edges doubles at every boundary — two
+       adjacent sections would put 8rem between them, which reads as a gap
+       rather than a rhythm. One edge means the token in this file is the
+       distance on screen, and it is why the footer carries a start margin of
+       the same size rather than relying on the section above it. */
     .lp-section { padding-block-start: var(--pg-space-16); }
     .lp-section__head { max-inline-size: 40rem; margin-block-end: var(--pg-space-10); }
 
@@ -153,21 +151,46 @@
     .lp-pattern { text-decoration: none; color: inherit; }
     .lp-pattern p { margin: 0; color: var(--pg-text-muted); }
 
+    /* ---- component showcase ---- */
+    /* Same grid as the patterns above it, one track wider: a tile holds a set
+       of controls rather than a sentence, and at 15rem the button row wrapped
+       to three lines while the tile beside it sat half empty. */
+    .lp-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      gap: var(--pg-space-5);
+    }
+    .lp-tile__label {
+      margin: 0 0 var(--pg-space-4);
+      font-size: var(--pg-text-xs);
+      font-weight: var(--pg-weight-semibold);
+      letter-spacing: var(--pg-tracking-wider);
+      text-transform: uppercase;
+      color: var(--pg-text-muted);
+    }
+    /**
+     * Spacing and layout are separate classes on purpose.
+     *
+     * A single "row" class doing both would have to be applied to the
+     * components that only need the gap — and `display: flex` on a `.pg-field`
+     * puts its label beside its input, while a `gap` on `.pg-avatar-group`
+     * cancels the negative margins the stack is made of. A spacing utility that
+     * silently relayouts what it spaces is not a utility.
+     */
+    .lp-tile__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--pg-space-3);
+    }
+    .lp-tile__gap { margin-block-start: var(--pg-space-4); }
+
     .lp-features { display: grid; grid-template-columns: 1fr; gap: var(--pg-space-8); }
     @media (min-width: 48rem) { .lp-features { grid-template-columns: 1fr 1fr; } }
     .lp-feature__title { margin: 0 0 var(--pg-space-2); font-size: var(--pg-text-lg); letter-spacing: var(--pg-tracking-tight); }
     .lp-feature p { margin: 0; color: var(--pg-text-muted); }
     code { font-family: var(--pg-font-mono); font-size: 0.9em; }
 
-    .lp-code {
-      margin: 0; padding: var(--pg-space-6);
-      background: var(--pg-surface-sunken);
-      border: 1px solid var(--pg-border-subtle);
-      border-radius: var(--pg-radius-lg);
-      overflow-x: auto;
-      font-family: var(--pg-font-mono); font-size: var(--pg-text-sm);
-      line-height: var(--pg-leading-relaxed);
-    }
 
     .lp-swatches { display: flex; gap: var(--pg-space-3); }
     /* Each swatch carries its own data-pg-theme, so --pg-primary-solid-bg
@@ -182,6 +205,10 @@
 
     .lp-foot {
       display: flex; flex-wrap: wrap; gap: var(--pg-space-5);
+      /* The same start-edge rhythm every section uses, for the same reason: the
+         footer is one more boundary, and reading its divider straight off the
+         end of the last section is what made the page stop rather than end. */
+      margin-block-start: var(--pg-space-16);
       padding-block: var(--pg-space-10);
       border-block-start: 1px solid var(--pg-border-subtle);
       color: var(--pg-text-muted); font-size: var(--pg-text-sm);
@@ -214,8 +241,8 @@
             Pugna UI is a stylesheet and a few optional behaviors. The classes are the API,
             so it works in Rails, Django, Laravel, Astro, React, or a single HTML file.
           </p>
-          <div class="lp-install">
-            <span class="lp-install__prompt">$</span><span>npm install pugna-ui</span>
+          <div class="pg-code lp-install">
+            <pre class="pg-code__pre"><code><span class="lp-install__prompt">$ </span>npm install pugna-ui</code></pre>
           </div>
           <div class="lp-cta">
             <a class="pg-btn pg-btn--lg" href="./preview/index.html">Read the docs</a>
@@ -338,6 +365,171 @@
         </div>
       </section>
 
+      <!--
+        A handful of real components, not a picture of them.
+
+        Everything in this section is the shipped stylesheet doing its job, so
+        it answers the theme switcher above and the dark toggle in the header
+        like the rest of the page. Only components that need no behavior are
+        here: a menu or a set of tabs on a landing page would be a control that
+        does nothing when pressed, which undersells the library rather than
+        showing it.
+      -->
+      <section class="lp-section" id="components" aria-labelledby="lp-components-h">
+        <div class="lp-section__head">
+          <h2 class="lp-section__title" id="lp-components-h">The parts, up close</h2>
+          <p class="lp-section__lede">
+            Two dozen components, all driven by classes and all themed by the same tokens.
+            These are live: change the theme above, or the colour scheme in the header, and
+            every one of them follows.
+          </p>
+        </div>
+
+        <div class="lp-showcase">
+          <div class="pg-card lp-tile">
+            <div class="pg-card__body">
+              <p class="lp-tile__label">Fields</p>
+              <div class="pg-field">
+                <label class="pg-field__label" for="lp-amount">Amount</label>
+                <div class="pg-field__control">
+                  <span class="pg-field__affix" data-pg-affix="start">Rp</span>
+                  <input class="pg-input" id="lp-amount" type="text" value="3.450.000">
+                </div>
+              </div>
+              <div class="pg-field lp-tile__gap">
+                <label class="pg-field__label" for="lp-email">Send receipt to</label>
+                <div class="pg-field__control">
+                  <input class="pg-input" id="lp-email" type="email" value="finance@aksara"
+                         aria-invalid="true" aria-describedby="lp-email-err">
+                </div>
+                <p class="pg-field__error" id="lp-email-err">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.5v.5"/></svg>
+                  Enter a valid email address.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-card lp-tile">
+            <div class="pg-card__body">
+              <p class="lp-tile__label">Choice controls</p>
+              <div class="pg-choice">
+                <input class="pg-checkbox" type="checkbox" id="lp-cb" checked>
+                <label for="lp-cb">Email me a receipt</label>
+              </div>
+              <div class="pg-choice lp-tile__gap">
+                <input class="pg-radio" type="radio" name="lp-plan" id="lp-r1" checked>
+                <label for="lp-r1">Monthly</label>
+              </div>
+              <div class="pg-choice">
+                <input class="pg-radio" type="radio" name="lp-plan" id="lp-r2">
+                <label for="lp-r2">Yearly</label>
+              </div>
+              <div class="pg-choice lp-tile__gap">
+                <input class="pg-switch" type="checkbox" id="lp-sw" checked>
+                <label for="lp-sw">Auto-renew</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-card lp-tile">
+            <div class="pg-card__body">
+              <p class="lp-tile__label">Actions</p>
+              <div class="lp-tile__row">
+                <button class="pg-btn pg-btn--sm" type="button">Save</button>
+                <button class="pg-btn pg-btn--sm pg-btn--subtle" type="button">Subtle</button>
+                <button class="pg-btn pg-btn--sm pg-btn--outline pg-btn--neutral" type="button">Outline</button>
+              </div>
+              <div class="lp-tile__row lp-tile__gap">
+                <button class="pg-btn pg-btn--sm pg-btn--subtle pg-btn--danger" type="button">Delete</button>
+                <button class="pg-btn pg-btn--sm" type="button" data-pg-loading>Saving</button>
+                <button class="pg-btn pg-btn--sm" type="button" disabled>Disabled</button>
+              </div>
+              <div class="pg-btn-group lp-tile__gap" role="group" aria-label="View">
+                <button class="pg-btn pg-btn--sm pg-btn--outline pg-btn--neutral" type="button" aria-pressed="true">Day</button>
+                <button class="pg-btn pg-btn--sm pg-btn--outline pg-btn--neutral" type="button" aria-pressed="false">Week</button>
+                <button class="pg-btn pg-btn--sm pg-btn--outline pg-btn--neutral" type="button" aria-pressed="false">Month</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-card lp-tile">
+            <div class="pg-card__body">
+              <p class="lp-tile__label">Records</p>
+              <table class="pg-table pg-table--compact">
+                <thead>
+                  <tr><th>Invoice</th><th>Status</th><th data-pg-numeric>Amount</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>INV-101</td>
+                    <td><span class="pg-badge pg-badge--success">Paid</span></td>
+                    <td data-pg-numeric>3.450.000</td>
+                  </tr>
+                  <tr>
+                    <td>INV-102</td>
+                    <td><span class="pg-badge pg-badge--warning">Pending</span></td>
+                    <td data-pg-numeric>6.900.000</td>
+                  </tr>
+                  <tr>
+                    <td>INV-103</td>
+                    <td><span class="pg-badge pg-badge--danger">Overdue</span></td>
+                    <td data-pg-numeric>10.350.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pg-card lp-tile">
+            <div class="pg-card__body">
+              <p class="lp-tile__label">Navigation</p>
+              <nav class="pg-breadcrumb" aria-label="Breadcrumb">
+                <ol class="pg-breadcrumb__list">
+                  <li class="pg-breadcrumb__item"><a href="#components">Home</a></li>
+                  <li class="pg-breadcrumb__item"><a href="#components">Invoices</a></li>
+                  <li class="pg-breadcrumb__item"><span aria-current="page">INV-101</span></li>
+                </ol>
+              </nav>
+              <nav class="pg-pagination lp-tile__gap" aria-label="Pagination">
+                <a class="pg-pagination__item" href="#components" rel="prev" aria-label="Previous page">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+                </a>
+                <a class="pg-pagination__item" href="#components" data-pg-page>1</a>
+                <a class="pg-pagination__item" href="#components" aria-current="page">2</a>
+                <a class="pg-pagination__item" href="#components" data-pg-page>3</a>
+                <span class="pg-pagination__gap" aria-hidden="true">&#8230;</span>
+                <a class="pg-pagination__item" href="#components" rel="next" aria-label="Next page">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+                </a>
+              </nav>
+              <div class="pg-avatar-group lp-tile__gap">
+                <span class="pg-avatar pg-avatar--sm">FH</span>
+                <span class="pg-avatar pg-avatar--sm pg-avatar--accent">AK</span>
+                <span class="pg-avatar pg-avatar--sm pg-avatar--success">DP</span>
+                <span class="pg-avatar pg-avatar--sm pg-avatar--count">+7</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-card lp-tile">
+            <div class="pg-card__body">
+              <p class="lp-tile__label">In progress</p>
+              <label class="pg-field__label" for="lp-progress">Importing invoices</label>
+              <progress class="pg-progress" id="lp-progress" value="70" max="100"></progress>
+              <div class="pg-skeleton-group pg-skeleton-group--row lp-tile__gap" aria-hidden="true">
+                <span class="pg-skeleton pg-skeleton--circle"></span>
+                <div class="pg-skeleton-group" style="flex:1">
+                  <span class="pg-skeleton pg-skeleton--heading"></span>
+                  <span class="pg-skeleton pg-skeleton--text"></span>
+                  <span class="pg-skeleton pg-skeleton--text"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Patterns are reference screens a reader copies, so all of them are
            reachable — linking only the dashboard undersold the set. -->
       <section class="lp-section" id="patterns" aria-labelledby="lp-patterns-h">
@@ -402,18 +594,6 @@
         </div>
       </section>
 
-      <section class="lp-section" aria-labelledby="lp-start-h">
-        <div class="lp-section__head">
-          <h2 class="lp-section__title" id="lp-start-h">Start</h2>
-        </div>
-        <pre class="lp-code"><code>npm  install pugna-ui
-pnpm add     pugna-ui
-yarn add     pugna-ui
-bun  add     pugna-ui</code></pre>
-        <pre class="lp-code" style="margin-block-start: var(--pg-space-5)"><code>&lt;link rel="stylesheet" href="node_modules/pugna-ui/dist/pugna.css"&gt;
-
-&lt;button class="pg-btn"&gt;Save&lt;/button&gt;</code></pre>
-      </section>
     </main>
 
     <footer class="lp-foot">
