@@ -26,7 +26,27 @@ const DOCS = resolve(ROOT, "preview");
  *    what counts, not adjacency.
  */
 
-const files = readdirSync(DOCS).filter((name) => name.endsWith(".html")).sort();
+/**
+ * Documentation pages only — Patterns are excluded, and the test that follows
+ * would otherwise be asking the wrong question of them.
+ *
+ * A Pattern is a composed example: a whole working screen, not a component
+ * with variants to copy. Requiring a snippet beside every heading on one would
+ * mean pasting an entire settings page into a code block, which nobody wants
+ * to read and nobody would keep in step with the markup above it.
+ *
+ * The test is structural rather than a filename list, so it stays true as
+ * Patterns are added: a documentation page loads the docs chrome, and a
+ * Pattern deliberately does not, because it is demonstrating what a real
+ * application looks like rather than documenting a component.
+ */
+const isDocumentationPage = (name: string) =>
+  readFileSync(resolve(DOCS, name), "utf8").includes("_docs.css");
+
+const files = readdirSync(DOCS)
+  .filter((name) => name.endsWith(".html"))
+  .filter(isDocumentationPage)
+  .sort();
 
 const strip = (html: string) =>
   html.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();

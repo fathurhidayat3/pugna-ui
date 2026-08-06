@@ -29,16 +29,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pugna UI — a design system that doesn't come with a framework</title>
   <meta name="description" content="CSS and optional headless behaviors for admin interfaces. Works in Rails, Django, Laravel, Astro, React, or a plain HTML file. Five themes, light and dark, from one stylesheet.">
+  <link rel="stylesheet" href="./preview/_font.css">
   <link rel="stylesheet" href="./dist/pugna.css">
   <style>
-    @font-face {
-      font-family: "Figtree";
-      font-style: normal;
-      font-weight: 400 700;
-      font-display: swap;
-      src: url("./preview/fonts/figtree-latin-var.woff2") format("woff2");
-    }
-
     body {
       margin: 0;
       background: var(--pg-surface-canvas);
@@ -110,17 +103,6 @@
       text-wrap: balance;
     }
     .lp-section__lede { margin-block: var(--pg-space-4) 0; color: var(--pg-text-muted); text-wrap: pretty; }
-
-    /* ---- fit / not-fit ---- */
-    .lp-fit { display: grid; grid-template-columns: 1fr; gap: var(--pg-space-6); }
-    @media (min-width: 48rem) { .lp-fit { grid-template-columns: 1fr 1fr; } }
-    .lp-fit__card { padding: var(--pg-space-8); border-radius: var(--pg-radius-lg); border: 1px solid var(--pg-border-subtle); }
-    .lp-fit__card--yes { background: var(--pg-success-subtle-bg); border-color: var(--pg-success-border); }
-    .lp-fit__card--no { background: var(--pg-surface-sunken); }
-    .lp-fit__title { margin: 0 0 var(--pg-space-5); font-size: var(--pg-text-lg); letter-spacing: var(--pg-tracking-tight); }
-    .lp-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--pg-space-4); }
-    .lp-list li { display: flex; gap: var(--pg-space-3); }
-    .lp-list svg { flex-shrink: 0; margin-block-start: 0.15em; }
 
     /* ---- theme proof ---- */
     .lp-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--pg-space-6); }
@@ -243,52 +225,6 @@
           <div class="pg-card__footer pg-card__footer--actions">
             <button class="pg-btn pg-btn--ghost pg-btn--neutral">Cancel</button>
             <button class="pg-btn">Send invoice</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Who it is for, stated plainly. A reader deciding in ten seconds is
-           better served by an honest boundary than by a feature list. -->
-      <section class="lp-section" aria-labelledby="lp-fit-h">
-        <div class="lp-section__head">
-          <h2 class="lp-section__title" id="lp-fit-h">Is this for you?</h2>
-        </div>
-
-        <div class="lp-fit">
-          <div class="lp-fit__card lp-fit__card--yes">
-            <h3 class="lp-fit__title">Use it if</h3>
-            <ul class="lp-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 7"/></svg>
-                <span>You're building an admin or dashboard UI outside React.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 7"/></svg>
-                <span>You want theming and dark mode without a second build.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 7"/></svg>
-                <span>You'd rather own your markup than learn a component API.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="lp-fit__card lp-fit__card--no">
-            <h3 class="lp-fit__title">Fits around what you have</h3>
-            <ul class="lp-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-                <span>Already using Tailwind or your own CSS? Pugna sits in a cascade layer, so your rules win without <code>!important</code>.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-                <span>In React or Vue? Attach a behavior in an effect, detach on unmount. No wrapper package to install.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-                <span>Need a combobox? A native <code>&lt;select&gt;</code> is styled and is the recommended default.</span>
-              </li>
-            </ul>
           </div>
         </div>
       </section>

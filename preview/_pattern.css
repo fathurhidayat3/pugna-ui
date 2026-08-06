@@ -1,0 +1,141 @@
+/**
+ * Shared furniture for Pattern pages.
+ *
+ * A Pattern is a composed example built from Components (CONTEXT.md), so it is
+ * deliberately standalone: it loads the library and this file, never the docs
+ * chrome in `_docs.css`. A pattern wearing documentation styling stops being a
+ * demonstration of what a real application looks like.
+ *
+ * This file exists because the first pattern reached for inline `style`
+ * attributes for every stat grid and toolbar. That works once and rots on the
+ * second page — the same three-column grid ends up written three slightly
+ * different ways, and a token change cannot be applied by editing one place.
+ *
+ * The rule that keeps this honest: nothing here restyles a `pg-` component.
+ * These are page-level arrangements only — grids, toolbars, spacing between
+ * regions. If a component looks wrong inside a pattern, the fix belongs in
+ * src/styles, not here.
+ *
+ * Everything reads Pugna's own tokens, so patterns follow the active theme,
+ * colour scheme and density like anything else.
+ */
+
+/* A row of summary figures above the main content. */
+.pat-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--pg-space-4);
+  margin-block-end: var(--pg-space-6);
+}
+
+.pat-stat__label {
+  margin: 0;
+  font-size: var(--pg-text-xs);
+  font-weight: var(--pg-weight-semibold);
+  letter-spacing: var(--pg-tracking-wider);
+  text-transform: uppercase;
+  color: var(--pg-text-muted);
+}
+
+.pat-stat__value {
+  margin-block: var(--pg-space-1) var(--pg-space-2);
+  font-size: var(--pg-text-2xl);
+  font-weight: var(--pg-weight-bold);
+  line-height: var(--pg-leading-tight);
+  /* Figures in a row of cards must not shift width as they change. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* Search, filters and a primary action, above a table or list. */
+.pat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--pg-space-3);
+  margin-block-end: var(--pg-space-5);
+}
+
+.pat-toolbar__search { flex: 1 1 16rem; min-inline-size: 0; }
+.pat-toolbar__spacer { margin-inline-start: auto; }
+
+/* A cell holding an avatar beside a name. */
+.pat-person {
+  display: flex;
+  align-items: center;
+  gap: var(--pg-space-3);
+}
+
+/* Settings: a sidebar of sections beside the active panel. */
+.pat-settings {
+  display: grid;
+  gap: var(--pg-space-6);
+}
+
+.pat-section + .pat-section {
+  margin-block-start: var(--pg-space-6);
+}
+
+.pat-section__head {
+  margin-block-end: var(--pg-space-5);
+  max-inline-size: 44rem;
+}
+
+.pat-section__title {
+  margin: 0 0 var(--pg-space-1);
+  font-size: var(--pg-text-lg);
+  letter-spacing: var(--pg-tracking-tight);
+}
+
+.pat-section__hint {
+  margin: 0;
+  font-size: var(--pg-text-sm);
+  color: var(--pg-text-muted);
+  text-wrap: pretty;
+}
+
+/* Stacked rows of a label/control pair, divided. */
+.pat-rows { display: grid; }
+
+.pat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pg-space-4);
+  padding-block: var(--pg-space-5);
+}
+
+.pat-row + .pat-row { border-block-start: 1px solid var(--pg-border-subtle); }
+
+.pat-row__text { flex: 1 1 18rem; min-inline-size: 0; }
+.pat-row__title { margin: 0; font-weight: var(--pg-weight-semibold); }
+.pat-row__hint {
+  margin: var(--pg-space-1) 0 0;
+  font-size: var(--pg-text-sm);
+  color: var(--pg-text-muted);
+  text-wrap: pretty;
+}
+
+/* Two fields side by side where the pair reads as one thing. */
+.pat-fieldpair {
+  display: grid;
+  gap: var(--pg-space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) {
+  .pat-fieldpair { grid-template-columns: 1fr 1fr; }
+}
+
+/* The destructive region at the foot of a settings page. */
+.pat-danger {
+  border-color: var(--pg-danger-border);
+}
+
+.pat-formfoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--pg-space-3);
+  margin-block-start: var(--pg-space-6);
+}

@@ -77,7 +77,11 @@ export const nav = [
   },
   {
     label: "Patterns",
-    items: [{ label: "Admin dashboard", href: "app.html" }],
+    items: [
+      { label: "Admin dashboard", href: "app.html" },
+      { label: "Content list", href: "content-list.html" },
+      { label: "Settings", href: "settings.html" },
+    ],
   },
 ];
 
