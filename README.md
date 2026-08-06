@@ -89,6 +89,26 @@ webfont arrives, though it sets about 3% wider, so line breaks can still move.
 | `pugna-ui/tokens.css` | Tokens only, no component styles |
 | `pugna-ui/scss` | Sass sources, for building your own subset |
 
+Behaviors are ESM. Modern Node (20.19+, 22.12+) can `require()` them; older
+runtimes need `import`.
+
+## Working with an AI assistant
+
+A class API has one failure mode nothing else catches: a class that does not
+exist parses fine, matches no rule, and renders an unstyled element with an
+empty console. No linter knows which strings are class names, and no type
+checker sees inside one.
+
+```bash
+npx pugna check              # every pg- class you use is one that exists
+npx pugna init               # set your assistant up (AGENTS.md, CLAUDE.md, .cursorrules)
+npx pugna component fab      # print a component's markup
+```
+
+`check` exits non-zero, so it belongs in CI whether or not an assistant wrote
+the markup. The full reference an assistant reads ships in the package as
+`llms.txt` and `llms-full.txt`, so it always describes the installed version.
+
 ## Theming
 
 Themes and color schemes are independent. Set either on any element, and the

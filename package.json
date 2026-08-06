@@ -39,7 +39,8 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/pugna.js"
+      "import": "./dist/pugna.js",
+      "default": "./dist/pugna.js"
     },
     "./css": "./dist/pugna.css",
     "./tokens.css": "./dist/tokens.css",
@@ -66,7 +67,8 @@
     "test:watch": "node node_modules/vitest/vitest.mjs",
     "typecheck": "tsc --noEmit",
     "build:docs-index": "node scripts/build-docs-index.mjs",
-    "build:llms": "node scripts/build-llms.mjs"
+    "build:llms": "node scripts/build-llms.mjs",
+    "prepack": "npm run build && npm test && npm run typecheck"
   },
   "devDependencies": {
     "happy-dom": "^15.11.7",
