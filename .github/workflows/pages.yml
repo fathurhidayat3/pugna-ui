@@ -58,18 +58,11 @@ jobs:
           # directories whose names begin with an underscore — _docs.css,
           # _shell.js and _nav.js among them.
           touch _site/.nojekyll
-          cat > _site/index.html <<'HTML'
-          <!doctype html>
-          <html lang="en">
-          <head>
-          <meta charset="utf-8">
-          <title>Pugna</title>
-          <link rel="canonical" href="./preview/index.html">
-          <meta http-equiv="refresh" content="0; url=./preview/index.html">
-          </head>
-          <body><p><a href="./preview/index.html">Continue to the documentation</a>.</p></body>
-          </html>
-          HTML
+          # The landing page is a real file at the repo root, so what is
+          # previewed locally is byte-for-byte what deploys. It was a heredoc
+          # here once, which meant the site's front page could not be opened,
+          # styled or reviewed as HTML.
+          cp index.html _site/index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:

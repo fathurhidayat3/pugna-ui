@@ -1,4 +1,4 @@
-# Pugna
+# Pugna UI
 
 ![license](https://img.shields.io/badge/license-MIT-blue.svg)
 
@@ -13,6 +13,18 @@ dark, switchable at runtime from a single stylesheet.
 
 ```bash
 npm install pugna-ui
+```
+
+```bash
+pnpm add pugna-ui
+```
+
+```bash
+yarn add pugna-ui
+```
+
+```bash
+bun add pugna-ui
 ```
 
 ## Use
@@ -121,7 +133,7 @@ Not an afterthought. Several components are shaped by it:
 npm install
 node scripts/build.mjs
 npm test
-npm run dev        # preview pages at /preview
+npm run dev        # landing page at /, documentation at /preview
 ```
 
 Build the whole thing with `node scripts/build.mjs`. On Windows, chaining
