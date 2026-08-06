@@ -5,7 +5,11 @@ node_modules/
 # running the generator and makes ramp changes reviewable in a diff.
 dist/
 
-package-lock.json
+# package-lock.json is deliberately NOT ignored. It pins the dev toolchain so
+# CI installs what was last verified locally, and `npm ci` requires it. It has
+# no effect on consumers: npm ignores a dependency's lockfile, and `files`
+# excludes it from the published tarball either way.
+
 # Generated from the docs HTML by scripts/build-docs-index.mjs. Committed
 # deliberately: the preview is served as static files, so the index has to be
 # present without running a build first.
