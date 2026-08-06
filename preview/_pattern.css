@@ -331,7 +331,15 @@
   gap: var(--pg-space-5);
   margin-block-end: var(--pg-space-6);
 }
-.pat-shop__filters { display: flex; flex-wrap: wrap; gap: var(--pg-space-3); }
+/* A filter row stays a row. Left to wrap it stacked into a column floating
+   above the grid, which reads as a mistake rather than a control group. */
+.pat-shop__filters {
+  display: flex;
+  align-items: end;
+  gap: var(--pg-space-3);
+  flex-shrink: 0;
+}
+.pat-shop__filters .pg-field { inline-size: 10rem; }
 .pat-shop__pagination { margin-block-start: var(--pg-space-8); }
 
 /* ---- hero banner ---- */
@@ -354,26 +362,61 @@
   gap: var(--pg-space-5);
 }
 
-.pat-product { overflow: hidden; }
+/**
+ * The badge sits on the image, not in the body.
+ *
+ * In the body it pushed the name down, so a card with a tag and a card without
+ * started their titles on different lines and a row of products read as
+ * ragged. On the image the tag costs the body no height at all, and every
+ * name, spec and price across the row lines up.
+ */
+.pat-product {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pat-product__media { position: relative; display: block; }
+
+.pat-product__tag {
+  position: absolute;
+  inset-block-start: var(--pg-space-3);
+  inset-inline-start: var(--pg-space-3);
+}
 
 .pat-product__image {
   display: block;
   aspect-ratio: 4 / 3;
   background: linear-gradient(135deg, var(--pg-primary-200), var(--pg-accent-200));
 }
-.pat-product__image[data-tone="1"] { background: linear-gradient(135deg, var(--pg-accent-200), var(--pg-neutral-200)); }
-.pat-product__image[data-tone="2"] { background: linear-gradient(135deg, var(--pg-neutral-200), var(--pg-primary-200)); }
-.pat-product__image[data-tone="3"] { background: linear-gradient(135deg, var(--pg-primary-100), var(--pg-accent-300)); }
+.pat-product__media[data-tone="1"] .pat-product__image { background: linear-gradient(135deg, var(--pg-accent-200), var(--pg-neutral-200)); }
+.pat-product__media[data-tone="2"] .pat-product__image { background: linear-gradient(135deg, var(--pg-neutral-200), var(--pg-primary-200)); }
+.pat-product__media[data-tone="3"] .pat-product__image { background: linear-gradient(135deg, var(--pg-primary-100), var(--pg-accent-300)); }
+
+/* One rhythm for all three lines, and the price pinned to the foot so cards of
+   unequal name length still align their prices across a row. */
+.pat-product__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pg-space-1);
+}
 
 .pat-product__name {
-  margin: var(--pg-space-2) 0 var(--pg-space-1);
+  margin: 0;
   font-size: var(--pg-text-md);
+  line-height: var(--pg-leading-snug);
   letter-spacing: var(--pg-tracking-tight);
 }
+
 .pat-product__spec { margin: 0; font-size: var(--pg-text-sm); color: var(--pg-text-muted); }
+
 .pat-product__price {
-  margin: var(--pg-space-3) 0 0;
+  margin-block-start: auto;
+  padding-block-start: var(--pg-space-3);
   font-weight: var(--pg-weight-bold);
+  /* Not data-pg-numeric: the reset right-aligns that, which is correct in a
+     table column and wrong under a left-aligned product name. */
   font-variant-numeric: tabular-nums;
 }
 

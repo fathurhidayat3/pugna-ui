@@ -155,7 +155,7 @@
           <span class="pat-thumb" aria-hidden="true"></span>
           <div class="pg-list__content">
             <p class="pg-list__title">Larsen standing desk</p>
-            <p class="pg-list__meta">Oak · 140 × 70</p>
+            <p class="pg-list__meta">Oak · 140 × 70 cm</p>
           </div>
           <span data-pg-numeric>Rp 8.900.000</span>
         </li>
@@ -179,25 +179,27 @@
     import { autoInit } from "../dist/pugna.js";
 
     const products = [
-      ["Larsen standing desk", "Oak · 140 × 70", "8.900.000", "Bestseller", "success"],
+      ["Larsen standing desk", "Oak · 140 × 70 cm", "8.900.000", "Bestseller", "success"],
       ["Ridge task chair", "Charcoal, adjustable", "3.450.000", "", ""],
-      ["Meja lipat Sana", "Walnut · 120 × 60", "4.200.000", "Low stock", "warning"],
-      ["Kolom shelving unit", "Steel · 5 tiers", "5.750.000", "", ""],
-      ["Pilar monitor arm", "Single, clamp", "1.150.000", "New", "info"],
-      ["Anyam desk mat", "Woven, 90 × 40", "690.000", "", ""],
-      ["Terang task lamp", "Warm dim", "1.480.000", "", ""],
-      ["Sudut corner desk", "Oak · 160 × 120", "11.300.000", "Made to order", "neutral"],
+      ["Halden folding desk", "Walnut · 120 × 60 cm", "4.200.000", "Low stock", "warning"],
+      ["Vantage shelving unit", "Steel · five tiers", "5.750.000", "", ""],
+      ["Arc monitor arm", "Single, clamp mount", "1.150.000", "New", "info"],
+      ["Weave desk mat", "Felt · 90 × 40 cm", "690.000", "", ""],
+      ["Beacon task lamp", "Warm dimmable", "1.480.000", "", ""],
+      ["Meridian corner desk", "Oak · 160 × 120 cm", "11.300.000", "Made to order", "neutral"],
     ];
 
     document.getElementById("products").innerHTML = products.map(
       ([name, spec, price, tag, intent], i) => `
       <article class="pg-card pg-card--interactive pat-product">
-        <span class="pat-product__image" data-tone="${i % 4}" aria-hidden="true"></span>
-        <div class="pg-card__body">
-          ${tag ? `<span class="pg-badge pg-badge--${intent}">${tag}</span>` : ""}
+        <span class="pat-product__media" data-tone="${i % 4}">
+          <span class="pat-product__image" aria-hidden="true"></span>
+          ${tag ? `<span class="pg-badge pg-badge--${intent} pg-badge--solid pat-product__tag">${tag}</span>` : ""}
+        </span>
+        <div class="pg-card__body pat-product__body">
           <h3 class="pat-product__name">${name}</h3>
           <p class="pat-product__spec">${spec}</p>
-          <p class="pat-product__price" data-pg-numeric>Rp ${price}</p>
+          <p class="pat-product__price">Rp ${price}</p>
         </div>
       </article>`
     ).join("");
