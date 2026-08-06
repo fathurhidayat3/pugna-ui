@@ -4,10 +4,13 @@
   "description": "A framework-agnostic design system: themeable CSS, design tokens, and headless behaviors that work in any SSR or CSR app.",
   "author": "Fathur Hidayat",
   "license": "MIT",
-  "homepage": "https://github.com/aljazari-studio/pugna",
+  "homepage": "https://fathurhidayat3.github.io/pugna-ui/",
+  "bugs": {
+    "url": "https://github.com/fathurhidayat3/pugna-ui/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aljazari-studio/pugna.git"
+    "url": "git+https://github.com/fathurhidayat3/pugna-ui.git"
   },
   "keywords": [
     "design-system",
