@@ -2,32 +2,35 @@
 <!--
   The site's front door.
 
-  Deliberately outside preview/ and deliberately not built on `.pg-app`. The
-  documentation shell owns a sidebar, a scroll-spy and a theme control for its
-  own purposes; a landing page wearing that chrome reads as a documentation
-  page with a headline on it.
+  Deliberately outside preview/ and not built on `.pg-app`: the documentation
+  shell owns a sidebar and a scroll-spy, and a landing page wearing that chrome
+  reads as a documentation page with a headline on it.
 
   It lives at the repo root so the path it is authored at and the path it is
-  served from are the same one. Vite's dev server serves the repo root, and the
-  Pages workflow copies this file to the site root, so `./dist/pugna.css` and
-  `./preview/index.html` resolve identically in both.
+  served from are the same one — Vite serves the repo root, Pages copies this
+  file to the site root, and `./dist/pugna.css` resolves in both.
 
-  The page argues by demonstration rather than assertion. Two sections do the
-  real work and neither is decoration: five themes rendered SIMULTANEOUSLY from
-  one stylesheet, and a light and dark panel side by side on one page. Both are
-  per-subtree token overrides — the thing a competing stylesheet needs a second
-  build for — so the reader sees the claim rather than reads it.
+  Two rules for anyone editing it.
+
+  1. Only spacing tokens that EXIST. The scale skips numbers: 1-6, 8, 10, 12,
+     16, 20, 24. There is no --pg-space-7 or --pg-space-9, and a var() naming a
+     token that does not exist makes the whole declaration invalid — the gap
+     silently becomes zero rather than falling back. That is what made the
+     first version of this page look cramped. → tests/token-references.test.ts
+
+  2. Show, do not tell. Five themes rendered at once and a light/dark pair on
+     one page are things a stylesheet needing a build per theme cannot do at
+     all, so they argue better than any paragraph. Prose gets cut; the demos
+     stay.
 -->
 <html lang="en" data-pg-theme="default">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pugna UI — a framework-agnostic design system</title>
-  <meta name="description" content="A themeable stylesheet, a token set, and headless behaviors. You write the markup; Pugna styles it. Five themes, light and dark, from one stylesheet. Zero runtime dependencies.">
+  <title>Pugna UI — a design system that doesn't come with a framework</title>
+  <meta name="description" content="CSS and optional headless behaviors for admin interfaces. Works in Rails, Django, Laravel, Astro, React, or a plain HTML file. Five themes, light and dark, from one stylesheet.">
   <link rel="stylesheet" href="./dist/pugna.css">
   <style>
-    /* Page furniture only. Values come from Pugna tokens — a landing page for a
-       token system that hardcodes its own spacing argues against itself. */
     @font-face {
       font-family: "Figtree";
       font-style: normal;
@@ -45,68 +48,46 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .lp { inline-size: min(70rem, 100% - var(--pg-space-8)); margin-inline: auto; }
+    .lp { inline-size: min(68rem, 100% - var(--pg-space-8)); margin-inline: auto; }
 
     /* ---- top bar ---- */
-    /* Wraps rather than overflowing: the brand, three links and the scheme
-       switch do not fit on a 375px viewport, and a page about layout should
-       not push its own header off-screen. */
     .lp-bar {
       display: flex; align-items: center; flex-wrap: wrap;
-      gap: var(--pg-space-3) var(--pg-space-5);
-      padding-block: var(--pg-space-5);
+      gap: var(--pg-space-4) var(--pg-space-6);
+      padding-block: var(--pg-space-6);
     }
-    .lp-bar__brand { display: flex; align-items: center; gap: var(--pg-space-2); font-weight: var(--pg-weight-bold); letter-spacing: var(--pg-tracking-tight); }
-    .lp-bar__mark {
-      inline-size: var(--pg-space-6); block-size: var(--pg-space-6);
-      border-radius: var(--pg-radius-md);
-      background: var(--pg-primary-solid-bg);
-    }
-    .lp-bar__links {
-      margin-inline-start: auto; display: flex; align-items: center; flex-wrap: wrap;
-      gap: var(--pg-space-3) var(--pg-space-4);
-    }
+    .lp-bar__brand { display: flex; align-items: center; gap: var(--pg-space-3); font-weight: var(--pg-weight-bold); letter-spacing: var(--pg-tracking-tight); }
+    .lp-bar__mark { inline-size: 1.5rem; block-size: 1.5rem; border-radius: var(--pg-radius-md); background: var(--pg-primary-solid-bg); }
+    .lp-bar__links { margin-inline-start: auto; display: flex; align-items: center; flex-wrap: wrap; gap: var(--pg-space-4) var(--pg-space-5); }
     .lp-bar__link { color: var(--pg-text-muted); text-decoration: none; font-size: var(--pg-text-sm); }
     .lp-bar__link:hover { color: var(--pg-text-default); }
 
     /* ---- hero ---- */
     .lp-hero {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--pg-space-9);
-      padding-block: var(--pg-space-9) var(--pg-space-8);
+      display: grid; grid-template-columns: 1fr;
+      gap: var(--pg-space-12);
+      padding-block: var(--pg-space-16) var(--pg-space-12);
       align-items: center;
     }
-    @media (min-width: 60rem) {
-      .lp-hero { grid-template-columns: 1.05fr 0.95fr; gap: var(--pg-space-10); }
-    }
-
-    .lp-eyebrow {
-      display: inline-flex; align-items: center; gap: var(--pg-space-2);
-      margin-block-end: var(--pg-space-5);
-      font-size: var(--pg-text-sm); font-weight: var(--pg-weight-semibold);
-      color: var(--pg-primary-text);
+    @media (min-width: 62rem) {
+      .lp-hero { grid-template-columns: 1.1fr 0.9fr; gap: var(--pg-space-16); }
     }
     .lp-title {
       margin: 0;
-      font-size: clamp(2.5rem, 5.5vw, 3.75rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      text-wrap: balance;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance;
     }
-    .lp-title em { font-style: normal; color: var(--pg-primary-text); }
     .lp-lede {
-      margin-block: var(--pg-space-5) 0;
-      max-inline-size: 34rem;
+      margin-block: var(--pg-space-6) 0;
+      max-inline-size: 33rem;
       font-size: var(--pg-text-lg);
       color: var(--pg-text-muted);
       text-wrap: pretty;
     }
-    .lp-cta { display: flex; flex-wrap: wrap; gap: var(--pg-space-3); margin-block-start: var(--pg-space-7); }
-
+    .lp-cta { display: flex; flex-wrap: wrap; gap: var(--pg-space-3); margin-block-start: var(--pg-space-8); }
     .lp-install {
       display: flex; align-items: center; gap: var(--pg-space-3);
-      margin-block-start: var(--pg-space-5);
+      margin-block-start: var(--pg-space-6);
       padding: var(--pg-space-3) var(--pg-space-4);
       inline-size: fit-content;
       background: var(--pg-surface-sunken);
@@ -116,62 +97,64 @@
     }
     .lp-install__prompt { color: var(--pg-text-subtle); }
 
-    /* ---- section furniture ---- */
-    .lp-section { padding-block: var(--pg-space-10); }
-    .lp-section__head { max-inline-size: 42rem; margin-block-end: var(--pg-space-7); }
+    /* ---- sections ---- */
+    .lp-section { padding-block: var(--pg-space-20); }
+    .lp-section__head { max-inline-size: 40rem; margin-block-end: var(--pg-space-10); }
     .lp-section__title {
       margin: 0; font-size: var(--pg-text-3xl);
       letter-spacing: var(--pg-tracking-tight); line-height: var(--pg-leading-tight);
       text-wrap: balance;
     }
-    .lp-section__lede { margin-block: var(--pg-space-3) 0; color: var(--pg-text-muted); text-wrap: pretty; }
+    .lp-section__lede { margin-block: var(--pg-space-4) 0; color: var(--pg-text-muted); text-wrap: pretty; }
 
-    /* ---- the five-theme proof ---- */
-    .lp-themes {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-      gap: var(--pg-space-4);
-    }
+    /* ---- fit / not-fit ---- */
+    .lp-fit { display: grid; grid-template-columns: 1fr; gap: var(--pg-space-6); }
+    @media (min-width: 48rem) { .lp-fit { grid-template-columns: 1fr 1fr; } }
+    .lp-fit__card { padding: var(--pg-space-8); border-radius: var(--pg-radius-lg); border: 1px solid var(--pg-border-subtle); }
+    .lp-fit__card--yes { background: var(--pg-success-subtle-bg); border-color: var(--pg-success-border); }
+    .lp-fit__card--no { background: var(--pg-surface-sunken); }
+    .lp-fit__title { margin: 0 0 var(--pg-space-5); font-size: var(--pg-text-lg); letter-spacing: var(--pg-tracking-tight); }
+    .lp-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--pg-space-4); }
+    .lp-list li { display: flex; gap: var(--pg-space-3); }
+    .lp-list svg { flex-shrink: 0; margin-block-start: 0.15em; }
+
+    /* ---- theme proof ---- */
+    .lp-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--pg-space-6); }
     .lp-theme {
-      padding: var(--pg-space-5);
+      padding: var(--pg-space-6);
       background: var(--pg-surface-default);
       border: 1px solid var(--pg-border-subtle);
       border-radius: var(--pg-radius-lg);
       box-shadow: var(--pg-shadow-sm);
+      display: grid; gap: var(--pg-space-4);
     }
     .lp-theme__name {
-      display: block; margin-block-end: var(--pg-space-4);
       font-size: var(--pg-text-xs); font-weight: var(--pg-weight-bold);
       letter-spacing: var(--pg-tracking-wider); text-transform: uppercase;
       color: var(--pg-text-subtle);
     }
-    .lp-theme__row { display: flex; align-items: center; gap: var(--pg-space-2); margin-block-start: var(--pg-space-3); }
+    .lp-theme__row { display: flex; align-items: center; gap: var(--pg-space-2); }
 
     /* ---- light/dark pair ---- */
-    .lp-pair { display: grid; grid-template-columns: 1fr; gap: var(--pg-space-4); }
+    .lp-pair { display: grid; grid-template-columns: 1fr; gap: var(--pg-space-6); }
     @media (min-width: 48rem) { .lp-pair { grid-template-columns: 1fr 1fr; } }
     .lp-panel {
-      padding: var(--pg-space-6);
+      padding: var(--pg-space-8);
       background: var(--pg-surface-canvas);
       border: 1px solid var(--pg-border-subtle);
       border-radius: var(--pg-radius-xl);
+      display: grid; gap: var(--pg-space-5);
     }
 
     /* ---- features ---- */
-    .lp-features { display: grid; grid-template-columns: 1fr; gap: var(--pg-space-6); }
+    .lp-features { display: grid; grid-template-columns: 1fr; gap: var(--pg-space-8); }
     @media (min-width: 48rem) { .lp-features { grid-template-columns: 1fr 1fr; } }
-    .lp-feature__title {
-      margin: 0 0 var(--pg-space-2);
-      font-size: var(--pg-text-lg); letter-spacing: var(--pg-tracking-tight);
-    }
+    .lp-feature__title { margin: 0 0 var(--pg-space-2); font-size: var(--pg-text-lg); letter-spacing: var(--pg-tracking-tight); }
     .lp-feature p { margin: 0; color: var(--pg-text-muted); }
-    .lp-feature code {
-      font-family: var(--pg-font-mono); font-size: 0.9em;
-      color: var(--pg-text-default);
-    }
+    code { font-family: var(--pg-font-mono); font-size: 0.9em; }
 
     .lp-code {
-      margin: 0; padding: var(--pg-space-5);
+      margin: 0; padding: var(--pg-space-6);
       background: var(--pg-surface-sunken);
       border: 1px solid var(--pg-border-subtle);
       border-radius: var(--pg-radius-lg);
@@ -180,11 +163,11 @@
       line-height: var(--pg-leading-relaxed);
     }
 
-    .lp-swatches { display: flex; gap: var(--pg-space-2); }
+    .lp-swatches { display: flex; gap: var(--pg-space-3); margin-block-start: var(--pg-space-8); }
     /* Each swatch carries its own data-pg-theme, so --pg-primary-solid-bg
        resolves to the theme it selects rather than the active one. */
     .lp-swatch {
-      inline-size: 1.75rem; block-size: 1.75rem; padding: 0;
+      inline-size: 2rem; block-size: 2rem; padding: 0;
       border: 2px solid transparent; border-radius: var(--pg-radius-full);
       background: var(--pg-primary-solid-bg);
       cursor: pointer;
@@ -192,10 +175,10 @@
     .lp-swatch[aria-pressed="true"] { border-color: var(--pg-text-default); }
 
     .lp-foot {
-      padding-block: var(--pg-space-8);
+      display: flex; flex-wrap: wrap; gap: var(--pg-space-5);
+      padding-block: var(--pg-space-10);
       border-block-start: 1px solid var(--pg-border-subtle);
       color: var(--pg-text-muted); font-size: var(--pg-text-sm);
-      display: flex; flex-wrap: wrap; gap: var(--pg-space-4);
     }
     .lp-foot a { color: var(--pg-text-muted); }
   </style>
@@ -218,15 +201,12 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <!-- Hero: the claim on the left, the evidence on the right. -->
       <section class="lp-hero">
         <div>
-          <p class="lp-eyebrow">Framework-agnostic · Zero dependencies</p>
-          <h1 class="lp-title">Your markup. <em>Our design system.</em></h1>
+          <h1 class="lp-title">A design system that doesn't come with a framework.</h1>
           <p class="lp-lede">
-            A themeable stylesheet, a token set, and headless behaviors. No wrapper
-            components and no framework to adopt — write the HTML you were going to write
-            anyway, and Pugna styles it.
+            Pugna UI is a stylesheet and a few optional behaviors. The classes are the API,
+            so it works in Rails, Django, Laravel, Astro, React, or a single HTML file.
           </p>
           <div class="lp-install">
             <span class="lp-install__prompt">$</span><span>npm install pugna-ui</span>
@@ -237,15 +217,11 @@
           </div>
         </div>
 
-        <!-- A composed interface rather than a row of loose controls. It
-             repaints with the switcher below, which is the point. -->
         <div class="pg-card pg-card--raised">
           <div class="pg-card__header">
             <h2 class="pg-card__title">Invoice #4021</h2>
             <p class="pg-card__subtitle">Aksara Studio · due in 12 days</p>
-            <div class="pg-card__actions">
-              <span class="pg-badge pg-badge--warning">Pending</span>
-            </div>
+            <div class="pg-card__actions"><span class="pg-badge pg-badge--warning">Pending</span></div>
           </div>
           <div class="pg-card__body">
             <div class="pg-field">
@@ -255,9 +231,9 @@
                 <input class="pg-input" id="lp-amount" type="text" value="2.450.000" data-pg-numeric>
               </div>
             </div>
-            <div class="pg-choice" style="margin-block-start: var(--pg-space-4)">
+            <div class="pg-choice" style="margin-block-start: var(--pg-space-5)">
               <input class="pg-checkbox" type="checkbox" id="lp-remind" checked>
-              <label for="lp-remind">Remind me three days before the due date</label>
+              <label for="lp-remind">Remind me before the due date</label>
             </div>
           </div>
           <div class="pg-card__footer pg-card__footer--actions">
@@ -267,15 +243,58 @@
         </div>
       </section>
 
-      <!-- The strongest demonstration on the page: five themes at once. -->
+      <!-- Who it is for, stated plainly. A reader deciding in ten seconds is
+           better served by an honest boundary than by a feature list. -->
+      <section class="lp-section" aria-labelledby="lp-fit-h">
+        <div class="lp-section__head">
+          <h2 class="lp-section__title" id="lp-fit-h">Is this for you?</h2>
+        </div>
+
+        <div class="lp-fit">
+          <div class="lp-fit__card lp-fit__card--yes">
+            <h3 class="lp-fit__title">Use it if</h3>
+            <ul class="lp-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 7"/></svg>
+                <span>You're building an admin or dashboard UI outside React.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 7"/></svg>
+                <span>You want theming and dark mode without a second build.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 7"/></svg>
+                <span>You'd rather own your markup than learn a component API.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lp-fit__card lp-fit__card--no">
+            <h3 class="lp-fit__title">Look elsewhere if</h3>
+            <ul class="lp-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                <span>You want React components with props — take shadcn/ui or Radix Themes.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                <span>You want a utility-class workflow — take Tailwind.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                <span>You need a combobox today. It's the one component not built yet.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section class="lp-section" aria-labelledby="lp-themes-h">
         <div class="lp-section__head">
-          <h2 class="lp-section__title" id="lp-themes-h">Five themes, rendered at the same time, from one stylesheet</h2>
+          <h2 class="lp-section__title" id="lp-themes-h">Five themes on one page, from one stylesheet</h2>
           <p class="lp-section__lede">
-            These are not five screenshots and not five builds. Every card below is the same
-            markup on one page, each asking for a different theme with a single attribute —
-            because themes are token overrides that work on any subtree, not separate
-            stylesheets you compile and ship.
+            Same markup in every card. Each asks for a theme with one attribute — no second
+            build, no second stylesheet.
           </p>
         </div>
 
@@ -283,53 +302,35 @@
           <div class="lp-theme" data-pg-theme="default">
             <span class="lp-theme__name">Default</span>
             <button class="pg-btn pg-btn--sm">Approve</button>
-            <div class="lp-theme__row">
-              <span class="pg-badge pg-badge--info">Info</span>
-              <span class="pg-badge pg-badge--success pg-badge--solid">Paid</span>
-            </div>
-            <div class="lp-theme__row"><progress class="pg-progress" value="0.7"></progress></div>
+            <div class="lp-theme__row"><span class="pg-badge pg-badge--info">Info</span><span class="pg-badge pg-badge--success pg-badge--solid">Paid</span></div>
+            <progress class="pg-progress" value="0.7"></progress>
           </div>
           <div class="lp-theme" data-pg-theme="comfort">
             <span class="lp-theme__name">Comfort</span>
             <button class="pg-btn pg-btn--sm">Approve</button>
-            <div class="lp-theme__row">
-              <span class="pg-badge pg-badge--info">Info</span>
-              <span class="pg-badge pg-badge--success pg-badge--solid">Paid</span>
-            </div>
-            <div class="lp-theme__row"><progress class="pg-progress" value="0.7"></progress></div>
+            <div class="lp-theme__row"><span class="pg-badge pg-badge--info">Info</span><span class="pg-badge pg-badge--success pg-badge--solid">Paid</span></div>
+            <progress class="pg-progress" value="0.7"></progress>
           </div>
           <div class="lp-theme" data-pg-theme="candy">
             <span class="lp-theme__name">Candy</span>
             <button class="pg-btn pg-btn--sm">Approve</button>
-            <div class="lp-theme__row">
-              <span class="pg-badge pg-badge--info">Info</span>
-              <span class="pg-badge pg-badge--success pg-badge--solid">Paid</span>
-            </div>
-            <div class="lp-theme__row"><progress class="pg-progress" value="0.7"></progress></div>
+            <div class="lp-theme__row"><span class="pg-badge pg-badge--info">Info</span><span class="pg-badge pg-badge--success pg-badge--solid">Paid</span></div>
+            <progress class="pg-progress" value="0.7"></progress>
           </div>
           <div class="lp-theme" data-pg-theme="sport">
             <span class="lp-theme__name">Sport</span>
             <button class="pg-btn pg-btn--sm">Approve</button>
-            <div class="lp-theme__row">
-              <span class="pg-badge pg-badge--info">Info</span>
-              <span class="pg-badge pg-badge--success pg-badge--solid">Paid</span>
-            </div>
-            <div class="lp-theme__row"><progress class="pg-progress" value="0.7"></progress></div>
+            <div class="lp-theme__row"><span class="pg-badge pg-badge--info">Info</span><span class="pg-badge pg-badge--success pg-badge--solid">Paid</span></div>
+            <progress class="pg-progress" value="0.7"></progress>
           </div>
           <div class="lp-theme" data-pg-theme="mint">
             <span class="lp-theme__name">Mint</span>
             <button class="pg-btn pg-btn--sm">Approve</button>
-            <div class="lp-theme__row">
-              <span class="pg-badge pg-badge--info">Info</span>
-              <span class="pg-badge pg-badge--success pg-badge--solid">Paid</span>
-            </div>
-            <div class="lp-theme__row"><progress class="pg-progress" value="0.7"></progress></div>
+            <div class="lp-theme__row"><span class="pg-badge pg-badge--info">Info</span><span class="pg-badge pg-badge--success pg-badge--solid">Paid</span></div>
+            <progress class="pg-progress" value="0.7"></progress>
           </div>
         </div>
 
-        <p class="lp-section__lede" style="margin-block-start: var(--pg-space-6)">
-          Switch the whole page instead:
-        </p>
         <div class="lp-swatches" role="group" aria-label="Page theme">
           <button class="lp-swatch" type="button" data-pg-theme="default" data-theme="default" aria-pressed="true" aria-label="Default theme"></button>
           <button class="lp-swatch" type="button" data-pg-theme="comfort" data-theme="comfort" aria-pressed="false" aria-label="Comfort theme"></button>
@@ -339,15 +340,12 @@
         </div>
       </section>
 
-      <!-- Light and dark adjacent, on one page, for the same reason. -->
       <section class="lp-section" aria-labelledby="lp-scheme-h">
         <div class="lp-section__head">
-          <h2 class="lp-section__title" id="lp-scheme-h">Dark mode is not a second stylesheet</h2>
+          <h2 class="lp-section__title" id="lp-scheme-h">Dark mode is one attribute</h2>
           <p class="lp-section__lede">
-            Both panels are on this page right now, one attribute apart. Colour is generated in
-            OKLCH and every pairing the system ships is verified against WCAG AA at build time —
-            290 of them across five themes and both schemes. A regression fails the build
-            instead of reaching a user.
+            Both panels are on this page right now. Every colour pairing is checked against
+            WCAG AA when the tokens are built — a regression fails the build, not a user.
           </p>
         </div>
 
@@ -355,12 +353,9 @@
           <div class="lp-panel" data-pg-scheme="light">
             <div class="pg-alert pg-alert--info" role="status">
               <svg class="pg-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.5"/></svg>
-              <div class="pg-alert__content">
-                <p class="pg-alert__title">Scheduled maintenance</p>
-                <p class="pg-alert__message">Reporting is unavailable on Sunday, 02:00–04:00.</p>
-              </div>
+              <div class="pg-alert__content"><p class="pg-alert__message">Reporting is offline on Sunday.</p></div>
             </div>
-            <div class="lp-theme__row" style="margin-block-start: var(--pg-space-4)">
+            <div class="lp-theme__row">
               <button class="pg-btn pg-btn--sm">Primary</button>
               <button class="pg-btn pg-btn--sm pg-btn--outline pg-btn--neutral">Outline</button>
               <span class="pg-badge pg-badge--danger pg-badge--solid">Overdue</span>
@@ -370,12 +365,9 @@
           <div class="lp-panel" data-pg-scheme="dark">
             <div class="pg-alert pg-alert--info" role="status">
               <svg class="pg-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.5"/></svg>
-              <div class="pg-alert__content">
-                <p class="pg-alert__title">Scheduled maintenance</p>
-                <p class="pg-alert__message">Reporting is unavailable on Sunday, 02:00–04:00.</p>
-              </div>
+              <div class="pg-alert__content"><p class="pg-alert__message">Reporting is offline on Sunday.</p></div>
             </div>
-            <div class="lp-theme__row" style="margin-block-start: var(--pg-space-4)">
+            <div class="lp-theme__row">
               <button class="pg-btn pg-btn--sm">Primary</button>
               <button class="pg-btn pg-btn--sm pg-btn--outline pg-btn--neutral">Outline</button>
               <span class="pg-badge pg-badge--danger pg-badge--solid">Overdue</span>
@@ -386,55 +378,39 @@
 
       <section class="lp-section" aria-labelledby="lp-how-h">
         <div class="lp-section__head">
-          <h2 class="lp-section__title" id="lp-how-h">Built on the platform, not around it</h2>
+          <h2 class="lp-section__title" id="lp-how-h">Built on the platform</h2>
         </div>
-
         <div class="lp-features">
           <div class="lp-feature">
-            <h3 class="lp-feature__title">You own the markup</h3>
-            <p>
-              No wrapper components. React, Vue, Svelte, Astro, a server template, or plain
-              HTML with no build step — <code>class="pg-btn"</code> works in all of them.
-            </p>
+            <h3 class="lp-feature__title">Native elements do the work</h3>
+            <p>Modal is <code>&lt;dialog&gt;</code>, accordion is <code>&lt;details&gt;</code>, menus use the popover API. Focus and keyboard come from the browser.</p>
           </div>
           <div class="lp-feature">
-            <h3 class="lp-feature__title">The browser does the hard parts</h3>
-            <p>
-              Modal is <code>&lt;dialog&gt;</code>, accordion is <code>&lt;details&gt;</code>,
-              menus use the popover API, focus containment is <code>inert</code>. Behaviors stay
-              thin because the platform is already correct.
-            </p>
+            <h3 class="lp-feature__title">Your CSS wins</h3>
+            <p>Everything sits in <code>@layer pugna</code>, so one line of yours beats it — no <code>!important</code>.</p>
           </div>
           <div class="lp-feature">
-            <h3 class="lp-feature__title">It loses specificity fights on purpose</h3>
-            <p>
-              Everything sits in <code>@layer pugna</code>, so one line of your own CSS beats it
-              without <code>!important</code> and without counting selectors.
-            </p>
+            <h3 class="lp-feature__title">Nothing to uninstall</h3>
+            <p>Zero runtime dependencies. 37&nbsp;kB of CSS and 8&nbsp;kB of JavaScript, gzipped.</p>
           </div>
           <div class="lp-feature">
-            <h3 class="lp-feature__title">Detach is not optional</h3>
-            <p>
-              Every behavior reverses everything it did — listeners, ARIA, attributes — so it is
-              safe inside client-side routing and component unmount.
-            </p>
+            <h3 class="lp-feature__title">Detach is mandatory</h3>
+            <p>Every behavior reverses everything it did, so it is safe inside routing and unmount.</p>
           </div>
         </div>
       </section>
 
       <section class="lp-section" aria-labelledby="lp-start-h">
         <div class="lp-section__head">
-          <h2 class="lp-section__title" id="lp-start-h">Two lines to something on screen</h2>
-          <p class="lp-section__lede">Install with whatever you already use.</p>
+          <h2 class="lp-section__title" id="lp-start-h">Start</h2>
         </div>
         <pre class="lp-code"><code>npm  install pugna-ui
 pnpm add     pugna-ui
 yarn add     pugna-ui
 bun  add     pugna-ui</code></pre>
-        <pre class="lp-code" style="margin-block-start: var(--pg-space-4)"><code>&lt;link rel="stylesheet" href="node_modules/pugna-ui/dist/pugna.css"&gt;
+        <pre class="lp-code" style="margin-block-start: var(--pg-space-5)"><code>&lt;link rel="stylesheet" href="node_modules/pugna-ui/dist/pugna.css"&gt;
 
-&lt;button class="pg-btn"&gt;Save&lt;/button&gt;
-&lt;button class="pg-btn pg-btn--outline pg-btn--danger"&gt;Delete&lt;/button&gt;</code></pre>
+&lt;button class="pg-btn"&gt;Save&lt;/button&gt;</code></pre>
       </section>
     </main>
 
@@ -447,8 +423,6 @@ bun  add     pugna-ui</code></pre>
   </div>
 
   <script type="module">
-    // Both controls are real: each writes one attribute and the stylesheet does
-    // the rest, which is the same mechanism the page is describing.
     const root = document.documentElement;
 
     for (const button of document.querySelectorAll("[data-theme]")) {
