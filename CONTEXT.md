@@ -166,6 +166,18 @@ reference, not shipped API. Consumers copy them; they do not import them.
 The compiled CSS that Pugna ships. One file containing all Themes and both
 Color Schemes. Not one file per Theme.
 
+### Typeface
+
+The font family the Design System is drawn in. Pugna *names* a Typeface in
+`--pg-font-sans`; it does not *ship* one. Naming and shipping are separate acts,
+and the distinction is the whole point of the word appearing here.
+
+> Why the distinction is enforced: a token naming a family that no `@font-face`
+> in the package delivers looks identical to a bug, and was read as one. A
+> Consumer who loads the named Typeface gets the system's voice; a Consumer who
+> loads nothing gets the platform sans and a design system that still works.
+> Neither is a failure state. See `docs/adr/0004`.
+
 ### Auto-init
 
 The optional entry point that scans the document once and attaches Behaviors to

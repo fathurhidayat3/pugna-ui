@@ -10,6 +10,31 @@
  * override a component it is supposed to be demonstrating.
  */
 
+/**
+ * Figtree, self-hosted — and note where this lives. The library names a
+ * typeface and ships none (ADR 0004), so the only @font-face in the project is
+ * here, in documentation chrome that is not part of the published package
+ * (`files: ["dist", "src/styles"]`). A consumer installing Pugna gets the
+ * platform sans and loads Figtree themselves if they want it.
+ *
+ * Self-hosted rather than fetched from Google Fonts because these pages exist
+ * to demonstrate typography: a third party deciding whether that renders is a
+ * poor bargain for 20KB, and it puts a request on every reader's behalf.
+ *
+ * One variable file covering 400-700, which is exactly the four weight tokens.
+ * Latin subset — the range these pages are written in.
+ */
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/figtree-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @layer docs, pugna;
 
 @layer docs {

@@ -45,6 +45,29 @@ import { autoInit } from "pugna";
 autoInit();
 ```
 
+### Typeface
+
+Pugna names Figtree and ships no font. Out of the box you get your platform's
+sans — the design system works, it just speaks in the system voice. To render it
+the way the documentation does, load Figtree yourself:
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
+```
+
+Or override the token and use your own, which is the expected thing for an
+application that already has a brand face:
+
+```css
+:root { --pg-font-sans: "Your Face", ui-sans-serif, system-ui, sans-serif; }
+```
+
+Figtree is named rather than bundled on purpose, and the reasoning is in
+[ADR 0004](docs/adr/0004-named-typeface-not-bundled.md). Short version: your
+brand is not ours to choose, and Figtree shares an x-height with the fallback,
+so the two render at the same apparent size — text does not jump a size when the
+webfont arrives, though it sets about 3% wider, so line breaks can still move.
+
 ### Entry points
 
 | Import | What it is |

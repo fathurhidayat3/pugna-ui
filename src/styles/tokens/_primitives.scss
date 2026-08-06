@@ -109,8 +109,28 @@ $containers: (
    * effective ratio widens from ~1.125 in the body range to ~1.25 at display
    * sizes, which is what actually reads well in dense interfaces.
    * ---------------------------------------------------------------- */
-  --pg-font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /**
+   * Pugna names a Typeface and ships none — see `docs/adr/0004`. A Consumer
+   * who loads Figtree gets the system's own voice; one who does not gets the
+   * platform sans at the same apparent size.
+   *
+   * Apparent size is why it is Figtree specifically. Measured against the
+   * fallback it stands in for, x-height as a share of cap-height: Figtree
+   * 0.714, system-ui 0.714. Inter reads 0.753 and Nunito 0.694, so either one
+   * makes the documentation and a default install visibly different sizes at
+   * the same `font-size`.
+   *
+   * Matching x-height is not matching metrics: Figtree sets ~3% wider than the
+   * fallback, so line breaks can still move when the webfont arrives. If that
+   * ever needs to be zero, the tool is a `size-adjust` @font-face override on
+   * the fallback — not a different named Typeface.
+   *
+   * The stack below is short on purpose. `-apple-system` behind `system-ui`
+   * resolves to the same face on every browser Pugna supports, and naming
+   * "Helvetica Neue" ahead of Arial only reorders two faces for a machine that
+   * has neither.
+   */
+  --pg-font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
   --pg-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
 

@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tokens — Pugna</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../dist/pugna.css">
   <link rel="stylesheet" href="./_docs.css">
 </head>
 <body>
   <a class="pg-skip-link" href="#content">Skip to content</a>
-  <div class="pg-app">
+  <div class="pg-app pg-app--no-rail">
     <div class="pg-app__scrim" aria-hidden="true"></div>
     <aside class="pg-app__sidebar" data-docs-sidebar></aside>
 
@@ -55,6 +54,31 @@
             lands on fractional pixels and small UI text renders muddy, so the effective ratio
             widens from about 1.125 in the body range to 1.25 at display sizes.
           </p>
+
+          <h3>Typeface</h3>
+          <p>
+            These pages are set in Figtree. <strong>Pugna does not ship it</strong> — the token
+            names it, and installing the package gets you the platform sans underneath. That is a
+            supported way to run: Figtree and <code>system-ui</code> share an x-height, so the
+            scale above reads at the same apparent size either way. Figtree does set about 3%
+            wider, so line breaks can move when the webfont arrives — the size does not.
+          </p>
+          <div class="docs-code"><code>&lt;!-- quickest way to get it; these pages self-host the same file instead --&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&amp;display=swap"&gt;</code></div>
+          <p>
+            An application with its own brand face overrides the token instead. That is the
+            expected case, not a workaround.
+          </p>
+          <div class="docs-code"><code>:root {
+  --pg-font-sans: "Your Face", ui-sans-serif, system-ui, sans-serif;
+}</code></div>
+          <div class="docs-note">
+            <p>
+              Naming a typeface without bundling one is deliberate; your brand is not Pugna's to
+              choose. The reasoning, and why Figtree rather than a neutral grotesque, is in
+              ADR&nbsp;0004.
+            </p>
+          </div>
           <div class="docs-specimen docs-specimen--stack" id="type-scale"></div>
           <div class="docs-code"><code>.invoice-title {
   font-family: var(--pg-font-sans);
