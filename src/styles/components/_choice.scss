@@ -42,6 +42,7 @@
   .pg-radio {
     --pg-choice-size: 1.125rem;
 
+    -webkit-appearance: none;
     appearance: none;
     flex-shrink: 0;
     inline-size: var(--pg-choice-size);
@@ -148,6 +149,7 @@
     --pg-switch-width: 2.25rem;
     --pg-switch-thumb: calc(var(--pg-switch-height) - 4px);
 
+    -webkit-appearance: none;
     appearance: none;
     flex-shrink: 0;
     inline-size: var(--pg-switch-width);

@@ -109,6 +109,7 @@
    * is a separate component for when search or multi-select is genuinely needed.
    * ------------------------------------------------------------------ */
   .pg-select {
+    -webkit-appearance: none;
     appearance: none;
     padding-inline-end: var(--pg-space-8);
     cursor: pointer;

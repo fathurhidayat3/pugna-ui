@@ -211,8 +211,8 @@
   <script type="module" src="./_shell.js"></script>
   <script type="module">
     const row = (label, sample) => `
-      <div style="display:flex;align-items:center;gap:var(--pg-space-4);min-inline-size:0">
-        <code style="inline-size:11rem;flex-shrink:0;font-size:var(--pg-text-xs);color:var(--pg-text-muted)">${label}</code>
+      <div class="docs-tokenrow">
+        <code class="docs-tokenrow__name">${label}</code>
         ${sample}
       </div>`;
 

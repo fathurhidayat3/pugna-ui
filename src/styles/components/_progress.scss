@@ -20,6 +20,7 @@
     --pg-progress-track: var(--pg-surface-subtle);
     --pg-progress-fill: var(--pg-primary-solid-bg);
 
+    -webkit-appearance: none;
     appearance: none;
     inline-size: 100%;
     block-size: var(--pg-progress-height);

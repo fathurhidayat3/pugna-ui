@@ -241,10 +241,12 @@
 .pat-sidebar__bottom {
   margin-block-start: auto;
   /* The nav's own inset, so this block sits on the same left edge as the
-     items above it rather than hard against the sidebar wall. */
+     items above it. No negative margin to span the divider full-bleed: it
+     made the block wider than the sidebar body, and an off-canvas sidebar
+     that overflows still counts toward the document's scroll width, which
+     showed up as the whole page scrolling sideways on a phone. */
   padding-inline: var(--pg-space-2);
   padding-block-start: var(--pg-space-3);
-  margin-inline: calc(var(--pg-space-2) * -1);
   border-block-start: 1px solid var(--pg-border-subtle);
 }
 
@@ -309,8 +311,27 @@
   text-decoration: none;
 }
 
-.pat-shop__nav { display: flex; gap: var(--pg-space-5); }
-.pat-shop__navlink { color: var(--pg-text-muted); text-decoration: none; font-size: var(--pg-text-sm); }
+/**
+ * The category row scrolls rather than overflowing the page.
+ *
+ * Brand, four categories, a search field and a cart do not fit across a phone.
+ * Unwrapped they pushed the document wider than the viewport, so the whole
+ * storefront scrolled sideways and the sticky bar's background ended mid-screen
+ * — every element misaligned by however far the reader had scrolled.
+ *
+ * Categories are the part that can be swiped, so they get their own scroller
+ * and everything else keeps its place.
+ */
+.pat-shop__nav {
+  display: flex;
+  gap: var(--pg-space-5);
+  min-inline-size: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: var(--pg-space-1);
+}
+.pat-shop__nav::-webkit-scrollbar { display: none; }
+.pat-shop__navlink { color: var(--pg-text-muted); text-decoration: none; font-size: var(--pg-text-sm); white-space: nowrap; }
 .pat-shop__navlink:hover { color: var(--pg-text-default); }
 
 .pat-shop__actions {
@@ -318,8 +339,17 @@
   display: flex;
   align-items: center;
   gap: var(--pg-space-3);
+  flex-shrink: 0;
 }
 .pat-shop__search { inline-size: min(14rem, 40vw); }
+
+/* Below the breakpoint the search collapses into the categories' row so the
+   bar stays one line of brand and actions. */
+@media (max-width: 48rem) {
+  .pat-shop__barinner { flex-wrap: wrap; gap: var(--pg-space-3); }
+  .pat-shop__nav { order: 3; flex-basis: 100%; }
+  .pat-shop__search { inline-size: min(10rem, 45vw); }
+}
 
 .pat-shop__section { padding-block-start: var(--pg-space-12); }
 
@@ -434,4 +464,18 @@
   border-block-start: 1px solid var(--pg-border-subtle);
   color: var(--pg-text-muted);
   font-size: var(--pg-text-sm);
+}
+
+/**
+ * Pattern header actions on a phone.
+ *
+ * "Back to docs", a five-option theme picker and an account menu do not fit
+ * beside a page title at 390px — they pushed the document wider than the
+ * viewport. The theme picker is the one that exists for the documentation
+ * rather than for the pattern, so it is the one that goes.
+ */
+@media (max-width: 40rem) {
+  .pg-app__header-actions { gap: var(--pg-space-2); }
+  .pg-app__header-actions #theme,
+  .pg-app__header-actions .pat-hide-sm { display: none; }
 }

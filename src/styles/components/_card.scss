@@ -42,6 +42,10 @@
   .pg-card__header {
     display: flex;
     align-items: center;
+    /* Wraps rather than crushing. A long title beside an action or a status
+       badge has nowhere to go on a phone, and an unwrapped row squeezed the
+       title to two cramped lines with the badge jammed against it. */
+    flex-wrap: wrap;
     gap: var(--pg-space-4);
     padding: var(--pg-card-padding);
     padding-block-end: var(--pg-space-4);

@@ -11,6 +11,16 @@
 @layer pugna.components {
   .pg-table-wrap {
     inline-size: 100%;
+    /**
+     * Positioned so it is the containing block for anything absolute inside
+     * it. Without this, an absolutely positioned descendant — a
+     * `.pg-visually-hidden` label on an actions column is the ordinary case —
+     * resolves against an ancestor OUTSIDE the scroller, escapes the clip, and
+     * sits at its static position in the table's full width. On a phone that
+     * put a 1px hidden span 70px past the viewport and scrolled the whole
+     * document sideways, from an element nobody can see.
+     */
+    position: relative;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     border-radius: var(--pg-radius-md);
