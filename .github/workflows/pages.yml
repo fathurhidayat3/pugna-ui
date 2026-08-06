@@ -1,0 +1,86 @@
+# Publishes the documentation site to GitHub Pages.
+#
+# The site is built rather than served from the repository, because `dist/` is
+# gitignored and every preview page loads `../dist/pugna.css`. Committing built
+# CSS to a branch just to publish it would put generated output under review
+# alongside its own source.
+#
+# The deployed tree keeps `preview/` and `dist/` as siblings so that relative
+# path resolves unchanged — the pages are then identical to what `npm run dev`
+# serves locally, which is the point of a documentation site being the test bed.
+name: Docs
+
+on:
+  push:
+    branches: [v1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; queue instead, and do not cancel one midway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # The same gate as local development: a contrast regression fails the
+      # token build, so a broken palette cannot reach the published docs.
+      - name: Build
+        run: node scripts/build.mjs
+
+      - name: Test
+        run: npm test
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r preview _site/preview
+          cp -r dist _site/dist
+          # Without this, Pages runs Jekyll, which silently drops files and
+          # directories whose names begin with an underscore — _docs.css,
+          # _shell.js and _nav.js among them.
+          touch _site/.nojekyll
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <title>Pugna</title>
+          <link rel="canonical" href="./preview/index.html">
+          <meta http-equiv="refresh" content="0; url=./preview/index.html">
+          </head>
+          <body><p><a href="./preview/index.html">Continue to the documentation</a>.</p></body>
+          </html>
+          HTML
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
