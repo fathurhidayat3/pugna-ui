@@ -1,0 +1,208 @@
+<!doctype html>
+<!--
+  Pattern — shop homepage.
+
+  Here to answer a fair question: does this work outside an admin panel? A
+  storefront is the least admin-shaped thing a design system gets asked for, so
+  it is the honest test.
+
+  Two things worth knowing before copying it.
+
+  The catalogue grid, filters, badges, price and pagination are all components
+  that already exist, and this page uses nothing bespoke beyond arrangement.
+  What Pugna does NOT have is the product-detail vocabulary — image gallery,
+  carousel, star rating, zoom. A product page would need those built. A
+  catalogue page does not, which is why this is the storefront screen included
+  and the product page is not.
+
+  Product imagery is a CSS gradient rather than a photograph on purpose: this
+  repository ships no binary assets (ADR 0004 makes the same argument for the
+  typeface), and a placeholder that is obviously a placeholder is better than
+  one pretending to be a product.
+-->
+<html lang="en" data-pg-theme="comfort">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pugna — shop homepage</title>
+  <link rel="stylesheet" href="./_font.css">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <link rel="stylesheet" href="./_pattern.css">
+</head>
+<body class="pat-shop">
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+
+  <header class="pat-shop__bar">
+    <div class="pat-shop__inner pat-shop__barinner">
+      <a class="pat-shop__brand" href="#">
+        <span class="pat-auth__mark" aria-hidden="true"></span>
+        Aksara
+      </a>
+
+      <nav class="pat-shop__nav" aria-label="Categories">
+        <a class="pat-shop__navlink" href="#">New in</a>
+        <a class="pat-shop__navlink" href="#">Desks</a>
+        <a class="pat-shop__navlink" href="#">Seating</a>
+        <a class="pat-shop__navlink" href="#">Lighting</a>
+      </nav>
+
+      <div class="pat-shop__actions">
+        <div class="pg-field pat-shop__search">
+          <label class="pg-field__label pg-visually-hidden" for="q">Search products</label>
+          <div class="pg-field__control">
+            <span class="pg-field__affix" data-pg-affix="start">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <input class="pg-input pg-input--sm" id="q" type="search" placeholder="Search">
+          </div>
+        </div>
+
+        <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+                data-pg-modal="#cart" aria-label="Cart, 2 items">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6 5 3H2"/></svg>
+        </button>
+        <span class="pg-badge pg-badge--solid pg-badge--count">2</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <!-- A banner, not a carousel. Pugna has no carousel, and a storefront that
+         needs one should know that before adopting it. -->
+    <section class="pat-shop__inner">
+      <div class="pg-card pg-card--inverse pat-hero">
+        <div class="pg-card__body pat-hero__body">
+          <div>
+            <span class="pg-badge pg-badge--solid">Mid-season</span>
+            <h1 class="pat-hero__title">Workspaces that earn their floor space</h1>
+            <p class="pat-hero__lede">Up to 30% off desks and task seating until Sunday.</p>
+            <button class="pg-btn pg-btn--lg">Shop the sale</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pat-shop__inner pat-shop__section" aria-labelledby="cat-h">
+      <div class="pat-shop__head">
+        <div>
+          <h2 class="pat-section__title" id="cat-h">Desks</h2>
+          <p class="pat-section__hint">128 products</p>
+        </div>
+
+        <div class="pat-shop__filters">
+          <div class="pg-field pat-toolbar__filter">
+            <label class="pg-field__label" for="sort">Sort</label>
+            <div class="pg-field__control">
+              <select class="pg-select pg-select--sm" id="sort">
+                <option>Most popular</option>
+                <option>Price, low to high</option>
+                <option>Price, high to low</option>
+                <option>Newest</option>
+              </select>
+            </div>
+          </div>
+          <div class="pg-field pat-toolbar__filter">
+            <label class="pg-field__label" for="material">Material</label>
+            <div class="pg-field__control">
+              <select class="pg-select pg-select--sm" id="material">
+                <option>Any</option>
+                <option>Oak</option>
+                <option>Walnut</option>
+                <option>Steel</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pat-products" id="products"></div>
+
+      <div class="pg-pagination-bar pat-shop__pagination">
+        <p class="pg-pagination__status">Showing <strong>1–8</strong> of <strong>128</strong></p>
+        <nav class="pg-pagination" aria-label="Pagination">
+          <a class="pg-pagination__item" href="#" rel="prev" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+          </a>
+          <a class="pg-pagination__item" href="#" aria-current="page">1</a>
+          <a class="pg-pagination__item" href="#" data-pg-page>2</a>
+          <a class="pg-pagination__item" href="#" data-pg-page>3</a>
+          <span class="pg-pagination__gap" aria-hidden="true">…</span>
+          <a class="pg-pagination__item" href="#" data-pg-page>16</a>
+          <a class="pg-pagination__item" href="#" rel="next" aria-label="Next page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pat-shop__foot">
+    <div class="pat-shop__inner">
+      <p>Pugna &mdash; shop homepage reference pattern. <a href="index.html">Back to the documentation</a></p>
+    </div>
+  </footer>
+
+  <dialog class="pg-modal pg-drawer pg-drawer--end" id="cart" aria-labelledby="cart-title">
+    <div class="pg-modal__header">
+      <h2 class="pg-modal__title" id="cart-title">Your cart</h2>
+      <button class="pg-btn pg-btn--icon pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="pg-modal__body">
+      <ul class="pg-list">
+        <li class="pg-list__item">
+          <span class="pat-thumb" aria-hidden="true"></span>
+          <div class="pg-list__content">
+            <p class="pg-list__title">Larsen standing desk</p>
+            <p class="pg-list__meta">Oak · 140 × 70</p>
+          </div>
+          <span data-pg-numeric>Rp 8.900.000</span>
+        </li>
+        <li class="pg-list__item">
+          <span class="pat-thumb" aria-hidden="true"></span>
+          <div class="pg-list__content">
+            <p class="pg-list__title">Ridge task chair</p>
+            <p class="pg-list__meta">Charcoal</p>
+          </div>
+          <span data-pg-numeric>Rp 3.450.000</span>
+        </li>
+      </ul>
+    </div>
+    <div class="pg-modal__footer">
+      <button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal">Keep shopping</button>
+      <button class="pg-btn">Checkout</button>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { autoInit } from "../dist/pugna.js";
+
+    const products = [
+      ["Larsen standing desk", "Oak · 140 × 70", "8.900.000", "Bestseller", "success"],
+      ["Ridge task chair", "Charcoal, adjustable", "3.450.000", "", ""],
+      ["Meja lipat Sana", "Walnut · 120 × 60", "4.200.000", "Low stock", "warning"],
+      ["Kolom shelving unit", "Steel · 5 tiers", "5.750.000", "", ""],
+      ["Pilar monitor arm", "Single, clamp", "1.150.000", "New", "info"],
+      ["Anyam desk mat", "Woven, 90 × 40", "690.000", "", ""],
+      ["Terang task lamp", "Warm dim", "1.480.000", "", ""],
+      ["Sudut corner desk", "Oak · 160 × 120", "11.300.000", "Made to order", "neutral"],
+    ];
+
+    document.getElementById("products").innerHTML = products.map(
+      ([name, spec, price, tag, intent], i) => `
+      <article class="pg-card pg-card--interactive pat-product">
+        <span class="pat-product__image" data-tone="${i % 4}" aria-hidden="true"></span>
+        <div class="pg-card__body">
+          ${tag ? `<span class="pg-badge pg-badge--${intent}">${tag}</span>` : ""}
+          <h3 class="pat-product__name">${name}</h3>
+          <p class="pat-product__spec">${spec}</p>
+          <p class="pat-product__price" data-pg-numeric>Rp ${price}</p>
+        </div>
+      </article>`
+    ).join("");
+
+    autoInit();
+  </script>
+</body>
+</html>

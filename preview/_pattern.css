@@ -226,20 +226,169 @@
 /* ------------------------------------------------------------------ *
  * Sidebar ordering
  *
- * Administration and account settings belong at the foot of a sidebar, under
- * the work the application is actually for. Putting them second from the top,
- * as a plain source-order list does, gives them the weight of a primary
- * destination.
+ * Administration sits at the foot, under the work the application is for.
+ * Second from the top gives account settings the weight of a primary
+ * destination, which no real product does.
  *
- * The scheme toggle sits directly above that group rather than in the sidebar
- * footer, so the bottom of the sidebar reads as one block: appearance, then
- * administration.
+ * The block is separated by a rule and shares the nav's own indentation, so
+ * the scheme toggle reads as part of the sidebar rather than a control
+ * dropped between two groups. Getting that wrong is what made an earlier
+ * version look unfinished: a bare switch floating in the gap with none of the
+ * padding its neighbours have.
  * ------------------------------------------------------------------ */
 .pat-sidebar { display: flex; flex-direction: column; }
 
 .pat-sidebar__bottom {
   margin-block-start: auto;
-  padding-block-start: var(--pg-space-5);
+  /* The nav's own inset, so this block sits on the same left edge as the
+     items above it rather than hard against the sidebar wall. */
+  padding-inline: var(--pg-space-2);
+  padding-block-start: var(--pg-space-3);
+  margin-inline: calc(var(--pg-space-2) * -1);
+  border-block-start: 1px solid var(--pg-border-subtle);
+}
+
+/* Matches the padding a .pg-nav__item uses, so the toggle lines up with the
+   labels above and below it instead of hanging in the margin. */
+.pat-sidebar__appearance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pg-space-3);
+  padding: var(--pg-space-2) var(--pg-space-3);
+  margin-block-end: var(--pg-space-2);
+  font-size: var(--pg-text-sm);
+  color: var(--pg-text-muted);
+}
+
+/* ------------------------------------------------------------------ *
+ * Storefront
+ *
+ * The least admin-shaped screen the library gets asked for, and therefore the
+ * honest test of whether it works outside a control panel. Catalogue, filters,
+ * badges, price and pagination are all existing components; only the
+ * arrangement lives here.
+ *
+ * Product imagery is a gradient rather than a photograph because this
+ * repository ships no binary assets, and a placeholder that is obviously a
+ * placeholder beats one pretending to be a product.
+ * ------------------------------------------------------------------ */
+.pat-shop {
+  margin: 0;
+  background: var(--pg-surface-canvas);
+  color: var(--pg-text-default);
+  font-family: var(--pg-font-sans);
+  line-height: var(--pg-leading-normal);
+}
+
+.pat-shop__inner { inline-size: min(72rem, 100% - var(--pg-space-8)); margin-inline: auto; }
+
+.pat-shop__bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--pg-z-sticky);
+  background: color-mix(in oklab, var(--pg-surface-default) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-block-end: 1px solid var(--pg-border-subtle);
+}
+
+.pat-shop__barinner {
+  display: flex;
+  align-items: center;
+  gap: var(--pg-space-5);
+  padding-block: var(--pg-space-4);
+}
+
+.pat-shop__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--pg-space-3);
+  font-weight: var(--pg-weight-bold);
+  letter-spacing: var(--pg-tracking-tight);
+  color: inherit;
+  text-decoration: none;
+}
+
+.pat-shop__nav { display: flex; gap: var(--pg-space-5); }
+.pat-shop__navlink { color: var(--pg-text-muted); text-decoration: none; font-size: var(--pg-text-sm); }
+.pat-shop__navlink:hover { color: var(--pg-text-default); }
+
+.pat-shop__actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--pg-space-3);
+}
+.pat-shop__search { inline-size: min(14rem, 40vw); }
+
+.pat-shop__section { padding-block-start: var(--pg-space-12); }
+
+.pat-shop__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--pg-space-5);
+  margin-block-end: var(--pg-space-6);
+}
+.pat-shop__filters { display: flex; flex-wrap: wrap; gap: var(--pg-space-3); }
+.pat-shop__pagination { margin-block-start: var(--pg-space-8); }
+
+/* ---- hero banner ---- */
+.pat-hero { margin-block-start: var(--pg-space-8); }
+.pat-hero__body { padding-block: var(--pg-space-12); }
+.pat-hero__title {
+  margin: var(--pg-space-4) 0 var(--pg-space-3);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: var(--pg-leading-tight);
+  letter-spacing: var(--pg-tracking-tight);
+  max-inline-size: 26rem;
+  text-wrap: balance;
+}
+.pat-hero__lede { margin: 0 0 var(--pg-space-6); color: inherit; opacity: 0.85; }
+
+/* ---- catalogue ---- */
+.pat-products {
   display: grid;
-  gap: var(--pg-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--pg-space-5);
+}
+
+.pat-product { overflow: hidden; }
+
+.pat-product__image {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, var(--pg-primary-200), var(--pg-accent-200));
+}
+.pat-product__image[data-tone="1"] { background: linear-gradient(135deg, var(--pg-accent-200), var(--pg-neutral-200)); }
+.pat-product__image[data-tone="2"] { background: linear-gradient(135deg, var(--pg-neutral-200), var(--pg-primary-200)); }
+.pat-product__image[data-tone="3"] { background: linear-gradient(135deg, var(--pg-primary-100), var(--pg-accent-300)); }
+
+.pat-product__name {
+  margin: var(--pg-space-2) 0 var(--pg-space-1);
+  font-size: var(--pg-text-md);
+  letter-spacing: var(--pg-tracking-tight);
+}
+.pat-product__spec { margin: 0; font-size: var(--pg-text-sm); color: var(--pg-text-muted); }
+.pat-product__price {
+  margin: var(--pg-space-3) 0 0;
+  font-weight: var(--pg-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.pat-thumb {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  flex-shrink: 0;
+  border-radius: var(--pg-radius-sm);
+  background: linear-gradient(135deg, var(--pg-primary-200), var(--pg-accent-200));
+}
+
+.pat-shop__foot {
+  margin-block-start: var(--pg-space-16);
+  padding-block: var(--pg-space-8);
+  border-block-start: 1px solid var(--pg-border-subtle);
+  color: var(--pg-text-muted);
+  font-size: var(--pg-text-sm);
 }
