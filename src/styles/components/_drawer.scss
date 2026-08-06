@@ -1,37 +1,82 @@
 /**
  * Drawer — a panel that slides in from an edge.
  *
- * Deliberately not a new Behavior. A drawer is a modal that enters from the
- * side: same `<dialog>`, same focus containment, same scroll lock, same close
- * negotiation. Only the geometry differs, so this is styles plus the existing
- * Modal.
+ * Deliberately not a new Behavior. A drawer is a modal that enters from an
+ * edge: same `<dialog>`, same focus containment, same scroll lock, same close
+ * negotiation. Only the geometry and the motion differ, so this is styles plus
+ * the existing Modal.
  *
  *   <dialog class="pg-modal pg-drawer pg-drawer--end"> … </dialog>
  *   Modal.attach(el)
  *
- * `flex-direction` stays in the base rule for the same reason it does on the
- * modal: it is not animatable, so declaring it under [open] would snap the
- * layout back on the first frame of the exit. See tests/discrete-transitions.
+ * Every rule names both classes, and that is load bearing rather than tidy. A
+ * drawer only ever exists on top of a modal, both files sit in
+ * `pugna.components`, and a bare `.pg-drawer` rule ties `.pg-modal` on
+ * specificity — so the winner is decided by registration order alone, and
+ * `index.scss` registers alphabetically, which puts drawer first. Every
+ * override here (margin, inline-size, radius, translate, scale) then loses to
+ * the modal's own declaration and the panel renders as a centred dialog.
+ * Matching the required markup wins on specificity instead, so this file cannot
+ * be silently disabled by where it is registered.
+ * → `tests/cascade-order.test.ts`
+ *
+ * `flex-direction` stays in the modal's base rule for the reason documented
+ * there: it is not animatable, so declaring it under [open] snaps the layout
+ * back on the first frame of the exit. See tests/discrete-transitions.
  */
 
 @layer pugna.components {
-  .pg-drawer {
+  .pg-modal.pg-drawer {
     --pg-drawer-size: 22rem;
 
-    /* Override the modal's centred box: a drawer owns one edge. */
+    /* The modal centres itself with `margin: auto`. A drawer is flush against
+       one edge, so the auto margin is removed here and the single margin that
+       pushes it to its own edge is re-added per variant below. */
     margin: 0;
     max-block-size: 100dvh;
     border-radius: 0;
-    inline-size: min(var(--pg-drawer-size), calc(100vw - var(--pg-space-10)));
+    /* `100%`, not `100vw`. A viewport unit counts the classic scrollbar, so a
+       panel asked to fill the width lands ~15px past the edge it is anchored
+       to and hangs off-screen. The dialog is in the top layer, so a percentage
+       resolves against the initial containing block — the visible width. */
+    inline-size: min(var(--pg-drawer-size), calc(100% - var(--pg-space-10)));
 
-    /* The modal's entry animation is a scale from centre, which reads wrong
-       for something arriving from an edge. */
+    /**
+     * Motion is the other half of what separates this from a dialog. Three
+     * departures from the modal, each for a reason:
+     *
+     * - No scale. A panel arriving from an edge is entering, not growing.
+     * - No fade. It slides in opaque; cross-fading a travelling panel shows the
+     *   backdrop through it at mid-travel and reads as a dissolve.
+     * - `--pg-ease-out`, not `--pg-ease-emphasized`. The emphasized curve
+     *   overshoots (y = 1.2), which settles a centred modal nicely but would
+     *   carry this past its resting translate and open a gap at the very edge
+     *   it is supposed to be flush against.
+     *
+     * Distance is ~22rem rather than the modal's 0.5rem, so it takes the slow
+     * duration. `display` and `overlay` are repeated because this replaces the
+     * modal's shorthand outright — without them the element is pulled out of
+     * the top layer before the exit transition can run.
+     */
+    opacity: 1;
     scale: 1;
     translate: 0 0;
+    transition:
+      translate var(--pg-duration-slow) var(--pg-ease-out),
+      display var(--pg-duration-slow) allow-discrete,
+      overlay var(--pg-duration-slow) allow-discrete;
+
+    /* The modal's first paint starts transparent; this one starts off-screen
+       instead, so it must cancel that. */
+    @starting-style {
+      &[open] {
+        opacity: 1;
+      }
+    }
   }
 
   /* Inline end — the common case for filters and detail panels. */
-  .pg-drawer--end {
+  .pg-modal.pg-drawer--end {
     margin-inline-start: auto;
     block-size: 100dvh;
     translate: 100% 0;
@@ -47,7 +92,7 @@
     }
   }
 
-  .pg-drawer--start {
+  .pg-modal.pg-drawer--start {
     margin-inline-end: auto;
     block-size: 100dvh;
     translate: -100% 0;
@@ -63,12 +108,14 @@
     }
   }
 
-  .pg-drawer--bottom {
+  .pg-modal.pg-drawer--bottom {
     margin-block-start: auto;
-    inline-size: 100vw;
-    max-inline-size: 100vw;
+    inline-size: 100%;
+    max-inline-size: 100%;
     block-size: auto;
     max-block-size: min(90dvh, 40rem);
+    /* Only the leading corners round: the trailing pair is off-screen, and
+       rounding it would suggest the sheet floats when it is anchored. */
     border-start-start-radius: var(--pg-radius-xl);
     border-start-end-radius: var(--pg-radius-xl);
     translate: 0 100%;
@@ -97,11 +144,11 @@
   /* On narrow screens a side drawer is better as a sheet — a panel taking most
      of the width leaves too little context to be worth the side entry. */
   @media (max-width: 30rem) {
-    .pg-drawer--end,
-    .pg-drawer--start {
-      --pg-drawer-size: 100vw;
-      inline-size: 100vw;
-      max-inline-size: 100vw;
+    .pg-modal.pg-drawer--end,
+    .pg-modal.pg-drawer--start {
+      --pg-drawer-size: 100%;
+      inline-size: 100%;
+      max-inline-size: 100%;
     }
   }
 }
