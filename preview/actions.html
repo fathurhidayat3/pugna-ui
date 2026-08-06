@@ -125,13 +125,18 @@
           </div>
           <div class="docs-code"><code>&lt;!-- Icons are slots: pass any SVG. Pugna bundles no icon set. --&gt;
 &lt;button class="pg-btn"&gt;
-  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor"&gt;…&lt;/svg&gt;
+  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;
+    &lt;path d="M12 5v14M5 12h14"/&gt;
+  &lt;/svg&gt;
   New invoice
 &lt;/button&gt;
 
 &lt;!-- Icon-only needs its own name; there is no text to fall back on. --&gt;
 &lt;button class="pg-btn pg-btn--icon" aria-label="Settings"&gt;
-  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor"&gt;…&lt;/svg&gt;
+  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;
+    &lt;circle cx="12" cy="12" r="3"/&gt;
+    &lt;path d="M12 3v2m0 14v2M3 12h2m14 0h2"/&gt;
+  &lt;/svg&gt;
 &lt;/button&gt;</code></div>
           <div class="docs-note">
             <p>An icon-only button needs an <code>aria-label</code>. A tooltip is not a substitute — it supplements a name, it does not provide one.</p>

@@ -55,7 +55,16 @@
           <div class="docs-code"><code>&lt;link rel="stylesheet" href="/node_modules/pugna-ui/dist/pugna.css"&gt;
 
 &lt;button class="pg-btn" data-pg-modal="#confirm"&gt;Delete&lt;/button&gt;
-&lt;dialog class="pg-modal" id="confirm"&gt;…&lt;/dialog&gt;
+&lt;dialog class="pg-modal" id="confirm" aria-labelledby="confirm-title"&gt;
+  &lt;div class="pg-modal__header"&gt;
+    &lt;h2 class="pg-modal__title" id="confirm-title"&gt;Delete project&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class="pg-modal__body"&gt;&lt;p&gt;This cannot be undone.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="pg-modal__footer"&gt;
+    &lt;button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal"&gt;Cancel&lt;/button&gt;
+    &lt;button class="pg-btn pg-btn--danger"&gt;Delete&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
 
 &lt;script type="module"&gt;
   import { autoInit } from "/node_modules/pugna-ui/dist/pugna.js";
@@ -131,7 +140,14 @@ onBeforeUnmount(() =&gt; tabs?.detach());
 
 &lt;template&gt;
   &lt;div class="pg-tabs" ref="el"&gt;
-    &lt;div class="pg-tabs__list" role="tablist"&gt;…&lt;/div&gt;
+    &lt;div class="pg-tabs__list" role="tablist" aria-label="Invoice details"&gt;
+      &lt;button class="pg-tabs__tab" role="tab" id="tab-1"
+              aria-controls="panel-1" aria-selected="true"&gt;Summary&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="pg-tabs__panel" role="tabpanel" id="panel-1"
+         aria-labelledby="tab-1" tabindex="0"&gt;
+      &lt;p&gt;Issued 4 August 2026.&lt;/p&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/template&gt;</code></div>
         </section>
@@ -153,7 +169,10 @@ onBeforeUnmount(() =&gt; tabs?.detach());
 &lt;/script&gt;
 
 &lt;button class="pg-btn" use:menu={"#actions"}&gt;Actions&lt;/button&gt;
-&lt;div class="pg-menu" id="actions" role="menu"&gt;…&lt;/div&gt;</code></div>
+&lt;div class="pg-menu" id="actions" role="menu"&gt;
+  &lt;button class="pg-menu__item" role="menuitem" data-pg-value="rename"&gt;Rename&lt;/button&gt;
+  &lt;button class="pg-menu__item" role="menuitem" data-pg-intent="danger"&gt;Delete&lt;/button&gt;
+&lt;/div&gt;</code></div>
         </section>
 
         <section class="docs-section" id="ssr">

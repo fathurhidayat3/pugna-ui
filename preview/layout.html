@@ -41,17 +41,37 @@
   &lt;aside class="pg-app__sidebar"&gt;
     &lt;div class="pg-app__sidebar-header"&gt;
       &lt;a class="pg-app__brand" href="/"&gt;Pugna Admin&lt;/a&gt;
-      &lt;button data-pg-sidebar-toggle aria-label="Toggle navigation"&gt;…&lt;/button&gt;
+      &lt;button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+              data-pg-sidebar-toggle aria-label="Toggle navigation"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;
+          &lt;path d="M4 6h16M4 12h16M4 18h16"/&gt;
+        &lt;/svg&gt;
+      &lt;/button&gt;
     &lt;/div&gt;
     &lt;div class="pg-app__sidebar-body"&gt;
-      &lt;nav class="pg-nav" aria-label="Main"&gt;…&lt;/nav&gt;
+      &lt;nav class="pg-nav" aria-label="Main"&gt;
+        &lt;ul class="pg-nav__list"&gt;
+          &lt;li&gt;&lt;a class="pg-nav__item" href="/" aria-current="page"&gt;
+            &lt;!-- The rail is icon-only, so every item needs an icon. --&gt;
+            &lt;svg class="pg-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2"&gt;&lt;path d="M3 12 12 4l9 8"/&gt;&lt;path d="M5 10v10h14V10"/&gt;&lt;/svg&gt;
+            &lt;span class="pg-nav__label"&gt;Dashboard&lt;/span&gt;
+          &lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
     &lt;/div&gt;
   &lt;/aside&gt;
 
   &lt;div class="pg-app__main"&gt;
-    &lt;header class="pg-app__header"&gt;…&lt;/header&gt;
-    &lt;main class="pg-app__content" id="content" tabindex="-1"&gt;…&lt;/main&gt;
-    &lt;footer class="pg-app__footer"&gt;…&lt;/footer&gt;
+    &lt;header class="pg-app__header"&gt;
+      &lt;h1 class="pg-app__title"&gt;Invoices&lt;/h1&gt;
+    &lt;/header&gt;
+    &lt;main class="pg-app__content" id="content" tabindex="-1"&gt;
+      &lt;p&gt;Your page goes here.&lt;/p&gt;
+    &lt;/main&gt;
+    &lt;footer class="pg-app__footer"&gt;
+      &lt;p&gt;&amp;copy; 2026 Pugna Admin&lt;/p&gt;
+    &lt;/footer&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></div>
 
@@ -97,8 +117,19 @@
             desktop. These documentation pages use it; the
             <a href="app.html">dashboard pattern</a> does not, because its items have icons.
           </p>
-          <div class="docs-code"><code>&lt;div class="pg-app pg-app--no-rail"&gt;
-  &lt;aside class="pg-app__sidebar"&gt;…&lt;/aside&gt;
+          <div class="docs-code"><code>&lt;!-- Opting out of the rail, so text items may go without an icon. --&gt;
+&lt;div class="pg-app pg-app--no-rail"&gt;
+  &lt;aside class="pg-app__sidebar"&gt;
+    &lt;div class="pg-app__sidebar-body"&gt;
+      &lt;nav class="pg-nav" aria-label="Main"&gt;
+        &lt;ul class="pg-nav__list"&gt;
+          &lt;li&gt;&lt;a class="pg-nav__item" href="/invoices"&gt;
+            &lt;span class="pg-nav__label"&gt;Invoices&lt;/span&gt;
+          &lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/aside&gt;
 &lt;/div&gt;</code></div>
           <div class="docs-note">
             <p>
@@ -157,11 +188,19 @@
 
           <div class="docs-code"><code>&lt;div class="pg-card"&gt;
   &lt;div class="pg-card__header"&gt;
-    &lt;h3 class="pg-card__title"&gt;Revenue&lt;/h3&gt;
-    &lt;div class="pg-card__actions"&gt;…&lt;/div&gt;
+    &lt;h3 class="pg-card__title"&gt;Revenue
+      &lt;span class="pg-card__subtitle"&gt;Last 30 days&lt;/span&gt;
+    &lt;/h3&gt;
+    &lt;div class="pg-card__actions"&gt;
+      &lt;button class="pg-btn pg-btn--sm pg-btn--ghost pg-btn--neutral"&gt;Export&lt;/button&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
-  &lt;div class="pg-card__body"&gt;…&lt;/div&gt;
-  &lt;div class="pg-card__footer"&gt;…&lt;/div&gt;
+  &lt;div class="pg-card__body"&gt;
+    &lt;p&gt;Rp 48,2 jt&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="pg-card__footer pg-card__footer--actions"&gt;
+    &lt;button class="pg-btn pg-btn--sm"&gt;View report&lt;/button&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></div>
 
           <div class="docs-note">

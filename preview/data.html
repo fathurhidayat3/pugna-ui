@@ -129,7 +129,13 @@
      and offer the action that creates the first record. --&gt;
 &lt;tr&gt;
   &lt;td colspan="3"&gt;
-    &lt;div class="pg-empty pg-empty--compact"&gt;…&lt;/div&gt;
+    &lt;div class="pg-empty pg-empty--compact"&gt;
+      &lt;h3 class="pg-empty__title"&gt;No invoices yet&lt;/h3&gt;
+      &lt;p class="pg-empty__message"&gt;Invoices you create will appear here.&lt;/p&gt;
+      &lt;div class="pg-empty__actions"&gt;
+        &lt;button class="pg-btn"&gt;Create invoice&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
   &lt;/td&gt;
 &lt;/tr&gt;</code></div>
         </section>
@@ -255,7 +261,9 @@
             aria-controls="panel-1" aria-selected="true"&gt;Summary&lt;/button&gt;
   &lt;/div&gt;
   &lt;div class="pg-tabs__panel" role="tabpanel" id="panel-1"
-       aria-labelledby="tab-1" tabindex="0"&gt;…&lt;/div&gt;
+       aria-labelledby="tab-1" tabindex="0"&gt;
+    &lt;p&gt;Issued 4 August 2026, due in 30 days.&lt;/p&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></div>
 
           <h3>Pills</h3>
@@ -279,9 +287,13 @@
             aria-controls="panel-week"&gt;Week&lt;/button&gt;
   &lt;/div&gt;
   &lt;div class="pg-tabs__panel" role="tabpanel" id="panel-day"
-       aria-labelledby="tab-day" tabindex="0"&gt;…&lt;/div&gt;
+       aria-labelledby="tab-day" tabindex="0"&gt;
+    &lt;p&gt;Today's figures.&lt;/p&gt;
+  &lt;/div&gt;
   &lt;div class="pg-tabs__panel" role="tabpanel" id="panel-week"
-       aria-labelledby="tab-week" tabindex="0" hidden&gt;…&lt;/div&gt;
+       aria-labelledby="tab-week" tabindex="0" hidden&gt;
+    &lt;p&gt;This week's figures.&lt;/p&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></div>
         </section>
 
@@ -358,7 +370,9 @@
           </div>
 
           <div class="docs-code"><code>&lt;nav class="pg-pagination" aria-label="Pagination"&gt;
-  &lt;a class="pg-pagination__item" href="?page=3" rel="prev" aria-label="Previous page"&gt;…&lt;/a&gt;
+  &lt;a class="pg-pagination__item" href="?page=3" rel="prev" aria-label="Previous page"&gt;
+    &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;&lt;path d="m15 6-6 6 6 6"/&gt;&lt;/svg&gt;
+  &lt;/a&gt;
   &lt;a class="pg-pagination__item" href="?page=1" data-pg-page&gt;1&lt;/a&gt;
   &lt;span class="pg-pagination__gap" aria-hidden="true"&gt;…&lt;/span&gt;
   &lt;a class="pg-pagination__item" href="?page=4" aria-current="page"&gt;4&lt;/a&gt;
@@ -384,7 +398,7 @@
           <div class="docs-code"><code>&lt;!-- aria-disabled rather than removing the link: the control keeps its
      place, so the row does not shift under the reader. --&gt;
 &lt;a class="pg-pagination__item" aria-disabled="true" aria-label="Previous page"&gt;
-  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor"&gt;…&lt;/svg&gt;
+  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;&lt;path d="m15 6-6 6 6 6"/&gt;&lt;/svg&gt;
 &lt;/a&gt;</code></div>
 
           <div class="docs-note">

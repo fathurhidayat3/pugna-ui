@@ -40,7 +40,9 @@
   &lt;div class="pg-modal__header"&gt;
     &lt;h2 class="pg-modal__title" id="confirm-title"&gt;Delete project&lt;/h2&gt;
   &lt;/div&gt;
-  &lt;div class="pg-modal__body"&gt;…&lt;/div&gt;
+  &lt;div class="pg-modal__body"&gt;
+    &lt;p&gt;This removes the project and all of its data. It cannot be undone.&lt;/p&gt;
+  &lt;/div&gt;
   &lt;div class="pg-modal__footer"&gt;
     &lt;button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal"&gt;Cancel&lt;/button&gt;
     &lt;button class="pg-btn pg-btn--danger"&gt;Delete&lt;/button&gt;
@@ -73,10 +75,11 @@
             <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-modal="#demo-modal">Default</button>
             <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-modal="#lg-modal">Large</button>
           </div>
-          <div class="docs-code"><code>&lt;dialog class="pg-modal pg-modal--sm"&gt;…&lt;/dialog&gt;  &lt;!-- 24rem --&gt;
-&lt;dialog class="pg-modal"&gt;…&lt;/dialog&gt;              &lt;!-- 32rem --&gt;
-&lt;dialog class="pg-modal pg-modal--lg"&gt;…&lt;/dialog&gt;  &lt;!-- 44rem --&gt;
-&lt;dialog class="pg-modal pg-modal--full"&gt;…&lt;/dialog&gt;</code></div>
+          <div class="docs-code"><code>&lt;!-- Only the size class differs; the contents are the same in each. --&gt;
+&lt;dialog class="pg-modal pg-modal--sm"&gt;&lt;div class="pg-modal__body"&gt;24rem&lt;/div&gt;&lt;/dialog&gt;
+&lt;dialog class="pg-modal"&gt;&lt;div class="pg-modal__body"&gt;32rem, the default&lt;/div&gt;&lt;/dialog&gt;
+&lt;dialog class="pg-modal pg-modal--lg"&gt;&lt;div class="pg-modal__body"&gt;44rem&lt;/div&gt;&lt;/dialog&gt;
+&lt;dialog class="pg-modal pg-modal--full"&gt;&lt;div class="pg-modal__body"&gt;Fills the viewport&lt;/div&gt;&lt;/dialog&gt;</code></div>
         </section>
 
         <section class="docs-section" id="drawer">
@@ -92,7 +95,16 @@
             <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-modal="#drawer-start">From the start</button>
             <button class="pg-btn pg-btn--outline pg-btn--neutral" data-pg-modal="#drawer-bottom">From the bottom</button>
           </div>
-          <div class="docs-code"><code>&lt;dialog class="pg-modal pg-drawer pg-drawer--end"&gt;…&lt;/dialog&gt;</code></div>
+          <div class="docs-code"><code>&lt;!-- Both classes: the drawer's rules are overrides of the modal's. --&gt;
+&lt;dialog class="pg-modal pg-drawer pg-drawer--end" aria-labelledby="filters-title"&gt;
+  &lt;div class="pg-modal__header"&gt;
+    &lt;h2 class="pg-modal__title" id="filters-title"&gt;Filters&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class="pg-modal__body"&gt;&lt;p&gt;Panel content.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="pg-modal__footer"&gt;
+    &lt;button class="pg-btn" data-pg-dismiss="modal"&gt;Done&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></div>
           <div class="docs-note">
             <p>
               Below 30rem the side drawers become full width. A panel that covers most of a phone
