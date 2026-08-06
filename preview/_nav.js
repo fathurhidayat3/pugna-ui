@@ -19,6 +19,7 @@ export const nav = [
     items: [
       { label: "Overview", href: "index.html" },
       { label: "Frameworks", href: "frameworks.html" },
+      { label: "AI agents", href: "ai.html" },
       { label: "Colour & themes", href: "colour.html" },
       { label: "Tokens", href: "tokens.html" },
     ],

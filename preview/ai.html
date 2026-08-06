@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI agents — Pugna</title>
+  <link rel="stylesheet" href="./_font.css">
+  <link rel="stylesheet" href="../dist/pugna.css">
+  <link rel="stylesheet" href="./_docs.css">
+</head>
+<body>
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+  <div class="pg-app pg-app--no-rail">
+    <div class="pg-app__scrim" aria-hidden="true"></div>
+    <aside class="pg-app__sidebar" data-docs-sidebar></aside>
+
+    <div class="pg-app__main">
+      <header class="pg-app__header" data-docs-header></header>
+      <main class="pg-app__content" id="content" tabindex="-1">
+
+        <div class="docs-prose">
+          <p class="docs-lede">
+            Most of the code written against a design system now is written by an agent, and a
+            class API is the part of one an agent gets wrong most cheaply. Pugna ships a machine
+            reference and an installable skill so that yours writes markup that works the first
+            time.
+          </p>
+        </div>
+
+        <section class="docs-section" id="why">
+          <h2>Why a class API needs this</h2>
+          <p>
+            A wrong class name is not an error. It is valid markup wearing a class that does
+            nothing, so the browser renders an unstyled element, the console stays empty, and the
+            result looks like a CSS bug rather than a typo. Nothing fails, so nothing tells you.
+          </p>
+          <p>
+            <code>pg-button</code>, <code>pg-button--primary</code> and
+            <code>pg-card-header</code> are all plausible, all confidently generated, and all
+            inert. The real names are <code>pg-btn</code>, <code>pg-btn--primary</code> and
+            <code>pg-card__header</code>. A model that recalls them is guessing; one that reads
+            them is not. Everything below exists to make reading cheaper than recalling.
+          </p>
+        </section>
+
+        <section class="docs-section" id="reference">
+          <h2>The machine reference</h2>
+          <p>
+            Two files, at the root of the package and of this site. Point an agent at the first
+            and it will reach the second on its own.
+          </p>
+          <p>
+            <a href="../llms.txt"><code>llms.txt</code></a> holds what Pugna is and the rules that
+            decide how classes combine: the three axes, where state lives, which native element
+            each component is built on.
+          </p>
+          <p>
+            <a href="../llms-full.txt"><code>llms-full.txt</code></a> holds every component and
+            variant with its markup, generated from the pages you are reading now.
+          </p>
+
+          <div class="docs-code" data-docs-lang="text"><code>https://fathurhidayat3.github.io/pugna-ui/llms.txt
+https://fathurhidayat3.github.io/pugna-ui/llms-full.txt
+
+node_modules/pugna-ui/llms.txt
+node_modules/pugna-ui/llms-full.txt</code></div>
+
+          <div class="docs-note">
+            <p>
+              Generated from the documentation rather than maintained beside it, which is what
+              makes them trustworthy: a test fails the build unless every documented variant has
+              copyable markup, so the reference is complete by construction and cannot drift from
+              the components it describes.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="skill">
+          <h2>The agent skill</h2>
+          <p>
+            The same guidance as an installable skill, for agents that support one. It fires on
+            its own when the work touches Pugna markup, so nobody has to remember to invoke it.
+          </p>
+
+          <div class="docs-code" data-docs-lang="bash"><code>mkdir -p .claude/skills
+cp -r node_modules/pugna-ui/skills/building-with-pugna .claude/skills/</code></div>
+
+          <p>
+            It carries a verification step worth having whatever your setup: a shell command that
+            reads every class out of your markup and reports any that the installed stylesheet
+            does not define. That turns the silent failure above into a line of output.
+          </p>
+
+          <div class="docs-code" data-docs-lang="bash"><code>grep -ohE 'class(Name)?="[^"]*"' src/**/*.tsx |
+  grep -o 'pg-[a-z0-9_-]*' | sort -u |
+  while read -r c; do
+    grep -q "\.$c[^a-z0-9_-]" node_modules/pugna-ui/dist/pugna.css || echo "MISSING: $c"
+  done</code></div>
+        </section>
+
+        <section class="docs-section" id="prompting">
+          <h2>Without a skill</h2>
+          <p>
+            Any assistant that reads files or fetches URLs can use the reference directly. One
+            line in a project's own agent instructions is usually enough, because it puts the
+            lookup in front of the guess.
+          </p>
+
+          <div class="docs-code" data-docs-lang="text"><code>UI in this project uses Pugna. Before writing any pg- class, read
+node_modules/pugna-ui/llms.txt for the composition rules, and
+node_modules/pugna-ui/llms-full.txt for the component's markup.
+Quote the markup from the reference rather than recalling class names.</code></div>
+
+          <p>
+            The three axes are the rule worth stating even in the shortest prompt, because they
+            are what a model most often collapses: <strong>variant</strong> is emphasis,
+            <strong>intent</strong> is meaning, <strong>size</strong> is scale, and they combine
+            rather than replacing one another.
+          </p>
+
+          <div class="docs-code"><code>&lt;!-- One of each axis, and every default left out. --&gt;
+&lt;button class="pg-btn pg-btn--outline pg-btn--danger pg-btn--sm"&gt;Delete&lt;/button&gt;
+
+&lt;!-- A bare .pg-btn is already solid, primary and medium. --&gt;
+&lt;button class="pg-btn"&gt;Save&lt;/button&gt;</code></div>
+        </section>
+
+        <nav class="docs-pager" data-docs-pager aria-label="Page navigation"></nav>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./_shell.js"></script>
+</body>
+</html>

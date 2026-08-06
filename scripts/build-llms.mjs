@@ -76,9 +76,30 @@ function summarise(body) {
   return sentence ? sentence[0] : text(paragraph[1]);
 }
 
+/**
+ * Does this section document a component, or talk about the library?
+ *
+ * A class reference wants the first and not the second. Both live in
+ * `docs-section` elements on pages that load the docs chrome, so the file name
+ * cannot tell them apart — and the page describing this very file was swept in
+ * as four components named "Why a class API needs this", "The machine
+ * reference", "The agent skill" and "Without a skill", each carrying a shell
+ * command as its markup.
+ *
+ * What separates them is a rendered specimen: a component section shows the
+ * thing working, and prose does not. Measured inside the section body, since
+ * the app shell wrapping every page carries `pg-` classes of its own, and
+ * ignoring samples, so escaped markup in a code block is not read as a demo.
+ * The same rule `docs-snippets.test.ts` uses to decide what owes a snippet.
+ */
+const documentsComponent = (body) =>
+  /class="[^"]*\bpg-/.test(body.replace(SAMPLE_PATTERN, ""));
+
+const SAMPLE_PATTERN = /<div class="docs-code"[^>]*><code>([\s\S]*?)<\/code><\/div>/g;
+
 /** Every code sample in a block of HTML, in document order. */
 function snippets(body) {
-  return [...body.matchAll(/<div class="docs-code"[^>]*><code>([\s\S]*?)<\/code><\/div>/g)]
+  return [...body.matchAll(SAMPLE_PATTERN)]
     .map((match) => decode(match[1]).trim())
     .filter(Boolean);
 }
@@ -101,6 +122,61 @@ function subsections(body) {
   parts.push({ ...previous, body: body.slice(previous.at) });
 
   return parts;
+}
+
+/**
+ * The token names, read out of the compiled stylesheet.
+ *
+ * Taken from the CSS rather than from the documentation prose that describes
+ * it, because this is the one part of the reference where an agent needs the
+ * exhaustive list and not an example: a token name is either right or it
+ * resolves to nothing, and `--pg-space-4` is not guessable from `--pg-space-3`
+ * existing. Names only — a value belongs to a theme and a colour scheme, and
+ * printing one would state as fact something true in a fifth of the cases.
+ *
+ * Local properties a component declares for itself (`--pg-btn-height`) are left
+ * out: they are internal wiring, not surface a consumer builds against.
+ */
+function tokenReference() {
+  const css = readFileSync(resolve(ROOT, "dist/pugna.css"), "utf8");
+  const declared = new Set();
+
+  for (const [, , name] of css.matchAll(/(^|[;{\s])(--pg-[a-z0-9-]+)\s*:/g)) {
+    declared.add(name);
+  }
+
+  const components = new Set(
+    readdirSync(resolve(ROOT, "src/styles/components"))
+      .filter((file) => file.endsWith(".scss"))
+      .map((file) => file.replace(/^_|\.scss$/g, ""))
+  );
+
+  /** `--pg-btn-height` belongs to the button; `--pg-space-4` belongs to nobody. */
+  const isLocal = (name) => {
+    const segment = name.slice("--pg-".length).split("-")[0];
+    return components.has(segment) || segment === "btn";
+  };
+
+  const groups = new Map();
+  for (const name of [...declared].filter((name) => !isLocal(name)).sort()) {
+    const group = name.slice("--pg-".length).split("-")[0];
+    groups.set(group, [...(groups.get(group) ?? []), name]);
+  }
+
+  const lines = [
+    "## Tokens",
+    "",
+    "Every custom property the stylesheet declares, grouped by what it names.",
+    "Values follow the active theme and colour scheme, so build against the name",
+    "and let the theme decide the value.",
+    "",
+  ];
+
+  for (const [group, names] of [...groups].sort()) {
+    lines.push(`### ${group}`, "", names.join(", "), "");
+  }
+
+  return lines;
 }
 
 function build() {
@@ -134,6 +210,8 @@ function build() {
     let section;
     while ((section = pattern.exec(html))) {
       const [, id, body] = section;
+      if (!documentsComponent(body)) continue;
+
       const title = text(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(body)?.[1] ?? id);
 
       lines.push(`## ${title}`, "");
@@ -156,6 +234,8 @@ function build() {
 
     if (page) lines.push("");
   }
+
+  lines.push(...tokenReference());
 
   lines.push("## Patterns", "");
   lines.push(

@@ -202,52 +202,6 @@ body:has(.bottom-bar) {
 ```
 
 
-## Themes
-
-A theme decides which hues the system uses.
-
-Docs: colour.html#themes
-
-```html
-<html data-pg-theme="candy" data-pg-scheme="dark">
-```
-
-## Ramps
-
-Each theme produces eleven steps from one hue, with a shared lightness and chroma curve.
-
-Docs: colour.html#ramps
-
-### Status
-
-```html
-/* Components never read a ramp step directly. Use the semantic tier: */
-.thing {
-  background: var(--pg-primary-solid-bg);
-  color: var(--pg-primary-solid-text);
-  border: 1px solid var(--pg-primary-border);
-}
-
-/* Switching theme or scheme is an attribute, not a stylesheet swap. */
-<html data-pg-theme="candy" data-pg-scheme="dark">
-```
-
-## Semantic tokens
-
-Component styles never read a ramp step.
-
-Docs: colour.html#semantic
-
-```html
-/* What a component is allowed to use */
-background: var(--pg-surface-default);
-color: var(--pg-text-muted);
-border-color: var(--pg-border-strong);
-
-/* What it is not */
-background: var(--pg-primary-500);
-color: #434738;
-```
 
 ## Contrast is enforced, not hoped for
 
@@ -768,157 +722,6 @@ Docs: forms.html#choice
 ```
 
 
-## The whole contract
-
-Three rules cover every integration.
-
-Docs: frameworks.html#rules
-
-## Plain HTML
-
-With no build step, one call wires every component on the page.
-
-Docs: frameworks.html#plain
-
-```html
-<link rel="stylesheet" href="/node_modules/pugna-ui/dist/pugna.css">
-
-<button class="pg-btn" data-pg-modal="#confirm">Delete</button>
-<dialog class="pg-modal" id="confirm" aria-labelledby="confirm-title">
-  <div class="pg-modal__header">
-    <h2 class="pg-modal__title" id="confirm-title">Delete project</h2>
-  </div>
-  <div class="pg-modal__body"><p>This cannot be undone.</p></div>
-  <div class="pg-modal__footer">
-    <button class="pg-btn pg-btn--ghost pg-btn--neutral" data-pg-dismiss="modal">Cancel</button>
-    <button class="pg-btn pg-btn--danger">Delete</button>
-  </div>
-</dialog>
-
-<script type="module">
-  import { autoInit } from "/node_modules/pugna-ui/dist/pugna.js";
-  autoInit();
-</script>
-```
-
-## React
-
-Attach in useEffect and return the detach.
-
-Docs: frameworks.html#react
-
-```html
-import { useEffect, useRef } from "react";
-import { Modal } from "pugna-ui";
-import "pugna-ui/css";
-
-export function ConfirmDialog({ open, onClose, children }) {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const modal = Modal.attach(ref.current);
-    return () => modal.detach();
-  }, []);
-
-  useEffect(() => {
-    const dialog = ref.current;
-    const onCloseEvent = () => onClose();
-    dialog.addEventListener("pg:modal:close", onCloseEvent);
-    return () => dialog.removeEventListener("pg:modal:close", onCloseEvent);
-  }, [onClose]);
-
-  useEffect(() => {
-    // Drive it from props by calling the behavior, not by re-rendering it.
-    const dialog = ref.current;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
-
-  return (
-    <dialog className="pg-modal" ref={ref}>
-      <div className="pg-modal__body">{children}</div>
-    </dialog>
-  );
-}
-```
-
-## Vue
-
-Attach in onMounted, detach in onBeforeUnmount.
-
-Docs: frameworks.html#vue
-
-```html
-<script setup>
-import { ref, onMounted, onBeforeUnmount } from "vue";
-import { Tabs } from "pugna-ui";
-import "pugna-ui/css";
-
-const el = ref(null);
-let tabs;
-
-onMounted(() => { tabs = Tabs.attach(el.value); });
-onBeforeUnmount(() => tabs?.detach());
-</script>
-
-<template>
-  <div class="pg-tabs" ref="el">
-    <div class="pg-tabs__list" role="tablist" aria-label="Invoice details">
-      <button class="pg-tabs__tab" role="tab" id="tab-1"
-              aria-controls="panel-1" aria-selected="true">Summary</button>
-    </div>
-    <div class="pg-tabs__panel" role="tabpanel" id="panel-1"
-         aria-labelledby="tab-1" tabindex="0">
-      <p>Issued 4 August 2026.</p>
-    </div>
-  </div>
-</template>
-```
-
-## Svelte
-
-An action is the natural fit:
-
-Docs: frameworks.html#svelte
-
-```html
-<script>
-  import { Menu } from "pugna-ui";
-  import "pugna-ui/css";
-
-  function menu(node, target) {
-    const behavior = Menu.attach(node, document.querySelector(target));
-    return { destroy: () => behavior.detach() };
-  }
-</script>
-
-<button class="pg-btn" use:menu={"#actions"}>Actions</button>
-<div class="pg-menu" id="actions" role="menu">
-  <button class="pg-menu__item" role="menuitem" data-pg-value="rename">Rename</button>
-  <button class="pg-menu__item" role="menuitem" data-pg-intent="danger">Delete</button>
-</div>
-```
-
-## Server rendering
-
-The stylesheet needs no JavaScript, so server-rendered markup is styled at first paint — no flash, no hydration step, no layout shift.
-
-Docs: frameworks.html#ssr
-
-```html
-// Safe on the server: no DOM access happens until you call attach.
-import { Modal } from "pugna-ui";
-```
-
-```html
-Pugna: Modal.attach needs a DOM. Call it from a client-side lifecycle
-(useEffect, onMounted, onMount) rather than during server rendering.
-```
-
-```html
-<html data-pg-theme="candy" data-pg-scheme="dark">
-```
-
 ## Events
 
 Behaviors report through CustomEvents on the element, which bubble.
@@ -959,16 +762,6 @@ const modal = Modal.attach(dialogElement);
 // later
 modal.detach();
 ```
-
-## How it is put together
-
-Docs: index.html#principles
-
-## Browser support
-
-Pugna targets browsers from 2024 onward.
-
-Docs: index.html#browsers
 
 
 ## App shell
@@ -1156,115 +949,6 @@ Docs: overlays.html#drawer
 ```
 
 
-## Tokens on their own
-
-If you want Pugna's colour system, spacing and type scale without any component styles:
-
-Docs: tokens.html#import
-
-```html
-import "pugna-ui/tokens.css";
-```
-
-## Space
-
-A 4px grid, expressed in rem so it respects the reader's font settings.
-
-Docs: tokens.html#space
-
-```html
-.thing {
-  padding: var(--pg-space-4);        /* 1rem  */
-  gap: var(--pg-space-2);            /* 0.5rem */
-  margin-block-end: var(--pg-space-6); /* 1.5rem */
-}
-```
-
-## Type
-
-Sizes are pixel-clean rather than a strict geometric ratio.
-
-Docs: tokens.html#type
-
-### Typeface
-
-```html
-<!-- quickest way to get it; these pages self-host the same file instead -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
-```
-
-```html
-:root {
-  --pg-font-sans: "Your Face", ui-sans-serif, system-ui, sans-serif;
-}
-```
-
-```html
-.invoice-title {
-  font-family: var(--pg-font-sans);
-  font-size: var(--pg-text-2xl);        /* 1.5rem   */
-  font-weight: var(--pg-weight-bold);   /* 700      */
-  line-height: var(--pg-leading-tight);
-  letter-spacing: var(--pg-tracking-tight);
-}
-
-.invoice-meta {
-  font-size: var(--pg-text-sm);         /* 0.875rem */
-  line-height: var(--pg-leading-normal);
-  color: var(--pg-text-muted);
-}
-```
-
-### Weights
-
-```html
-.thing {
-  font-size: var(--pg-text-sm);
-  font-weight: var(--pg-weight-semibold);
-  line-height: var(--pg-leading-snug);
-  letter-spacing: var(--pg-tracking-wide);
-}
-```
-
-## Radius
-
-A deliberate scale rather than ad-hoc values, sitting slightly soft overall — rounded corners carry the friendly character the design is built on.
-
-Docs: tokens.html#radius
-
-```html
-.thing  { border-radius: var(--pg-radius-md); }
-.pill   { border-radius: var(--pg-radius-full); }
-```
-
-## Elevation
-
-Layered shadows tinted with the theme's own neutral rather than pure black.
-
-Docs: tokens.html#elevation
-
-```html
-.card    { box-shadow: var(--pg-shadow-sm); }
-.popover { box-shadow: var(--pg-shadow-lg); }
-```
-
-## Motion
-
-Four durations and four easings.
-
-Docs: tokens.html#motion
-
-```html
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --pg-duration-fast: 0ms;
-    --pg-duration-base: 0ms;
-    --pg-duration-slow: 0ms;
-    --pg-duration-slower: 0ms;
-  }
-}
-```
-
 ## Density
 
 A scalar applied to control heights, control padding, and row padding — never to colour, radius, or type, so a compact region still looks like Pugna.
@@ -1279,6 +963,128 @@ Docs: tokens.html#density
 </div>
 ```
 
+
+## Tokens
+
+Every custom property the stylesheet declares, grouped by what it names.
+Values follow the active theme and colour scheme, so build against the name
+and let the theme decide the value.
+
+### accent
+
+--pg-accent-100, --pg-accent-200, --pg-accent-300, --pg-accent-400, --pg-accent-50, --pg-accent-500, --pg-accent-600, --pg-accent-700, --pg-accent-800, --pg-accent-900, --pg-accent-950, --pg-accent-border, --pg-accent-ghost-bg-active, --pg-accent-ghost-bg-hover, --pg-accent-solid-bg, --pg-accent-solid-bg-active, --pg-accent-solid-bg-hover, --pg-accent-solid-text, --pg-accent-subtle-bg, --pg-accent-subtle-bg-hover, --pg-accent-subtle-text, --pg-accent-text
+
+### border
+
+--pg-border-default, --pg-border-focus, --pg-border-inverse-default, --pg-border-inverse-subtle, --pg-border-strong, --pg-border-subtle
+
+### control
+
+--pg-control-height-lg, --pg-control-height-md, --pg-control-height-sm, --pg-control-height-xl, --pg-control-padding-x-lg, --pg-control-padding-x-md, --pg-control-padding-x-sm
+
+### danger
+
+--pg-danger-100, --pg-danger-200, --pg-danger-300, --pg-danger-400, --pg-danger-50, --pg-danger-500, --pg-danger-600, --pg-danger-700, --pg-danger-800, --pg-danger-900, --pg-danger-950, --pg-danger-border, --pg-danger-ghost-bg-active, --pg-danger-ghost-bg-hover, --pg-danger-solid-bg, --pg-danger-solid-bg-active, --pg-danger-solid-bg-hover, --pg-danger-solid-text, --pg-danger-subtle-bg, --pg-danger-subtle-bg-hover, --pg-danger-subtle-text, --pg-danger-text
+
+### density
+
+--pg-density
+
+### duration
+
+--pg-duration-base, --pg-duration-fast, --pg-duration-instant, --pg-duration-slow, --pg-duration-slower
+
+### ease
+
+--pg-ease-emphasized, --pg-ease-in, --pg-ease-out, --pg-ease-standard
+
+### focus
+
+--pg-focus-ring-offset, --pg-focus-ring-width
+
+### font
+
+--pg-font-mono, --pg-font-sans
+
+### footer
+
+--pg-footer-height
+
+### header
+
+--pg-header-height
+
+### icon
+
+--pg-icon-check, --pg-icon-dash, --pg-icon-sort
+
+### info
+
+--pg-info-100, --pg-info-200, --pg-info-300, --pg-info-400, --pg-info-50, --pg-info-500, --pg-info-600, --pg-info-700, --pg-info-800, --pg-info-900, --pg-info-950, --pg-info-border, --pg-info-ghost-bg-active, --pg-info-ghost-bg-hover, --pg-info-solid-bg, --pg-info-solid-bg-active, --pg-info-solid-bg-hover, --pg-info-solid-text, --pg-info-subtle-bg, --pg-info-subtle-bg-hover, --pg-info-subtle-text, --pg-info-text
+
+### leading
+
+--pg-leading-normal, --pg-leading-relaxed, --pg-leading-snug, --pg-leading-tight
+
+### neutral
+
+--pg-neutral-0, --pg-neutral-100, --pg-neutral-1000, --pg-neutral-200, --pg-neutral-300, --pg-neutral-400, --pg-neutral-50, --pg-neutral-500, --pg-neutral-600, --pg-neutral-700, --pg-neutral-800, --pg-neutral-900, --pg-neutral-950
+
+### primary
+
+--pg-primary-100, --pg-primary-200, --pg-primary-300, --pg-primary-400, --pg-primary-50, --pg-primary-500, --pg-primary-600, --pg-primary-700, --pg-primary-800, --pg-primary-900, --pg-primary-950, --pg-primary-border, --pg-primary-ghost-bg-active, --pg-primary-ghost-bg-hover, --pg-primary-solid-bg, --pg-primary-solid-bg-active, --pg-primary-solid-bg-hover, --pg-primary-solid-text, --pg-primary-subtle-bg, --pg-primary-subtle-bg-hover, --pg-primary-subtle-text, --pg-primary-text
+
+### radius
+
+--pg-radius-2xl, --pg-radius-full, --pg-radius-lg, --pg-radius-md, --pg-radius-sm, --pg-radius-xl, --pg-radius-xs
+
+### shadow
+
+--pg-shadow-color, --pg-shadow-lg, --pg-shadow-md, --pg-shadow-sm, --pg-shadow-xl, --pg-shadow-xs
+
+### sidebar
+
+--pg-sidebar-mode, --pg-sidebar-rail-width, --pg-sidebar-width
+
+### space
+
+--pg-space-0, --pg-space-1, --pg-space-10, --pg-space-12, --pg-space-16, --pg-space-2, --pg-space-20, --pg-space-24, --pg-space-3, --pg-space-4, --pg-space-5, --pg-space-6, --pg-space-8, --pg-space-px
+
+### success
+
+--pg-success-100, --pg-success-200, --pg-success-300, --pg-success-400, --pg-success-50, --pg-success-500, --pg-success-600, --pg-success-700, --pg-success-800, --pg-success-900, --pg-success-950, --pg-success-border, --pg-success-ghost-bg-active, --pg-success-ghost-bg-hover, --pg-success-solid-bg, --pg-success-solid-bg-active, --pg-success-solid-bg-hover, --pg-success-solid-text, --pg-success-subtle-bg, --pg-success-subtle-bg-hover, --pg-success-subtle-text, --pg-success-text
+
+### surface
+
+--pg-surface-canvas, --pg-surface-default, --pg-surface-inverse, --pg-surface-overlay, --pg-surface-raised, --pg-surface-subtle, --pg-surface-sunken
+
+### switch
+
+--pg-switch-height, --pg-switch-thumb, --pg-switch-width
+
+### text
+
+--pg-text-2xl, --pg-text-3xl, --pg-text-4xl, --pg-text-5xl, --pg-text-default, --pg-text-inverse, --pg-text-inverse-muted, --pg-text-inverse-subtle, --pg-text-lg, --pg-text-md, --pg-text-muted, --pg-text-sm, --pg-text-subtle, --pg-text-xl, --pg-text-xs
+
+### theme
+
+--pg-theme-name
+
+### tracking
+
+--pg-tracking-normal, --pg-tracking-tight, --pg-tracking-wide, --pg-tracking-wider
+
+### warning
+
+--pg-warning-100, --pg-warning-200, --pg-warning-300, --pg-warning-400, --pg-warning-50, --pg-warning-500, --pg-warning-600, --pg-warning-700, --pg-warning-800, --pg-warning-900, --pg-warning-950, --pg-warning-border, --pg-warning-ghost-bg-active, --pg-warning-ghost-bg-hover, --pg-warning-solid-bg, --pg-warning-solid-bg-active, --pg-warning-solid-bg-hover, --pg-warning-solid-text, --pg-warning-subtle-bg, --pg-warning-subtle-bg-hover, --pg-warning-subtle-text, --pg-warning-text
+
+### weight
+
+--pg-weight-bold, --pg-weight-medium, --pg-weight-normal, --pg-weight-semibold
+
+### z
+
+--pg-z-base, --pg-z-drawer, --pg-z-modal, --pg-z-overlay, --pg-z-popover, --pg-z-raised, --pg-z-sticky, --pg-z-toast, --pg-z-tooltip
 
 ## Patterns
 
