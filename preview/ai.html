@@ -105,42 +105,94 @@ node_modules/pugna-ui/llms-full.txt</code></div>
           </div>
         </section>
 
+        <section class="docs-section" id="setup">
+          <h2>Setting an assistant up</h2>
+          <p>
+            One command writes the instructions into the file your assistant already reads, and
+            installs the skill beside them. Run it again after upgrading; it rewrites its own
+            block in place rather than appending a second copy.
+          </p>
+
+          <div class="docs-code" data-docs-lang="bash"><code>npx pugna init                    # AGENTS.md, the file most tools read
+npx pugna init --agent claude     # CLAUDE.md
+npx pugna init --agent cursor     # .cursorrules
+npx pugna init --no-skill         # instructions only</code></div>
+
+          <p>
+            The instructions it writes point at <code>node_modules/pugna-ui/</code> rather than
+            inlining the reference, which is what makes a version bump a no-op: the files those
+            paths name ship inside the package, so they already describe whatever is installed.
+          </p>
+        </section>
+
+        <section class="docs-section" id="check-command">
+          <h2>Catching the silent failure</h2>
+          <p>
+            <code>pugna check</code> reads every class out of your markup and reports the ones
+            this version does not define. It is the only thing in a normal toolchain that
+            catches this: a linter does not know which strings are class names, and a type
+            checker never sees inside one.
+          </p>
+
+          <div class="docs-code" data-docs-lang="bash"><code>npx pugna check              # the whole project
+npx pugna check src app      # or just these</code></div>
+
+          <div class="docs-code" data-docs-lang="text"><code>3 undefined class(es):
+
+  src/Invoice.tsx:14  pg-button             → did you mean pg-btn?
+  src/Invoice.tsx:14  pg-button--primary    → did you mean pg-btn--primary?
+  src/Card.tsx:8      pg-card-header        → did you mean pg-card__header?</code></div>
+
+          <p>
+            It exits non-zero when it finds one, so it belongs in CI whether or not an agent
+            wrote the markup. Classes assembled at runtime —
+            <code>pg-badge--${intent}</code> — are reported separately rather than failed, since
+            the suffix is not knowable from the source.
+          </p>
+
+          <div class="docs-note">
+            <p>
+              Run against this repository's own documentation the first time, it found
+              <code>pg-alert--dismissible</code> on a live demo: a class that never existed,
+              sitting on a working alert whose dismissal came from
+              <code>data-pg-dismiss</code> all along. It had rendered correctly and meant
+              nothing for as long as the page had existed.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="lookup">
+          <h2>Looking a component up</h2>
+          <p>
+            The reference is a file an agent can read whole, and these print one part of it
+            when that is cheaper than reading all of it.
+          </p>
+
+          <div class="docs-code" data-docs-lang="bash"><code>npx pugna component --list   # every documented component
+npx pugna component fab      # matched loosely: fab, FAB, "floating action"
+npx pugna tokens space       # token names in one group
+npx pugna rules              # the composition rules</code></div>
+        </section>
+
         <section class="docs-section" id="skill">
           <h2>The agent skill</h2>
           <p>
-            The same guidance as an installable skill, for agents that support one. It fires on
-            its own when the work touches Pugna markup, so nobody has to remember to invoke it.
+            <code>init</code> installs this, and it is worth knowing what it is. The skill is the
+            same guidance as a folder an agent host discovers on its own, so it fires when the
+            work touches Pugna markup without anyone remembering to invoke it. To install it by
+            hand, copy the directory:
           </p>
 
-          <div class="docs-code" data-docs-lang="bash"><code>mkdir -p .claude/skills
-cp -r node_modules/pugna-ui/skills/building-with-pugna .claude/skills/</code></div>
-
-          <p>
-            It carries a verification step worth having whatever your setup: a shell command that
-            reads every class out of your markup and reports any that the installed stylesheet
-            does not define. That turns the silent failure above into a line of output.
-          </p>
-
-          <div class="docs-code" data-docs-lang="bash"><code>grep -ohE 'class(Name)?="[^"]*"' src/**/*.tsx |
-  grep -o 'pg-[a-z0-9_-]*' | sort -u |
-  while read -r c; do
-    grep -q "\.$c[^a-z0-9_-]" node_modules/pugna-ui/dist/pugna.css || echo "MISSING: $c"
-  done</code></div>
+          <div class="docs-code" data-docs-lang="bash"><code>cp -r node_modules/pugna-ui/skills/building-with-pugna .claude/skills/</code></div>
         </section>
 
         <section class="docs-section" id="prompting">
-          <h2>Without a skill</h2>
+          <h2>Doing it by hand</h2>
           <p>
-            Any assistant that reads files or fetches URLs can use the reference directly. One
-            line in a project's own agent instructions is usually enough, because it puts the
-            lookup in front of the guess.
-          </p>
-
-          <p>
-            Paste this into whichever file your assistant already reads — <code>AGENTS.md</code>,
-            <code>CLAUDE.md</code>, <code>.cursorrules</code>, or the project's contributing
-            guide. Pointing at the installed copy rather than a URL keeps it true across version
-            bumps without anything to regenerate.
+            This is what <code>pugna init</code> writes, for anyone who would rather paste it
+            themselves or adapt the wording — into <code>AGENTS.md</code>,
+            <code>CLAUDE.md</code>, <code>.cursorrules</code>, or a contributing guide. Any
+            assistant that reads files can work from it; nothing here needs the CLI.
           </p>
 
           <div class="docs-code" data-docs-lang="markdown"><code>## UI

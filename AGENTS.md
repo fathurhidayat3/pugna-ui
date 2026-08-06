@@ -26,11 +26,17 @@ take a positioning library.
 
 ```bash
 npm run build        # tokens -> CSS -> JS + types. Fails on a contrast regression.
-npm test             # vitest, ~100 tests
+npm test             # vitest, ~170 tests
 npm run typecheck    # tsc --noEmit
 npm run dev          # Vite dev server; docs at /preview/index.html
 npm run build:site   # Assembles _site/ — what any static host publishes
+node bin/pugna.mjs check preview index.html   # every pg- class used is one that exists
 ```
+
+Run that last one after touching markup anywhere in this repo. A class the
+stylesheet does not define renders unstyled with an empty console, so no linter,
+type checker or test sees it — it found `pg-alert--dismissible` on a working
+demo, inert, on its first run.
 
 `npm run build` runs `build:tokens`, `build:css`, then `build:js`. The token step
 regenerates `src/styles/tokens/_ramps.generated.scss` and **exits non-zero if any

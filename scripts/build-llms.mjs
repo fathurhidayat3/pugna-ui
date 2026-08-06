@@ -88,12 +88,16 @@ function summarise(body) {
  *
  * What separates them is a rendered specimen: a component section shows the
  * thing working, and prose does not. Measured inside the section body, since
- * the app shell wrapping every page carries `pg-` classes of its own, and
- * ignoring samples, so escaped markup in a code block is not read as a demo.
- * The same rule `docs-snippets.test.ts` uses to decide what owes a snippet.
+ * the app shell wrapping every page carries `pg-` classes of its own.
+ *
+ * Every `<code>` is removed first, not only the sample blocks. Escaped markup
+ * quoted inline — "a drawer is `<dialog class="pg-modal pg-drawer">`" — is a
+ * description of a component, not an instance of one, and stripping the block
+ * form alone let the page explaining this file back into the reference as a
+ * component named "Check whether yours needs this".
  */
 const documentsComponent = (body) =>
-  /class="[^"]*\bpg-/.test(body.replace(SAMPLE_PATTERN, ""));
+  /class="[^"]*\bpg-/.test(body.replace(/<code>[\s\S]*?<\/code>/g, ""));
 
 const SAMPLE_PATTERN = /<div class="docs-code"[^>]*><code>([\s\S]*?)<\/code><\/div>/g;
 

@@ -29,6 +29,14 @@ pagination, progress, skeleton, table, tabs, toast, tooltip.
 `Modal`, `Menu`, `Tooltip`, `Toaster`, `Tabs`, `Sidebar`, `PasswordToggle`,
 `Dismissible`, and `autoInit` for the no-build case.
 
+**For agents**
+- `llms.txt` and `llms-full.txt`, generated from the documentation and shipped
+  in the package, so they describe the installed version rather than whatever is
+  deployed.
+- An installable skill, and a `pugna` CLI: `init` to set an assistant up,
+  `check` to fail a build on a class this version does not define, and
+  `component` / `tokens` / `rules` to look one thing up.
+
 **Infrastructure**
 - Vite library build, ESM + IIFE, with type declarations.
 - 149 tests, including CSS contract tests that compile the stylesheet and assert
@@ -126,19 +134,6 @@ that benefits most from the three items above already being in place.
 ---
 
 ## Open, from surveying how others do this
-
-Neither is decided. Both come from design systems that ship more machinery for
-agents than Pugna does, and both are real work rather than obvious wins.
-
-**A `pugna init` CLI.** Others generate the agent context file into the consumer's
-project and regenerate it on a version bump. Pugna gets most of that outcome for
-nothing, because `llms.txt` and `llms-full.txt` ship inside the package — an
-agent reading `node_modules/pugna-ui/llms.txt` is already reading the installed
-version, with nothing to regenerate and nothing to fall out of step. What a CLI
-would add is discovery and the copy of the skill into `.claude/skills/`, which
-is a documented two-line `cp` today. It would also be the first executable the
-package ships, and the first thing here that has to be kept working against
-someone else's directory layout.
 
 **An MCP server.** Retrieval — `search("dropdown")`, `get("Menu")` — rather than
 one file. It scales past what fits in a context window and lets an agent ask by
