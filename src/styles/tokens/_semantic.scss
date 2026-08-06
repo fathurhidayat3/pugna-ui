@@ -155,29 +155,58 @@ $intents: "primary", "accent", "info", "success", "warning", "danger";
 }
 
 /**
- * Scheme resolution.
+ * Scheme and Theme resolution.
  *
  * Order matters: the OS preference applies only when the consumer has not
  * pinned a scheme, and an explicit [data-pg-scheme] always wins. Because both
  * are plain selectors on the same tokens, a subtree can run a different scheme
  * from the page — a dark sidebar on a light app costs one attribute.
+ *
+ * `[data-pg-theme]` appears alongside `:root` in every one of these selectors,
+ * and it is not decoration. The generated ramps declare PRIMITIVES under
+ * `[data-pg-theme="candy"]`, so a subtree asking for a theme really does get
+ * candy's `--pg-primary-700`. Nothing reads primitives, though — components
+ * read the semantic tier by invariant. And a semantic token declared only at
+ * `:root` substitutes its `var()` against the ROOT's primitives and inherits
+ * the finished colour, so the subtree's ramp was overridden and then ignored.
+ * Setting a theme on anything below `<html>` silently did nothing at all.
+ *
+ * That is the same rule that once made density a no-op: a custom property's
+ * `var()` resolves on the element that DECLARES it, not the one that uses it.
+ * Re-declaring the semantic tier wherever a theme can be set is what makes the
+ * subtree promise true.
+ *
+ * The descendant forms carry the scheme downward: a themed subtree inside a
+ * pinned scheme has to keep that scheme, and at 0,2,0 they outrank the bare
+ * `[data-pg-theme]` that would otherwise reset it to light.
+ * → `tests/subtree-theming.test.ts`
  */
 @layer pugna.tokens {
-  :root {
+  :root,
+  [data-pg-theme] {
     @include light-tokens;
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-pg-scheme="light"]) {
+    :root:not([data-pg-scheme="light"]),
+    [data-pg-theme]:not([data-pg-scheme="light"]) {
       @include dark-tokens;
+    }
+
+    /* A subtree that pins light inside an OS-dark page must not have its own
+       descendants dragged back to dark by the rule above. */
+    [data-pg-scheme="light"] [data-pg-theme]:not([data-pg-scheme="dark"]) {
+      @include light-tokens;
     }
   }
 
-  [data-pg-scheme="dark"] {
+  [data-pg-scheme="dark"],
+  [data-pg-scheme="dark"] [data-pg-theme]:not([data-pg-scheme="light"]) {
     @include dark-tokens;
   }
 
-  [data-pg-scheme="light"] {
+  [data-pg-scheme="light"],
+  [data-pg-scheme="light"] [data-pg-theme]:not([data-pg-scheme="dark"]) {
     @include light-tokens;
   }
 }
