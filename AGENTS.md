@@ -139,6 +139,59 @@ token. Multiply by a scalar at the point of **use**, never where the token is
 declared.
 → `tests/density.test.ts`
 
+**A component composed on top of another ties it on specificity.**
+A drawer is `class="pg-modal pg-drawer pg-drawer--end"`, and every rule it has
+is an override of one the modal already wrote. Both files sit in
+`pugna.components`, so a bare `.pg-drawer` rule ties `.pg-modal` and the winner
+falls through to registration order — which is alphabetical, so drawer is
+emitted first and lost every contested declaration. The drawer rendered as a
+centred dialog that scaled in from the middle of the screen. Nothing failed; the
+component simply was not the component. Name both classes in the selector.
+→ `tests/cascade-order.test.ts`
+
+**`100vw` is wider than the page.** It counts the classic scrollbar, so a panel
+told to fill the width resolves ~15px past the edge it is anchored to and hangs
+off-screen. Use a percentage of the containing block.
+
+**The scroll lock measured the scrollbar, not the page.**
+`lockScroll()` hides the page's overflow and padded the body by
+`innerWidth - clientWidth` to stand still. Two different numbers: with a stable
+scrollbar gutter the content never moves, and padding it by the scrollbar's
+width introduces the jolt the padding exists to prevent. It also released
+synchronously with `close()`, so the reclaimed 15px landed mid-exit, while the
+dialog was still visible and re-centring against a viewport that had just
+changed width — it slid from x=265 to x=257 on its way out. Measure what hiding
+the overflow did to `body.offsetWidth`, and hold the gutter so it does nothing.
+→ `src/core/internal/scroll-lock.test.ts`, `tests/scrollbar-gutter.test.ts`
+
+**A declared colour beats an inherited one, so base-layer colours defeat
+inversion.** `_typography.scss` painted `h1`–`h6` with
+`color: var(--pg-text-default)`. `.pg-card--inverse` sets
+`color: var(--pg-text-inverse)` on the card and the title never listened — in
+the light scheme it painted itself the same `neutral-900` the inverse surface
+uses as its *background*, so the title was not low-contrast but exactly
+invisible, and the dark scheme mirrored it. Headings inherit now. The token
+contract could not catch this: the build verifies that `--pg-surface-inverse`
+and `--pg-text-inverse` pair at AA, and they do — what was wrong is which token
+the component applied.
+
+**`em` resolves against the element that declares it, not the one you mean.**
+The choice controls centred themselves on their label with
+`calc((var(--pg-leading-snug) * 1em - var(--pg-choice-size)) / 2)`. The `em` is
+on the `<input>`, and the reset gives form controls `font: inherit`, so it
+measured the 16px inherited from the row while aligning to a 14px label — every
+checkbox, radio and switch sat 1.85px low. Name the size you are aligning to
+(`var(--pg-text-sm)`); a relative unit silently measures the wrong element. This
+is the same shape as the density trap above.
+
+**A rail is icon-only, and that is a contract.**
+`.pg-app[data-pg-sidebar="collapsed"]` shrinks the sidebar to 60px and hides the
+labels. A nav whose items carry no `.pg-nav__icon` therefore collapses to a
+column of blank rows — which is what this project's own documentation sidebar
+did. A text nav opts out with `.pg-app--no-rail`, and every rail rule carries
+`:not(.pg-app--no-rail)` so the collapsed state is inert rather than undone
+downstream.
+
 **The scroll lock is reference counted at module scope.**
 Deliberately — stacked modals share one lock. It means a test that opens
 something without closing it leaks a count into the next test. Detach everything
@@ -314,9 +367,11 @@ Not built yet: combobox — the last one, and deliberately last, since it is the
 component most often shipped broken.
 
 Automated guards, and what they do **not** cover. The token build verifies 100
-contrast pairings. Four CSS contract tests compile the stylesheet and assert on
+contrast pairings. Seven CSS contract tests compile the stylesheet and assert on
 it: `density` (tokens stay unscaled and components apply the scalar themselves),
-`discrete-transitions`, `popover-ua-defaults`, and `docs-snippets`.
+`discrete-transitions`, `popover-ua-defaults`, `docs-snippets`, `cascade-order`
+(a composed component's overrides actually win), `scrollbar-gutter`, and
+`no-bundled-assets` (the package names a typeface and ships none — ADR 0004).
 
 None of them catch a missing label, a broken focus order, or a layout defect.
 That is what the outstanding Playwright/axe pass is for; until it exists, those
