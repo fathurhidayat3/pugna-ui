@@ -83,10 +83,30 @@
     }
   }
 
-  /* Tooltips keep a dark surface in both schemes — inverting them would make a
-     tooltip indistinguishable from the panel it floats over. */
+  /**
+   * Tooltips keep a dark surface in both schemes — inverting them would make a
+   * tooltip indistinguishable from the panel it floats over. Lifting the
+   * surface off `neutral-900` is what keeps it distinguishable on a dark page.
+   *
+   * Both ways of arriving at dark have to be answered. The token layer flips on
+   * `prefers-color-scheme` as well as on the attribute, so a page that never
+   * sets `data-pg-scheme` still renders dark on a dark OS — and an
+   * attribute-only rule leaves the tooltip at `neutral-900`, darker than the
+   * surface it floats over rather than lighter. The `:not()` keeps a subtree
+   * pinned back to light out of the media rule.
+   */
+  @mixin dark-surface {
+    --pg-tooltip-bg: var(--pg-neutral-700);
+  }
+
   [data-pg-scheme="dark"] .pg-tooltip,
   .pg-tooltip:where([data-pg-scheme="dark"] *) {
-    --pg-tooltip-bg: var(--pg-neutral-700);
+    @include dark-surface;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .pg-tooltip:not([data-pg-scheme="light"] *) {
+      @include dark-surface;
+    }
   }
 }

@@ -54,9 +54,30 @@
     }
   }
 
-  /* On dark surfaces a white sheen is far too bright. */
-  [data-pg-scheme="dark"] .pg-skeleton {
+  /**
+   * On dark surfaces a white sheen is far too bright.
+   *
+   * There are two ways to arrive at a dark page and both have to be answered.
+   * The token layer flips on `prefers-color-scheme` as well as on the
+   * attribute, so a page that never sets `data-pg-scheme` still renders dark on
+   * a dark OS — and against it an attribute-only rule leaves the placeholder
+   * sweeping 55% white, which is the exact thing this exists to prevent. The
+   * `:not()` is what keeps a subtree pinned back to light out of the media
+   * rule, mirroring the `:not([data-pg-scheme="light"])` guard the token layer
+   * carries for the same reason.
+   */
+  @mixin dark-sheen {
     --pg-skeleton-sheen: color-mix(in oklab, var(--pg-neutral-0) 8%, transparent);
+  }
+
+  [data-pg-scheme="dark"] .pg-skeleton {
+    @include dark-sheen;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .pg-skeleton:not([data-pg-scheme="light"] *) {
+      @include dark-sheen;
+    }
   }
 
   /**
