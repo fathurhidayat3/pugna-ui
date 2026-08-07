@@ -1,0 +1,677 @@
+<!doctype html>
+<!--
+  A property landing page, and yours to edit.
+
+  The signature of a property site is a search panel sitting in the hero: pick
+  a place, a type and a budget, then go. That is the arrangement here, and it
+  is why this page needs controls the other templates never touch — a slider
+  for budget, a switch for a real boolean, a radio group for a question with
+  one answer.
+
+  Four decisions worth keeping when you replace the content.
+
+  Buy / Rent / New builds are TABS, not a switch. A switch is a checkbox that
+  applies immediately; this is a three-way choice that changes what the form
+  searches, and each mode asks for a different number — a purchase budget, a
+  monthly rent, a completion year. That is also why each tab has its own panel
+  rather than the three sharing one.
+
+  The radio group sits in a `fieldset` with a `legend`. The legend is the
+  question and each label is only an answer to it; without one, a screen reader
+  reads four unrelated options.
+
+  Listings are `pg-card`, and the photograph is a gradient. This package ships
+  no binary assets, and a placeholder that is obviously a placeholder beats one
+  pretending to be a house.
+
+  The FAQ is a native `<details>` group, so it opens and closes with JavaScript
+  switched off. `name="faq"` makes the group exclusive — also native.
+-->
+<html lang="en" data-pg-theme="mint">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aksara Properti — find a place to live</title>
+
+  <!--
+    Plain HTML, no build step. With a bundler, delete this and put
+    `import "pugna-ui/css";` in your entry file instead.
+  -->
+  <link rel="stylesheet" href="node_modules/pugna-ui/dist/pugna.css">
+
+  <style>
+    /* Yours. Pugna owns `pg-`; everything below is `app-` and is not. */
+    .app-page {
+      background: var(--pg-surface-canvas);
+      color: var(--pg-text-default);
+    }
+
+    .app-wrap {
+      margin-inline: auto;
+      max-width: 68rem;
+      padding-inline: var(--pg-space-4);
+      width: 100%;
+    }
+
+    /* Top bar */
+    .app-bar {
+      background: var(--pg-surface-default);
+      border-block-end: 1px solid var(--pg-border-subtle);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 10;
+    }
+
+    .app-bar__inner {
+      align-items: center;
+      display: flex;
+      gap: var(--pg-space-4);
+      min-height: 4rem;
+    }
+
+    .app-brand {
+      color: inherit;
+      font-size: var(--pg-text-lg);
+      font-weight: 700;
+      margin-inline-end: auto;
+      text-decoration: none;
+    }
+
+    .app-bar__nav {
+      display: flex;
+      gap: var(--pg-space-4);
+    }
+
+    .app-bar__nav a { color: var(--pg-text-muted); text-decoration: none; }
+    .app-bar__nav a:hover { color: var(--pg-text-default); }
+
+    /* Hero */
+    .app-hero {
+      background: var(--pg-surface-subtle);
+      border-block-end: 1px solid var(--pg-border-subtle);
+      padding-block: var(--pg-space-12) var(--pg-space-10);
+    }
+
+    .app-hero__title {
+      font-size: var(--pg-text-4xl);
+      line-height: 1.1;
+      margin: 0 0 var(--pg-space-3);
+      max-width: 20ch;
+    }
+
+    .app-hero__lede {
+      color: var(--pg-text-muted);
+      font-size: var(--pg-text-lg);
+      margin: 0 0 var(--pg-space-8);
+      max-width: 48ch;
+    }
+
+    /* Search panel */
+    .app-search {
+      background: var(--pg-surface-default);
+      border: 1px solid var(--pg-border-default);
+      border-radius: var(--pg-radius-xl);
+      padding: var(--pg-space-5);
+    }
+
+    .app-search__row {
+      display: grid;
+      gap: var(--pg-space-4);
+      grid-template-columns: 1.4fr 1fr;
+      margin-block-start: var(--pg-space-5);
+    }
+
+    .app-search__foot {
+      align-items: end;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--pg-space-5);
+      margin-block-start: var(--pg-space-5);
+    }
+
+    .app-search__foot > :first-child { flex: 1 1 20rem; }
+    .app-search__submit { margin-inline-start: auto; }
+
+    /* Sections */
+    .app-section { padding-block: var(--pg-space-12); }
+    .app-section--tint { background: var(--pg-surface-subtle); }
+
+    .app-section__head {
+      align-items: baseline;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--pg-space-3);
+      margin-block-end: var(--pg-space-6);
+    }
+
+    .app-section__title {
+      font-size: var(--pg-text-2xl);
+      margin: 0;
+      margin-inline-end: auto;
+    }
+
+    /* Listings */
+    .app-listings {
+      display: grid;
+      gap: var(--pg-space-5);
+      grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    }
+
+    .app-listing__media {
+      aspect-ratio: 3 / 2;
+      background: linear-gradient(135deg, var(--pg-accent-200), var(--pg-primary-300));
+      border-start-end-radius: var(--pg-radius-lg);
+      border-start-start-radius: var(--pg-radius-lg);
+      position: relative;
+    }
+
+    .app-listing__flag {
+      inset-block-start: var(--pg-space-3);
+      inset-inline-start: var(--pg-space-3);
+      position: absolute;
+    }
+
+    .app-listing__price {
+      font-size: var(--pg-text-xl);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-listing__address {
+      color: var(--pg-text-muted);
+      font-size: var(--pg-text-sm);
+      margin: var(--pg-space-1) 0 var(--pg-space-3);
+    }
+
+    .app-listing__facts {
+      color: var(--pg-text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      font-size: var(--pg-text-sm);
+      gap: var(--pg-space-3);
+      margin: 0;
+    }
+
+    /* Numbers */
+    .app-numbers {
+      display: grid;
+      gap: var(--pg-space-6);
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      text-align: center;
+    }
+
+    .app-number__value {
+      font-size: var(--pg-text-3xl);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+
+    .app-number__label {
+      color: var(--pg-text-muted);
+      font-size: var(--pg-text-sm);
+      margin: var(--pg-space-1) 0 0;
+    }
+
+    /* Steps */
+    .app-steps {
+      display: grid;
+      gap: var(--pg-space-6);
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .app-step { display: flex; gap: var(--pg-space-3); }
+
+    .app-step__number {
+      align-items: center;
+      background: var(--pg-primary-subtle-bg);
+      block-size: 2rem;
+      border-radius: var(--pg-radius-full);
+      color: var(--pg-primary-subtle-text);
+      display: flex;
+      flex: none;
+      font-weight: 700;
+      inline-size: 2rem;
+      justify-content: center;
+    }
+
+    .app-step__title { font-size: var(--pg-text-md); margin: 0 0 var(--pg-space-1); }
+    .app-step__body { color: var(--pg-text-muted); font-size: var(--pg-text-sm); margin: 0; }
+
+    /* Agent + FAQ */
+    .app-split {
+      display: grid;
+      gap: var(--pg-space-8);
+      grid-template-columns: 1fr 1.3fr;
+    }
+
+    .app-agent { align-items: center; display: flex; gap: var(--pg-space-3); }
+    .app-agent__name { font-weight: 700; margin: 0; }
+    .app-agent__role { color: var(--pg-text-muted); font-size: var(--pg-text-sm); margin: 0; }
+    .app-agent__quote { color: var(--pg-text-muted); margin: var(--pg-space-4) 0 0; }
+
+    /* Closing call to action */
+    .app-cta { padding-block: var(--pg-space-12); text-align: center; }
+    .app-cta__title { font-size: var(--pg-text-2xl); margin: 0 0 var(--pg-space-2); }
+    .app-cta__lede { color: var(--pg-text-muted); margin: 0 0 var(--pg-space-6); }
+    .app-cta__actions { display: flex; flex-wrap: wrap; gap: var(--pg-space-3); justify-content: center; }
+
+    /* Footer */
+    .app-foot { padding-block: var(--pg-space-8); }
+
+    .app-foot__cols {
+      display: grid;
+      gap: var(--pg-space-6);
+      grid-template-columns: 1.4fr repeat(auto-fit, minmax(8rem, 1fr));
+    }
+
+    .app-foot__title { font-size: var(--pg-text-sm); margin: 0 0 var(--pg-space-3); }
+
+    .app-foot__list { list-style: none; margin: 0; padding: 0; }
+    .app-foot__list li { margin-block-end: var(--pg-space-2); }
+    .app-foot__list a { color: var(--pg-text-muted); font-size: var(--pg-text-sm); text-decoration: none; }
+    .app-foot__list a:hover { color: var(--pg-text-default); }
+
+    .app-foot__fine {
+      color: var(--pg-text-subtle);
+      font-size: var(--pg-text-sm);
+      margin: var(--pg-space-6) 0 0;
+    }
+
+    @media (max-width: 52rem) {
+      .app-search__row,
+      .app-split { grid-template-columns: 1fr; }
+      .app-search__submit { margin-inline-start: 0; width: 100%; }
+      .app-search__foot > * { flex: 1 1 100%; }
+    }
+
+    @media (max-width: 40rem) {
+      .app-bar__nav { display: none; }
+      .app-hero { padding-block: var(--pg-space-8); }
+      .app-hero__title { font-size: var(--pg-text-3xl); }
+    }
+  </style>
+</head>
+
+<body class="app-page">
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+
+  <header class="app-bar">
+    <div class="app-wrap app-bar__inner">
+      <a class="app-brand" href="/">Aksara Properti</a>
+      <nav class="app-bar__nav" aria-label="Main">
+        <a href="#listings">Buy</a>
+        <a href="#listings">Rent</a>
+        <a href="#how">Sell</a>
+      </nav>
+      <button class="pg-btn pg-btn--sm">List a property</button>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="app-hero">
+      <div class="app-wrap">
+        <h1 class="app-hero__title">Find a place that fits how you actually live</h1>
+        <p class="app-hero__lede">
+          Every listing verified by an agent who has stood in the room. No stock
+          photography, no phantom listings.
+        </p>
+
+        <!--
+          The search panel. Each mode asks for a different number, which is why
+          each tab owns a panel rather than the three sharing one.
+        -->
+        <form class="app-search">
+          <div class="pg-tabs pg-tabs--pills">
+            <div class="pg-tabs__list" role="tablist" aria-label="What are you looking for">
+              <button class="pg-tabs__tab" type="button" role="tab" id="tab-buy"
+                      aria-controls="panel-buy" aria-selected="true">Buy</button>
+              <button class="pg-tabs__tab" type="button" role="tab" id="tab-rent"
+                      aria-controls="panel-rent">Rent</button>
+              <button class="pg-tabs__tab" type="button" role="tab" id="tab-new"
+                      aria-controls="panel-new">New builds</button>
+            </div>
+
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-buy"
+                 aria-labelledby="tab-buy" tabindex="0">
+              <div class="pg-field">
+                <label class="pg-field__label" for="budget">Maximum budget</label>
+                <div class="pg-field__control">
+                  <input class="pg-range" id="budget" type="range"
+                         min="200" max="5000" step="50" value="1500">
+                </div>
+                <p class="pg-field__help">Up to Rp 1,5 M</p>
+              </div>
+            </div>
+
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-rent"
+                 aria-labelledby="tab-rent" tabindex="0" hidden>
+              <div class="pg-field">
+                <label class="pg-field__label" for="rent">Maximum monthly rent</label>
+                <div class="pg-field__control">
+                  <input class="pg-range" id="rent" type="range"
+                         min="2" max="60" step="1" value="18">
+                </div>
+                <p class="pg-field__help">Up to Rp 18 jt a month</p>
+              </div>
+            </div>
+
+            <div class="pg-tabs__panel" role="tabpanel" id="panel-new"
+                 aria-labelledby="tab-new" tabindex="0" hidden>
+              <div class="pg-field">
+                <label class="pg-field__label" for="completion">Ready by</label>
+                <div class="pg-field__control">
+                  <select class="pg-select" id="completion">
+                    <option>Any time</option>
+                    <option selected>End of 2026</option>
+                    <option>End of 2027</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-search__row">
+            <div class="pg-field">
+              <label class="pg-field__label" for="where">Where</label>
+              <div class="pg-field__control">
+                <select class="pg-select" id="where">
+                  <option>Anywhere</option>
+                  <option selected>Bandung</option>
+                  <option>Yogyakarta</option>
+                  <option>Surabaya</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- The legend is the question; each label is only an answer. -->
+            <fieldset class="pg-fieldset">
+              <legend class="pg-fieldset__legend">Property type</legend>
+              <div class="pg-choice-group pg-choice-group--inline">
+                <div class="pg-choice">
+                  <input class="pg-radio" type="radio" name="kind" id="kind-any" checked>
+                  <label for="kind-any">Any</label>
+                </div>
+                <div class="pg-choice">
+                  <input class="pg-radio" type="radio" name="kind" id="kind-house">
+                  <label for="kind-house">House</label>
+                </div>
+                <div class="pg-choice">
+                  <input class="pg-radio" type="radio" name="kind" id="kind-flat">
+                  <label for="kind-flat">Apartment</label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="app-search__foot">
+            <div class="pg-choice">
+              <!-- A switch, because it applies on its own rather than on
+                   submit — unlike the choices above it. -->
+              <input class="pg-switch" type="checkbox" id="furnished">
+              <label for="furnished">Furnished only</label>
+            </div>
+            <button class="pg-btn pg-btn--lg app-search__submit" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="app-section" id="listings">
+      <div class="app-wrap">
+        <div class="app-section__head">
+          <h2 class="app-section__title">Featured this week</h2>
+          <a href="#listings">See all 1.204 listings</a>
+        </div>
+
+        <div class="app-listings">
+          <article class="pg-card">
+            <div class="app-listing__media" aria-hidden="true">
+              <span class="app-listing__flag pg-badge pg-badge--solid">New</span>
+            </div>
+            <div class="pg-card__body">
+              <p class="app-listing__price">Rp 1,85 M</p>
+              <p class="app-listing__address">Jl. Cimanuk 24, Bandung</p>
+              <p class="app-listing__facts">
+                <span>3 bed</span><span>2 bath</span><span>140 m&sup2;</span>
+              </p>
+            </div>
+            <div class="pg-card__footer pg-card__footer--actions">
+              <span class="pg-badge pg-badge--success">Freehold</span>
+              <!-- The tooltip is on a real button, so it opens on focus as
+                   well as on hover. -->
+              <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+                      type="button" aria-label="What freehold means" data-pg-tooltip="#tip-freehold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5V8"/></svg>
+              </button>
+              <div class="pg-tooltip" id="tip-freehold" role="tooltip">
+                Owned outright, with no ground rent and no lease to renew.
+              </div>
+            </div>
+          </article>
+
+          <article class="pg-card">
+            <div class="app-listing__media" aria-hidden="true">
+              <span class="app-listing__flag pg-badge pg-badge--solid pg-badge--warning">Price drop</span>
+            </div>
+            <div class="pg-card__body">
+              <p class="app-listing__price">Rp 940 jt</p>
+              <p class="app-listing__address">Kompleks Sarijadi B-12, Bandung</p>
+              <p class="app-listing__facts">
+                <span>2 bed</span><span>1 bath</span><span>78 m&sup2;</span>
+              </p>
+            </div>
+            <div class="pg-card__footer pg-card__footer--actions">
+              <span class="pg-badge">Leasehold</span>
+              <button class="pg-btn pg-btn--sm">Book a viewing</button>
+            </div>
+          </article>
+
+          <article class="pg-card">
+            <div class="app-listing__media" aria-hidden="true"></div>
+            <div class="pg-card__body">
+              <p class="app-listing__price">Rp 12 jt<span class="app-listing__address"> / month</span></p>
+              <p class="app-listing__address">Jl. Dago Asri 7, Bandung</p>
+              <p class="app-listing__facts">
+                <span>2 bed</span><span>2 bath</span><span>96 m&sup2;</span>
+              </p>
+            </div>
+            <div class="pg-card__footer pg-card__footer--actions">
+              <span class="pg-badge pg-badge--info">Furnished</span>
+              <button class="pg-btn pg-btn--sm">Book a viewing</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-section app-section--tint">
+      <div class="app-wrap">
+        <div class="app-numbers">
+          <div>
+            <p class="app-number__value">1.204</p>
+            <p class="app-number__label">Listings today</p>
+          </div>
+          <div>
+            <p class="app-number__value">86</p>
+            <p class="app-number__label">Agents on the ground</p>
+          </div>
+          <div>
+            <p class="app-number__value">11</p>
+            <p class="app-number__label">Cities covered</p>
+          </div>
+          <div>
+            <p class="app-number__value">14</p>
+            <p class="app-number__label">Years trading</p>
+          </div>
+        </div>
+
+        <hr class="pg-divider">
+
+        <ol class="app-steps" id="how">
+          <li class="app-step">
+            <span class="app-step__number" aria-hidden="true">1</span>
+            <div>
+              <h3 class="app-step__title">Tell us the shape of your week</h3>
+              <p class="app-step__body">Commute, schools, whether you cook. We match on how you live, not only on price.</p>
+            </div>
+          </li>
+          <li class="app-step">
+            <span class="app-step__number" aria-hidden="true">2</span>
+            <div>
+              <h3 class="app-step__title">See it with an agent</h3>
+              <p class="app-step__body">Viewings within 48 hours, evenings and weekends included.</p>
+            </div>
+          </li>
+          <li class="app-step">
+            <span class="app-step__number" aria-hidden="true">3</span>
+            <div>
+              <h3 class="app-step__title">Offer, with the paperwork handled</h3>
+              <p class="app-step__body">Certificates checked before you sign anything, at no extra cost.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="app-section">
+      <div class="app-wrap app-split">
+        <div>
+          <h2 class="app-section__title">Someone who knows the street</h2>
+          <div class="pg-card">
+            <div class="pg-card__body">
+              <div class="app-agent">
+                <span class="pg-avatar pg-avatar--lg">NU</span>
+                <div>
+                  <p class="app-agent__name">Nadia Utami</p>
+                  <p class="app-agent__role">Senior agent, Bandung</p>
+                </div>
+              </div>
+              <p class="app-agent__quote">
+                &ldquo;I have walked every one of these listings. If a room is
+                darker than the photograph suggests, I will tell you before you
+                drive across town.&rdquo;
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="app-section__title">Questions people actually ask</h2>
+          <div class="pg-accordion">
+            <!-- A shared name makes the group exclusive. Both are native, so
+                 this works with JavaScript switched off. -->
+            <details class="pg-accordion__item" name="faq" open>
+              <summary class="pg-accordion__trigger">
+                What does a viewing cost?
+                <svg class="pg-accordion__chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+              </summary>
+              <div class="pg-accordion__panel">
+                Nothing. Viewings, advice and the certificate check are paid for
+                by the seller&rsquo;s commission, never by you.
+              </div>
+            </details>
+
+            <details class="pg-accordion__item" name="faq">
+              <summary class="pg-accordion__trigger">
+                Can I rent with a pet?
+                <svg class="pg-accordion__chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+              </summary>
+              <div class="pg-accordion__panel">
+                Around a third of our rentals allow pets. Ask an agent to filter
+                for it — the listing page does not always say.
+              </div>
+            </details>
+
+            <details class="pg-accordion__item" name="faq">
+              <summary class="pg-accordion__trigger">
+                How long does a purchase take?
+                <svg class="pg-accordion__chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+              </summary>
+              <div class="pg-accordion__panel">
+                Six to ten weeks from accepted offer, assuming the certificate is
+                clean. We tell you within a week if it is not.
+              </div>
+            </details>
+
+            <details class="pg-accordion__item" name="faq">
+              <summary class="pg-accordion__trigger">
+                Do you handle the mortgage?
+                <svg class="pg-accordion__chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+              </summary>
+              <div class="pg-accordion__panel">
+                We introduce you to three brokers and step back. We are not paid
+                for the introduction, so the recommendation is not for sale.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-cta app-section--tint">
+      <div class="app-wrap">
+        <h2 class="app-cta__title">Book a viewing this week</h2>
+        <p class="app-cta__lede">Evenings and weekends, across eleven cities.</p>
+        <div class="app-cta__actions">
+          <button class="pg-btn pg-btn--lg">Book a viewing</button>
+          <a class="pg-btn pg-btn--lg pg-btn--outline pg-btn--neutral" href="tel:+62221234567">Call 021 234 567</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-foot">
+    <div class="app-wrap">
+      <div class="app-foot__cols">
+        <div>
+          <p class="app-brand">Aksara Properti</p>
+          <p class="app-foot__fine" style="margin-block-start: var(--pg-space-2)">
+            Licensed estate agents, est. 2012.
+          </p>
+        </div>
+        <div>
+          <h2 class="app-foot__title">Buying</h2>
+          <ul class="app-foot__list">
+            <li><a href="#listings">Houses for sale</a></li>
+            <li><a href="#listings">New builds</a></li>
+            <li><a href="#how">How it works</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="app-foot__title">Renting</h2>
+          <ul class="app-foot__list">
+            <li><a href="#listings">Long lets</a></li>
+            <li><a href="#listings">Furnished</a></li>
+            <li><a href="#listings">Student</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="app-foot__title">Company</h2>
+          <ul class="app-foot__list">
+            <li><a href="#how">About us</a></li>
+            <li><a href="#how">Careers</a></li>
+            <li><a href="#how">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="pg-divider">
+      <p class="app-foot__fine">&copy; 2026 Aksara Properti. Built with Pugna.</p>
+    </div>
+  </footer>
+
+  <!--
+    Wires the tabs and the tooltip. With a bundler, this becomes
+    `import { autoInit } from "pugna-ui"; autoInit();` in your entry file.
+    The accordion needs none of it — it is a native details element.
+  -->
+  <script type="module">
+    import { autoInit } from "./node_modules/pugna-ui/dist/pugna.js";
+    autoInit();
+  </script>
+</body>
+</html>

@@ -90,6 +90,7 @@ export const nav = [
       { label: "Content list", href: "content-list.html" },
       { label: "Sign in", href: "sign-in.html" },
       { label: "Shop homepage", href: "shop.html" },
+      { label: "Property landing", href: "property-landing.html" },
     ],
   },
 ];

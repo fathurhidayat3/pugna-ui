@@ -1200,5 +1200,6 @@ or one defined in the file itself, so nothing in it can fail this way.
 
 - https://fathurhidayat3.github.io/pugna-ui/preview/app.html
 - https://fathurhidayat3.github.io/pugna-ui/preview/content-list.html
+- https://fathurhidayat3.github.io/pugna-ui/preview/property-landing.html
 - https://fathurhidayat3.github.io/pugna-ui/preview/shop.html
 - https://fathurhidayat3.github.io/pugna-ui/preview/sign-in.html
