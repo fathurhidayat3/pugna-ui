@@ -50,7 +50,8 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "pugna": "./bin/pugna.mjs"
+    "pugna": "./bin/pugna.mjs",
+    "pugna-ui": "./bin/pugna.mjs"
   },
   "main": "./dist/pugna.js",
   "module": "./dist/pugna.js",

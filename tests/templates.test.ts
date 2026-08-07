@@ -134,6 +134,15 @@ describe("packaging", () => {
     expect(manifest.files).toContain("templates");
   });
 
+  it("exposes a bin named after the package, so npx can find it", () => {
+    // `npx pugna-ui setup` is the documented cold start, and npx resolves the
+    // bin whose name matches the spec. With only `pugna` declared, npx found
+    // no match and exited 0 having done nothing — success, silently, which is
+    // worse than an error for a command whose whole job is the first run.
+    const manifest = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));
+    expect(Object.keys(manifest.bin)).toContain(manifest.name);
+  });
+
   it("ships every file the directory holds", () => {
     expect(readdirSync(TEMPLATES).filter((file) => file.endsWith(".html")).length).toBe(
       templates().length
