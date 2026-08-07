@@ -9,6 +9,40 @@ before it can have broken anyone.
 
 [semantic versioning]: https://semver.org
 
+## 1.3.0
+
+### Added
+
+`record-detail`, the last screen archetype, and the partner `content-list` was
+pointing at: a list leads somewhere. An invoice, because the `dashboard`
+template's "Recent invoices" table already names one — so the two screens
+describe the same record rather than two unrelated demos.
+
+It is the first page that has to admit it is fetching, which is what makes it
+the honest home for the five components no other template exercised. The three
+loading indicators are not interchangeable, and the page is arranged around the
+difference: a skeleton for content whose shape is known in advance, a spinner
+for work whose shape and duration are both unknown, and a determinate
+`<progress>` for a quantity that can actually be measured. A tooltip names each
+icon-only control, which has an accessible name and no visible one, and a `kbd`
+teaches a shortcut that is wired rather than drawn.
+
+Everything that appears and disappears ships in the markup and moves only its
+`hidden` attribute, so every class stays visible to `pugna check`. It is the
+second page written as a template with the documentation's copy generated from
+it.
+
+### Fixed
+
+The skeleton and the tooltip each carry a treatment that exists *because* the
+surface under them is dark, and each gated it on `data-pg-scheme="dark"` alone.
+The token layer does not — it flips on `prefers-color-scheme` as well, so a page
+that never sets the attribute still renders dark on a dark OS. On that page the
+two rules written for exactly that situation did not run: the skeleton kept
+sweeping 55% white across a dark panel, and the tooltip kept a surface darker
+than the card it floated over rather than lighter. Both now answer the media
+query too, guarded so a subtree pinned back to light is not dragged dark.
+
 ## 1.2.0
 
 ### Added
