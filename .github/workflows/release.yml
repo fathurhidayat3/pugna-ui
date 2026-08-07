@@ -2,8 +2,14 @@
 #
 # Runs on a version tag, so the thing published is a commit that exists in the
 # history rather than whatever happened to be in someone's working directory.
-# The token lives in repository secrets and never leaves GitHub — nobody has to
-# hold registry credentials on a laptop to cut a release.
+#
+# Authenticated by trusted publishing, so there is no npm token anywhere: not
+# on a laptop, not in repository secrets. GitHub mints a short-lived OIDC token
+# for this workflow and npm checks it against the publisher configured on the
+# package, which means a leaked secret cannot exist and nothing expires
+# quietly at the wrong moment. npm names the trusting side — repository and
+# workflow filename — so renaming this file breaks the release rather than
+# silently widening who can publish.
 #
 # `npm ci` then `npm publish` deliberately: publish triggers `prepack`, which
 # runs the build, the tests and the typecheck, so a tarball cannot be produced
@@ -22,21 +28,25 @@ on:
 
 permissions:
   contents: read
-  # Lets npm attach a provenance statement, so consumers can verify the tarball
-  # was built from this repository at this commit rather than uploaded by hand.
+  # The credential itself. It also carries the provenance statement, so
+  # consumers can verify the tarball was built from this repository at this
+  # commit rather than uploaded by hand.
   id-token: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ inputs.tag || github.ref }}
 
-      - uses: actions/setup-node@v4
+      # Node 24, not 20: trusted publishing needs npm 11.5.1, which ships with
+      # Node 22.14 and later. This is the runner only — `engines` still says
+      # Node 18, and that is what consumers are held to.
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           registry-url: https://registry.npmjs.org
 
@@ -55,29 +65,39 @@ jobs:
           fi
 
       # Publish runs the build, the tests and the typecheck through `prepack`
-      # before it touches the registry, so a credential problem surfaces as
-      # `exit 1` several hundred log lines below a clean build — indisputable
-      # to read, and indistinguishable from a test failure without opening the
-      # log. Asking the registry who we are first costs a second and names the
-      # cause in the step title.
-      - name: Check the registry credential
+      # before it reaches the registry, so anything wrong with the credential
+      # surfaces as `exit 1` several hundred lines below a clean build, where
+      # it is indistinguishable from a test failure. Checking the runner can
+      # actually do this costs a second and puts the cause in the step name —
+      # which is how the first 1.1.0 release was diagnosed the slow way.
+      - name: Check the runner can publish
         run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "NPM_TOKEN is not set on this repository." >&2
-            echo "Add it under Settings → Secrets and variables → Actions." >&2
-            exit 1
-          fi
-          if ! who=$(npm whoami 2>&1); then
-            echo "The token is set but the registry rejected it: $who" >&2
-            echo "An expired token, or a granular token without publish " \
-                 "access to pugna-ui, both land here." >&2
-            exit 1
-          fi
-          echo "Publishing as $who."
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Compared in Node rather than by fetching semver: adding a package
+          # download to the step that exists to remove a credential would put
+          # back the supply-chain surface trusted publishing just took away.
+          node -e '
+            const required = [11, 5, 1];
+            const found = process.argv[1].split(".").map(Number);
+            // First differing component decides. Comparing them independently
+            // passes 10.8.2, because 8 is greater than 5.
+            let ok = true;
+            for (let at = 0; at < required.length; at++) {
+              const part = found[at] || 0;
+              if (part !== required[at]) { ok = part > required[at]; break; }
+            }
+            if (!ok) {
+              console.error(`npm ${process.argv[1]} is too old for trusted publishing; 11.5.1 or later is required.`);
+              process.exit(1);
+            }
+            console.log(`npm ${process.argv[1]}, new enough.`);
+          ' "$(npm --version)"
 
+          if [ -z "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
+            echo "No OIDC token available. This job needs 'id-token: write'." >&2
+            exit 1
+          fi
+
+      # No token and no --provenance flag: trusted publishing supplies the
+      # credential, and provenance is attached automatically because of it.
       - name: Publish
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
