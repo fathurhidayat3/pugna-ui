@@ -1,0 +1,199 @@
+<!doctype html>
+<!--
+  A sign-in screen, and yours to edit.
+
+  No `pg-app` anywhere: one card on a centred canvas. A page does not have to
+  adopt the shell to use the design system, and this is the screen that proves
+  it.
+
+  Three things here are worth keeping when you replace the content.
+
+  The password reveal is a real button inside the field, named in the markup
+  rather than only by the behavior — until the script attaches it is still an
+  icon button with an accessible name, not an unlabelled square.
+
+  The error path is wired, because a form that only succeeds teaches nothing:
+  submitting shows the alert, sets `aria-invalid` on both fields and moves
+  focus to the one at fault. Replace the check with your own request; keep the
+  three things it does on failure.
+
+  `novalidate` hands validation to you while keeping the input types, so the
+  browser still offers the right keyboard and autofill without showing its own
+  bubbles over yours.
+-->
+<html lang="en" data-pg-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+
+  <!--
+    Plain HTML, no build step. With a bundler, delete this and put
+    `import "pugna-ui/css";` in your entry file instead.
+  -->
+  <link rel="stylesheet" href="node_modules/pugna-ui/dist/pugna.css">
+
+  <style>
+    /* Yours. Pugna owns `pg-`; everything below is `app-` and is not. */
+    .app-centred {
+      background: var(--pg-surface-canvas);
+      color: var(--pg-text-default);
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: var(--pg-space-5);
+    }
+
+    .app-authbox {
+      max-width: 24rem;
+      width: 100%;
+    }
+
+    .app-brand {
+      align-items: center;
+      color: inherit;
+      display: flex;
+      font-size: var(--pg-text-lg);
+      font-weight: 700;
+      gap: var(--pg-space-2);
+      justify-content: center;
+      margin-block-end: var(--pg-space-5);
+      text-decoration: none;
+    }
+
+    .app-brand__mark {
+      background: var(--pg-primary-solid-bg);
+      block-size: 1.75rem;
+      border-radius: var(--pg-radius-md);
+      inline-size: 1.75rem;
+    }
+
+    .app-title {
+      font-size: var(--pg-text-xl);
+      margin: 0 0 var(--pg-space-1);
+    }
+
+    .app-hint {
+      color: var(--pg-text-muted);
+      font-size: var(--pg-text-sm);
+      margin: 0;
+    }
+
+    .app-form { margin-block-start: var(--pg-space-5); }
+    .app-form > .pg-field + .pg-field { margin-block-start: var(--pg-space-4); }
+
+    .app-row {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--pg-space-3);
+      justify-content: space-between;
+      margin-block: var(--pg-space-5);
+    }
+
+    .app-submit { inline-size: 100%; }
+
+    .app-foot {
+      color: var(--pg-text-muted);
+      font-size: var(--pg-text-sm);
+      margin-block-start: var(--pg-space-5);
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body class="app-centred">
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+
+  <main class="app-authbox" id="content" tabindex="-1">
+    <a class="app-brand" href="/">
+      <span class="app-brand__mark" aria-hidden="true"></span>
+      <span>Aksara</span>
+    </a>
+
+    <div class="pg-card pg-card--raised">
+      <div class="pg-card__body">
+        <h1 class="app-title">Sign in</h1>
+        <p class="app-hint">Use the account your workspace administrator created.</p>
+
+        <!-- role="alert" so it is announced when it stops being hidden. -->
+        <div class="pg-alert pg-alert--danger" role="alert" id="signin-error" hidden>
+          <svg class="pg-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.5v.5"/></svg>
+          <div class="pg-alert__content">
+            <p class="pg-alert__message">That email and password do not match an account.</p>
+          </div>
+        </div>
+
+        <form class="app-form" id="signin" novalidate>
+          <div class="pg-field">
+            <label class="pg-field__label" for="email">Email</label>
+            <div class="pg-field__control">
+              <input class="pg-input" id="email" name="email" type="email" required
+                     autocomplete="username" placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div class="pg-field">
+            <label class="pg-field__label" for="password">Password</label>
+            <div class="pg-field__control">
+              <input class="pg-input" id="password" name="password" type="password" required
+                     autocomplete="current-password">
+              <span class="pg-field__affix" data-pg-affix="end">
+                <!-- Named in the markup, not only by the behavior: until the
+                     script attaches, this is an icon button with a name. -->
+                <button type="button" class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
+                        aria-controls="password" aria-label="Show password" data-pg-password-toggle>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </span>
+            </div>
+          </div>
+
+          <div class="app-row">
+            <div class="pg-choice">
+              <input class="pg-checkbox" type="checkbox" id="remember" checked>
+              <label for="remember">Keep me signed in</label>
+            </div>
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <button class="pg-btn pg-btn--lg app-submit" type="submit">Sign in</button>
+        </form>
+      </div>
+    </div>
+
+    <p class="app-foot">
+      Trouble signing in? <a href="#">Contact your administrator</a>
+    </p>
+  </main>
+
+  <!--
+    With a bundler, this becomes `import { autoInit } from "pugna-ui";
+    autoInit();` in your entry file.
+  -->
+  <script type="module">
+    import { autoInit } from "./node_modules/pugna-ui/dist/pugna.js";
+    autoInit();
+
+    // Replace this with your own request. What is worth keeping is what it
+    // does on failure: show the alert, mark both fields invalid, and move
+    // focus to the one at fault.
+    const form = document.getElementById("signin");
+    const error = document.getElementById("signin-error");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const valid = email.value.trim() !== "" && password.value !== "";
+
+      error.hidden = valid;
+      for (const field of [email, password]) {
+        field.setAttribute("aria-invalid", String(!valid));
+      }
+
+      if (!valid) (email.value.trim() === "" ? email : password).focus();
+    });
+  </script>
+</body>
+</html>

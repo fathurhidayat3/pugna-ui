@@ -297,7 +297,10 @@
       ["Designing for density", "Sari Wibowo", "success", "Published", "2 hours ago"],
       ["What the cascade layer actually buys you", "Damar Prakoso", "warning", "In review", "yesterday"],
       ["A field guide to focus rings", "Sari Wibowo", "success", "Published", "3 days ago"],
-      ["Dark mode without a second stylesheet", "Nadia Utami", "neutral", "Draft", "last week"],
+      // No intent: a bare `pg-badge` is already the neutral one, and
+      // `pg-badge--neutral` does not exist. This row rendered unstyled for as
+      // long as the class was built here, where `pugna check` cannot see it.
+      ["Dark mode without a second stylesheet", "Nadia Utami", "", "Draft", "last week"],
       ["Tables that survive a phone", "Damar Prakoso", "success", "Published", "last week"],
     ];
 
@@ -312,7 +315,7 @@
             ${author}
           </span>
         </td>
-        <td><span class="pg-badge pg-badge--${intent}">${status}</span></td>
+        <td><span class="pg-badge${intent ? ` pg-badge--${intent}` : ""}">${status}</span></td>
         <td>${updated}</td>
         <td>
           <button class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
