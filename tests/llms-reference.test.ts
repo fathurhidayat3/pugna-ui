@@ -82,6 +82,66 @@ describe("llms.txt", () => {
 });
 
 /**
+ * Every path the reference hands an agent has to resolve where the agent is.
+ *
+ * The reference is read from inside `node_modules/pugna-ui`, so a path is only
+ * usable if `files` publishes what it names. The Patterns section listed
+ * `preview/shop.html` for a release: the directory is not published, so the
+ * path resolved to nothing in every project that installed the package, and the
+ * agent's next move was to guess the markup — the one outcome this file exists
+ * to prevent.
+ *
+ * Asserted against `files` rather than against a list of known-bad paths, so a
+ * future section naming `docs/` or `tests/` fails the same way.
+ */
+describe("llms-full.txt paths", () => {
+  const full = readFileSync(resolve(ROOT, "llms-full.txt"), "utf8");
+  const published: string[] = JSON.parse(
+    readFileSync(resolve(ROOT, "package.json"), "utf8")
+  ).files;
+
+  it("names no repository directory the package does not publish", () => {
+    // Bare `word/file.ext` references, ignoring anything inside a URL.
+    const withoutUrls = full.replace(/https?:\/\/\S+/g, "");
+    const referenced = new Set<string>();
+    for (const match of withoutUrls.matchAll(/(?<![\w/.-])([a-z][a-z0-9-]*)\/\S+\.\w+/g)) {
+      referenced.add(match[1]);
+    }
+
+    const unpublished = [...referenced].filter(
+      (directory) =>
+        existsSync(resolve(ROOT, directory)) &&
+        !published.some((entry) => entry === directory || entry.startsWith(`${directory}/`))
+    );
+
+    expect(
+      unpublished,
+      "These directories exist here and not in the tarball, so the path is " +
+        "dead for every consumer. Link the documentation site instead."
+    ).toEqual([]);
+  });
+
+  it("links its patterns rather than pointing into the package", () => {
+    const patterns = full.slice(full.indexOf("## Patterns"));
+    const listed = [...patterns.matchAll(/^- (\S+)$/gm)].map((match) => match[1]);
+
+    expect(listed.length).toBeGreaterThan(0);
+    for (const entry of listed) {
+      expect(entry, "a pattern an installed package cannot open").toMatch(/^https:\/\//);
+    }
+  });
+
+  it("says the patterns carry classes the stylesheet does not ship", () => {
+    // Copying one wholesale is the failure this section invites if unqualified:
+    // `pat-` comes from the docs stylesheet, so the page renders half-styled
+    // with nothing in the console.
+    const patterns = full.slice(full.indexOf("## Patterns"));
+    expect(patterns).toContain("pat-");
+    expect(css).not.toContain(".pat-");
+  });
+});
+
+/**
  * The skill teaches the same class names to the same kind of reader, so it
  * carries the same risk and gets the same guard.
  *

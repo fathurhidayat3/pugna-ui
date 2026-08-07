@@ -9,6 +9,25 @@ before it can have broken anyone.
 
 [semantic versioning]: https://semver.org
 
+## 1.0.1
+
+### Fixed
+
+The Patterns section of `llms-full.txt` listed `preview/app.html` and its three
+siblings. `preview/` is not in `files`, so those paths resolved to nothing in
+every project that installed the package — an agent following the reference
+found no file and fell back to recalling the markup, which is the single
+outcome the reference exists to prevent.
+
+They are now links to the documentation site, qualified with what a pattern
+actually is: `pat-` classes come from the documentation's own stylesheet and
+ship nowhere, so a pattern copied wholesale renders half-styled with an empty
+console. Read them for arrangement; take the `pg-` markup only.
+
+Guarded by a test that compares every repository path named in the reference
+against `files`, so a section naming `docs/` or `tests/` fails the same way
+rather than shipping the same bug under a different directory.
+
 ## 1.0.0
 
 First published release.

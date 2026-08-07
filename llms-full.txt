@@ -1184,10 +1184,17 @@ and let the theme decide the value.
 
 ## Patterns
 
-Whole screens composed from the components above — copy and rename them
-rather than importing them. They are not part of the shipped API.
+Whole screens, for reading rather than copying. They live on the
+documentation site, not in the package — `preview/` is not published, so
+these paths do not resolve inside `node_modules`.
 
-- preview/app.html
-- preview/content-list.html
-- preview/shop.html
-- preview/sign-in.html
+Read them for arrangement only. Each one carries `pat-` classes that come
+from the documentation's own stylesheet and ship nowhere: markup lifted
+wholesale renders half-styled, which is the same silent failure a wrong
+`pg-` class produces. Take the `pg-` markup and write your own layout
+around it.
+
+- https://fathurhidayat3.github.io/pugna-ui/preview/app.html
+- https://fathurhidayat3.github.io/pugna-ui/preview/content-list.html
+- https://fathurhidayat3.github.io/pugna-ui/preview/shop.html
+- https://fathurhidayat3.github.io/pugna-ui/preview/sign-in.html

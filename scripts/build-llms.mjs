@@ -27,6 +27,19 @@ import { writeWithRetry } from "./write-with-retry.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DOCS = resolve(ROOT, "preview");
 
+/**
+ * Where the patterns are readable from.
+ *
+ * Read from `homepage` rather than written here, because a reference that named
+ * the host itself would keep pointing at the old one after a move, and the
+ * whole reason this section changed is that it used to name somewhere the
+ * reader could not reach.
+ */
+const SITE = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8")).homepage.replace(
+  /\/?$/,
+  "/"
+);
+
 const ENTITIES = {
   "&lt;": "<",
   "&gt;": ">",
@@ -243,15 +256,22 @@ function build() {
 
   lines.push("## Patterns", "");
   lines.push(
-    "Whole screens composed from the components above — copy and rename them",
-    "rather than importing them. They are not part of the shipped API.",
+    "Whole screens, for reading rather than copying. They live on the",
+    "documentation site, not in the package — `preview/` is not published, so",
+    "these paths do not resolve inside `node_modules`.",
+    "",
+    "Read them for arrangement only. Each one carries `pat-` classes that come",
+    "from the documentation's own stylesheet and ship nowhere: markup lifted",
+    "wholesale renders half-styled, which is the same silent failure a wrong",
+    "`pg-` class produces. Take the `pg-` markup and write your own layout",
+    "around it.",
     ""
   );
   for (const name of readdirSync(DOCS)
     .filter((file) => file.endsWith(".html"))
     .filter((file) => !isDocumentation(file))
     .sort()) {
-    lines.push(`- preview/${name}`);
+    lines.push(`- ${SITE}preview/${name}`);
   }
   lines.push("");
 
