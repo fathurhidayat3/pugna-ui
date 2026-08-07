@@ -44,11 +44,17 @@ jobs:
       # Node 24, not 20: trusted publishing needs npm 11.5.1, which ships with
       # Node 22.14 and later. This is the runner only — `engines` still says
       # Node 18, and that is what consumers are held to.
+      #
+      # No `registry-url`, deliberately. It writes an .npmrc holding
+      # `//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}`, and with the
+      # token gone that interpolates to an empty string — npm then sees a
+      # configured but blank credential, reports ENEEDAUTH, and never reaches
+      # the OIDC path. registry.npmjs.org is the default registry anyway, so
+      # the line bought nothing and cost the release.
       - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
-          registry-url: https://registry.npmjs.org
 
       - run: npm ci
 
@@ -96,6 +102,18 @@ jobs:
             echo "No OIDC token available. This job needs 'id-token: write'." >&2
             exit 1
           fi
+
+          # An .npmrc with an empty _authToken is worse than none: npm treats
+          # the registry as configured, fails with ENEEDAUTH, and never tries
+          # OIDC. That is what `registry-url` on setup-node leaves behind once
+          # the token is removed, and it cost a release to find.
+          for rc in "$HOME/.npmrc" ".npmrc"; do
+            if [ -f "$rc" ] && grep -qE '_authToken *= *$' "$rc"; then
+              echo "$rc sets an empty _authToken, which blocks OIDC." >&2
+              echo "Drop 'registry-url' from setup-node." >&2
+              exit 1
+            fi
+          done
 
       # No token and no --provenance flag: trusted publishing supplies the
       # credential, and provenance is attached automatically because of it.
