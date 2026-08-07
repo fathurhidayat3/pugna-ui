@@ -26,7 +26,7 @@ take a positioning library.
 
 ```bash
 npm run build        # tokens -> CSS -> JS + types. Fails on a contrast regression.
-npm test             # vitest, ~170 tests
+npm test             # vitest, ~195 tests
 npm run typecheck    # tsc --noEmit
 npm run dev          # Vite dev server; docs at /preview/index.html
 npm run build:site   # Assembles _site/ — what any static host publishes
@@ -418,15 +418,21 @@ Not built yet: combobox — the last one, and deliberately last, since it is the
 component most often shipped broken.
 
 Automated guards, and what they do **not** cover. The token build verifies 290
-contrast pairings. Eight CSS contract tests compile the stylesheet and assert on
+contrast pairings. Nine CSS contract tests compile the stylesheet and assert on
 it: `density` (tokens stay unscaled and components apply the scalar themselves),
 `discrete-transitions`, `popover-ua-defaults`, `docs-snippets`, `cascade-order`
 (a composed component's overrides actually win), `scrollbar-gutter`,
 `no-bundled-assets` (the package names a typeface and ships none — ADR 0004),
-and `inverse-surface` (a surface that inverts hands its text tier over).
+`inverse-surface` (a surface that inverts hands its text tier over), and
+`os-dark-scheme` (a treatment that exists because the surface is dark also runs
+when dark came from the OS rather than from an attribute).
 
 None of them catch a missing label, a broken focus order, or a layout defect.
 That is what the outstanding Playwright/axe pass is for; until it exists, those
 are found by measuring in a browser or not at all.
 
-Nothing is published to npm.
+Published to npm as `pugna-ui`. A version tag is the whole release:
+`.github/workflows/release.yml` builds, tests and publishes from it through
+trusted publishing, so no token exists anywhere and provenance is attached
+automatically. `npm publish` runs `prepack`, which is what makes the build, the
+tests and the typecheck a gate the release cannot skip.
