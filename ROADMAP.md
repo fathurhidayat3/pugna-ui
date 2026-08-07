@@ -44,7 +44,8 @@ table, tabs, toast, tooltip.
 
 **Starter pages**
 Copyable templates ship in the package and `pugna page` writes them into a
-project: `dashboard`, `content-list`, `sign-in`, `shop`, `property-landing`.
+project: `dashboard`, `content-list`, `sign-in`, `shop`, `property-landing`,
+`record-detail`.
 Unlike the documentation's patterns they carry no `pat-` class, so a page copied
 out of one renders as it looks here. A test runs `check` over the directory and
 fails on a borrowed class, and their rows are written out rather than generated —
@@ -140,11 +141,12 @@ that benefits most from the three items above already being in place.
 
 ### 6. Starter pages and patterns
 
-**Record detail.** The last screen archetype missing, and the canonical partner
-to `content-list`: a list leads somewhere. It is also the only honest home for
-the five components no page exercises — `progress`, `skeleton`, `spinner`,
-`tooltip` and `kbd` — because a detail view is where something is actually
-fetched. Everything else in the set renders complete.
+**Record detail is done**, and with it every screen archetype has a template.
+It is the canonical partner to `content-list` — a list leads somewhere — and
+the only honest home for the five components no other page exercised:
+`progress`, `skeleton`, `spinner`, `tooltip` and `kbd`, because a detail view
+is where something is actually fetched. It is the second page written as a
+template with the pattern generated from it.
 
 **Settings was considered and skipped.** It would have covered `tabs`,
 `accordion`, `switch`, `radio`, `range`, `file input` and `divider`, but the
@@ -152,9 +154,9 @@ property landing took all but `file input` while being a screen someone would
 actually ship. Coverage is a reason to choose between candidates, not a reason
 to build a page nobody asked for.
 
-**Collapse patterns into templates.** `preview/property-landing.html` is
-generated from `templates/property-landing.html` by a short transform — paths,
-title, and the docs shell. The older four are still two hand-maintained copies
+**Collapse patterns into templates.** `preview/property-landing.html` and
+`preview/record-detail.html` are generated from their templates by a short
+transform — paths, title, and the docs shell. The other four are still two copies
 of one idea, and `_pattern.css` exists only to serve them. Finishing this means
 the thing a reader sees and the thing they copy are the same file, and the
 `pat-` trap stops being something the reference has to warn about. Worth doing

@@ -88,6 +88,7 @@ export const nav = [
     items: [
       { label: "Admin dashboard", href: "app.html" },
       { label: "Content list", href: "content-list.html" },
+      { label: "Record detail", href: "record-detail.html" },
       { label: "Sign in", href: "sign-in.html" },
       { label: "Shop homepage", href: "shop.html" },
       { label: "Property landing", href: "property-landing.html" },
