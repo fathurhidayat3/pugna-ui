@@ -48,7 +48,7 @@
 
     .app-wrap {
       margin-inline: auto;
-      max-width: 68rem;
+      max-width: 64rem;
       padding-inline: var(--pg-space-4);
       width: 100%;
     }
@@ -89,21 +89,65 @@
     .app-hero {
       background: var(--pg-surface-subtle);
       border-block-end: 1px solid var(--pg-border-subtle);
-      padding-block: var(--pg-space-12) var(--pg-space-10);
+      padding-block: var(--pg-space-12);
+    }
+
+    /* The copy reads on the left, the form works on the right. A form that
+       spans the page turns a budget slider into a metre of track and a select
+       into a text field the width of a paragraph. */
+    .app-hero__inner {
+      align-items: center;
+      display: grid;
+      gap: var(--pg-space-10);
+      grid-template-columns: 1fr minmax(20rem, 23rem);
     }
 
     .app-hero__title {
-      font-size: var(--pg-text-4xl);
-      line-height: 1.1;
+      font-size: var(--pg-text-3xl);
+      line-height: 1.15;
       margin: 0 0 var(--pg-space-3);
-      max-width: 20ch;
+      max-width: 18ch;
     }
 
     .app-hero__lede {
       color: var(--pg-text-muted);
-      font-size: var(--pg-text-lg);
+      font-size: var(--pg-text-md);
       margin: 0 0 var(--pg-space-8);
-      max-width: 48ch;
+      max-width: 42ch;
+    }
+
+    /* The left pane was 129px of copy in a 448px row. These are the numbers
+       that used to sit in a strip of their own further down the page — they
+       do more work here, beside the form they are meant to give confidence in,
+       and the band they left behind now carries one idea instead of two. */
+    .app-hero__proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--pg-space-8);
+      margin: 0 0 var(--pg-space-6);
+    }
+
+    .app-hero__proof div { margin: 0; }
+
+    .app-hero__proof dt {
+      font-size: var(--pg-text-2xl);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .app-hero__proof dd {
+      color: var(--pg-text-muted);
+      font-size: var(--pg-text-sm);
+      margin: 0;
+    }
+
+    .app-hero__popular {
+      color: var(--pg-text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      font-size: var(--pg-text-sm);
+      gap: var(--pg-space-2) var(--pg-space-3);
+      margin: 0;
     }
 
     /* Search panel */
@@ -114,23 +158,50 @@
       padding: var(--pg-space-5);
     }
 
-    .app-search__row {
+    /* One rhythm, set once. Measured before this: the gaps between groups ran
+       20 / 40 / 16 / 16 / 20, because the tab panel's padding, the field grid's
+       gap and the button's margin were each deciding separately — and the 40
+       was simply two of them stacking. The card owns the spacing now; the
+       parts contribute none. */
+    .app-search { display: grid; gap: var(--pg-space-5); }
+    .app-search .pg-tabs__panel { padding-block: var(--pg-space-5) 0; }
+
+    .app-search__fields {
       display: grid;
-      gap: var(--pg-space-4);
-      grid-template-columns: 1.4fr 1fr;
-      margin-block-start: var(--pg-space-5);
-    }
-
-    .app-search__foot {
-      align-items: end;
-      display: flex;
-      flex-wrap: wrap;
       gap: var(--pg-space-5);
-      margin-block-start: var(--pg-space-5);
+      margin-block-start: 0;
     }
 
-    .app-search__foot > :first-child { flex: 1 1 20rem; }
-    .app-search__submit { margin-inline-start: auto; }
+    .app-search__submit {
+      inline-size: 100%;
+      margin-block-start: 0;
+    }
+
+    /* And one rhythm inside a group: every label sits 8px above its control,
+       where the three of them used to sit at 16, 8 and 4. `pg-field` already
+       spaces its own label and control by 8, so the budget head adds nothing —
+       adding 8 of its own is exactly what made that one 16. Only the fieldset
+       needs telling. */
+    .app-search .pg-fieldset__legend { margin-block-end: var(--pg-space-2); }
+
+    /* The value sits in the label row rather than beside the slider. Beside
+       it, the readout was a flex sibling: every change of digit count resized
+       it, which resized the slider, which moved the thumb under the pointer —
+       the flicker while dragging. In the label row it can grow freely and the
+       track never moves. */
+    .app-budget__head {
+      align-items: baseline;
+      display: flex;
+      gap: var(--pg-space-3);
+      justify-content: space-between;
+    }
+
+
+    .app-budget__value {
+      font-size: var(--pg-text-md);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
 
     /* Sections */
     .app-section { padding-block: var(--pg-space-12); }
@@ -144,11 +215,20 @@
       margin-block-end: var(--pg-space-6);
     }
 
+    /* A heading owns the space under it. Without this the title sat flush
+       against the card below it in both columns of the split. */
     .app-section__title {
       font-size: var(--pg-text-2xl);
-      margin: 0;
+      margin: 0 0 var(--pg-space-6);
+    }
+
+    .app-section__head .app-section__title {
+      margin-block-end: 0;
       margin-inline-end: auto;
     }
+
+    /* A rule separates two things; it needs room on both sides to do it. */
+    .app-section .pg-divider { margin-block: var(--pg-space-10); }
 
     /* Listings */
     .app-listings {
@@ -183,6 +263,12 @@
       margin: var(--pg-space-1) 0 var(--pg-space-3);
     }
 
+    .app-listing__period {
+      color: var(--pg-text-muted);
+      font-size: var(--pg-text-sm);
+      font-weight: 400;
+    }
+
     .app-listing__facts {
       color: var(--pg-text-muted);
       display: flex;
@@ -192,38 +278,17 @@
       margin: 0;
     }
 
-    /* Numbers */
-    .app-numbers {
-      display: grid;
-      gap: var(--pg-space-6);
-      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-      text-align: center;
-    }
-
-    .app-number__value {
-      font-size: var(--pg-text-3xl);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      margin: 0;
-    }
-
-    .app-number__label {
-      color: var(--pg-text-muted);
-      font-size: var(--pg-text-sm);
-      margin: var(--pg-space-1) 0 0;
-    }
-
     /* Steps */
     .app-steps {
       display: grid;
-      gap: var(--pg-space-6);
+      gap: var(--pg-space-8) var(--pg-space-6);
       grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    .app-step { display: flex; gap: var(--pg-space-3); }
+    .app-step { display: flex; gap: var(--pg-space-4); }
 
     .app-step__number {
       align-items: center;
@@ -244,7 +309,7 @@
     /* Agent + FAQ */
     .app-split {
       display: grid;
-      gap: var(--pg-space-8);
+      gap: var(--pg-space-10);
       grid-template-columns: 1fr 1.3fr;
     }
 
@@ -262,10 +327,13 @@
     /* Footer */
     .app-foot { padding-block: var(--pg-space-8); }
 
+    /* Explicit tracks. `repeat(auto-fit, minmax(8rem, 1fr))` after a sized
+       track resolved to a single column, which stacked all four blocks down
+       the left edge and left the right half of the footer empty. */
     .app-foot__cols {
       display: grid;
       gap: var(--pg-space-6);
-      grid-template-columns: 1.4fr repeat(auto-fit, minmax(8rem, 1fr));
+      grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
     }
 
     .app-foot__title { font-size: var(--pg-text-sm); margin: 0 0 var(--pg-space-3); }
@@ -281,11 +349,24 @@
       margin: var(--pg-space-6) 0 0;
     }
 
+    @media (max-width: 64rem) {
+      .app-hero__inner { grid-template-columns: 1fr; gap: var(--pg-space-8); }
+      .app-hero__title { max-width: 24ch; }
+    }
+
     @media (max-width: 52rem) {
-      .app-search__row,
       .app-split { grid-template-columns: 1fr; }
-      .app-search__submit { margin-inline-start: 0; width: 100%; }
-      .app-search__foot > * { flex: 1 1 100%; }
+
+      /* Stacked, the three proof numbers ran to 146px and pushed the form off
+         the first screen — which is the one thing on this page that must be
+         reachable. Smaller and side by side instead. */
+      .app-hero__proof { gap: var(--pg-space-5); margin-block-end: var(--pg-space-5); }
+      .app-hero__proof div { flex: 1 1 6rem; }
+      .app-hero__proof dt { font-size: var(--pg-text-lg); }
+      .app-hero__lede { margin-block-end: var(--pg-space-6); }
+      /* Four link columns become 59px each on a phone. Two is the most that
+         reads. */
+      .app-foot__cols { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 40rem) {
@@ -313,12 +394,39 @@
 
   <main id="content" tabindex="-1">
     <section class="app-hero">
-      <div class="app-wrap">
-        <h1 class="app-hero__title">Find a place that fits how you actually live</h1>
-        <p class="app-hero__lede">
-          Every listing verified by an agent who has stood in the room. No stock
-          photography, no phantom listings.
-        </p>
+      <div class="app-wrap app-hero__inner">
+        <div>
+          <h1 class="app-hero__title">Find a place that fits how you actually live</h1>
+          <p class="app-hero__lede">
+            Every listing verified by an agent who has stood in the room. No stock
+            photography, no phantom listings.
+          </p>
+
+          <!-- A description list: each number is a term and its label the
+               definition, which is what they are. -->
+          <dl class="app-hero__proof">
+            <div>
+              <dt>1.204</dt>
+              <dd>Listings today</dd>
+            </div>
+            <div>
+              <dt>86</dt>
+              <dd>Agents on the ground</dd>
+            </div>
+            <div>
+              <dt>11</dt>
+              <dd>Cities covered</dd>
+            </div>
+          </dl>
+
+          <p class="app-hero__popular">
+            <span>Popular right now:</span>
+            <a href="#listings">Dago</a>
+            <a href="#listings">Sarijadi</a>
+            <a href="#listings">Cimanuk</a>
+            <a href="#listings">Under Rp 1 M</a>
+          </p>
+        </div>
 
         <!--
           The search panel. Each mode asks for a different number, which is why
@@ -335,32 +443,46 @@
                       aria-controls="panel-new">New builds</button>
             </div>
 
+            <!--
+              No `tabindex="0"` on these panels. The authoring practices give a
+              panel a tab stop only when it holds nothing focusable; each of
+              these holds a control, so the attribute would buy a dead stop on
+              the way to it.
+            -->
             <div class="pg-tabs__panel" role="tabpanel" id="panel-buy"
-                 aria-labelledby="tab-buy" tabindex="0">
+                 aria-labelledby="tab-buy">
               <div class="pg-field">
-                <label class="pg-field__label" for="budget">Maximum budget</label>
+                <div class="app-budget__head">
+                  <label class="pg-field__label" for="budget">Maximum budget</label>
+                  <!-- `output` is a live region by default, so the value is
+                       announced as it changes as well as shown. -->
+                  <output class="app-budget__value" id="budget-value" for="budget">Rp 1,5 M</output>
+                </div>
                 <div class="pg-field__control">
                   <input class="pg-range" id="budget" type="range"
-                         min="200" max="5000" step="50" value="1500">
+                         min="200" max="5000" step="50" value="1500"
+                         data-price-format="total">
                 </div>
-                <p class="pg-field__help">Up to Rp 1,5 M</p>
               </div>
             </div>
 
             <div class="pg-tabs__panel" role="tabpanel" id="panel-rent"
-                 aria-labelledby="tab-rent" tabindex="0" hidden>
+                 aria-labelledby="tab-rent" hidden>
               <div class="pg-field">
-                <label class="pg-field__label" for="rent">Maximum monthly rent</label>
+                <div class="app-budget__head">
+                  <label class="pg-field__label" for="rent">Maximum monthly rent</label>
+                  <output class="app-budget__value" id="rent-value" for="rent">Rp 18 jt</output>
+                </div>
                 <div class="pg-field__control">
                   <input class="pg-range" id="rent" type="range"
-                         min="2" max="60" step="1" value="18">
+                         min="2" max="60" step="1" value="18"
+                         data-price-format="monthly">
                 </div>
-                <p class="pg-field__help">Up to Rp 18 jt a month</p>
               </div>
             </div>
 
             <div class="pg-tabs__panel" role="tabpanel" id="panel-new"
-                 aria-labelledby="tab-new" tabindex="0" hidden>
+                 aria-labelledby="tab-new" hidden>
               <div class="pg-field">
                 <label class="pg-field__label" for="completion">Ready by</label>
                 <div class="pg-field__control">
@@ -374,11 +496,12 @@
             </div>
           </div>
 
-          <div class="app-search__row">
+          <!-- Everything else the search needs, stacked to the card. -->
+          <div class="app-search__fields">
             <div class="pg-field">
-              <label class="pg-field__label" for="where">Where</label>
+              <label class="pg-field__label" for="city">City</label>
               <div class="pg-field__control">
-                <select class="pg-select" id="where">
+                <select class="pg-select" id="city">
                   <option>Anywhere</option>
                   <option selected>Bandung</option>
                   <option>Yogyakarta</option>
@@ -405,17 +528,16 @@
                 </div>
               </div>
             </fieldset>
-          </div>
 
-          <div class="app-search__foot">
             <div class="pg-choice">
               <!-- A switch, because it applies on its own rather than on
                    submit — unlike the choices above it. -->
               <input class="pg-switch" type="checkbox" id="furnished">
               <label for="furnished">Furnished only</label>
             </div>
-            <button class="pg-btn pg-btn--lg app-search__submit" type="submit">Search</button>
           </div>
+
+          <button class="pg-btn pg-btn--lg app-search__submit" type="submit">Search</button>
         </form>
       </div>
     </section>
@@ -450,6 +572,9 @@
               <div class="pg-tooltip" id="tip-freehold" role="tooltip">
                 Owned outright, with no ground rent and no lease to renew.
               </div>
+              <!-- Every listing offers the same action. The explainer sits
+                   beside it rather than replacing it. -->
+              <button class="pg-btn pg-btn--sm">Book a viewing</button>
             </div>
           </article>
 
@@ -473,7 +598,7 @@
           <article class="pg-card">
             <div class="app-listing__media" aria-hidden="true"></div>
             <div class="pg-card__body">
-              <p class="app-listing__price">Rp 12 jt<span class="app-listing__address"> / month</span></p>
+              <p class="app-listing__price">Rp 12 jt<span class="app-listing__period"> / month</span></p>
               <p class="app-listing__address">Jl. Dago Asri 7, Bandung</p>
               <p class="app-listing__facts">
                 <span>2 bed</span><span>2 bath</span><span>96 m&sup2;</span>
@@ -490,28 +615,8 @@
 
     <section class="app-section app-section--tint">
       <div class="app-wrap">
-        <div class="app-numbers">
-          <div>
-            <p class="app-number__value">1.204</p>
-            <p class="app-number__label">Listings today</p>
-          </div>
-          <div>
-            <p class="app-number__value">86</p>
-            <p class="app-number__label">Agents on the ground</p>
-          </div>
-          <div>
-            <p class="app-number__value">11</p>
-            <p class="app-number__label">Cities covered</p>
-          </div>
-          <div>
-            <p class="app-number__value">14</p>
-            <p class="app-number__label">Years trading</p>
-          </div>
-        </div>
-
-        <hr class="pg-divider">
-
-        <ol class="app-steps" id="how">
+        <h2 class="app-section__title" id="how">How buying works</h2>
+        <ol class="app-steps">
           <li class="app-step">
             <span class="app-step__number" aria-hidden="true">1</span>
             <div>
@@ -672,6 +777,26 @@
   <script type="module">
     import { autoInit } from "./node_modules/pugna-ui/dist/pugna.js";
     autoInit();
+
+    // A slider with no readout asks someone to guess what they just chose.
+    // `output` is a live region by default, so writing to it both shows the
+    // number and announces it, without an aria-live of our own.
+    const money = (juta) =>
+      juta >= 1000
+        ? `Rp ${(juta / 1000).toFixed(2).replace(/\.?0+$/, "").replace(".", ",")} M`
+        : `Rp ${juta} jt`;
+
+    for (const range of document.querySelectorAll('.pg-range[data-price-format]')) {
+      const readout = document.getElementById(`${range.id}-value`);
+      const monthly = range.dataset.priceFormat === "monthly";
+
+      const render = () => {
+        readout.textContent = money(Number(range.value)) + (monthly ? " / mo" : "");
+      };
+
+      range.addEventListener("input", render);
+      render();
+    }
   </script>
 </body>
 </html>
