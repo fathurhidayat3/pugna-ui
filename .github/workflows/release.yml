@@ -54,6 +54,29 @@ jobs:
             exit 1
           fi
 
+      # Publish runs the build, the tests and the typecheck through `prepack`
+      # before it touches the registry, so a credential problem surfaces as
+      # `exit 1` several hundred log lines below a clean build — indisputable
+      # to read, and indistinguishable from a test failure without opening the
+      # log. Asking the registry who we are first costs a second and names the
+      # cause in the step title.
+      - name: Check the registry credential
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "NPM_TOKEN is not set on this repository." >&2
+            echo "Add it under Settings → Secrets and variables → Actions." >&2
+            exit 1
+          fi
+          if ! who=$(npm whoami 2>&1); then
+            echo "The token is set but the registry rejected it: $who" >&2
+            echo "An expired token, or a granular token without publish " \
+                 "access to pugna-ui, both land here." >&2
+            exit 1
+          fi
+          echo "Publishing as $who."
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
       - name: Publish
         run: npm publish --provenance --access public
         env:
