@@ -121,10 +121,10 @@ node_modules/pugna-ui/llms-full.txt</code></div>
             block is rewritten in place rather than appended a second time.
           </p>
 
-          <div class="docs-code" data-docs-lang="bash"><code>npx pugna init                    # AGENTS.md, the file most tools read
-npx pugna init --agent claude     # CLAUDE.md
-npx pugna init --agent cursor     # .cursorrules
-npx pugna init --no-skill         # instructions only</code></div>
+          <div class="docs-code" data-docs-lang="bash"><code>npx pugna-ui init                    # AGENTS.md, the file most tools read
+npx pugna-ui init --agent claude     # CLAUDE.md
+npx pugna-ui init --agent cursor     # .cursorrules
+npx pugna-ui init --no-skill         # instructions only</code></div>
 
           <p>
             The instructions it writes point at <code>node_modules/pugna-ui/</code> rather than
@@ -152,9 +152,9 @@ npx pugna init --no-skill         # instructions only</code></div>
             route.
           </p>
 
-          <div class="docs-code" data-docs-lang="bash"><code>npx pugna page --list        # every starting page
-npx pugna page shop          # writes shop.html
-npx pugna page shop --out src/pages/storefront.html</code></div>
+          <div class="docs-code" data-docs-lang="bash"><code>npx pugna-ui page --list        # every starting page
+npx pugna-ui page shop          # writes shop.html
+npx pugna-ui page shop --out src/pages/storefront.html</code></div>
 
           <p>
             A starting page carries no <code>pat-</code> class. Every class in it is either one
@@ -174,8 +174,8 @@ npx pugna page shop --out src/pages/storefront.html</code></div>
             checker never sees inside one.
           </p>
 
-          <div class="docs-code" data-docs-lang="bash"><code>npx pugna check              # the whole project
-npx pugna check src app      # or just these</code></div>
+          <div class="docs-code" data-docs-lang="bash"><code>npx pugna-ui check              # the whole project
+npx pugna-ui check src app      # or just these</code></div>
 
           <div class="docs-code" data-docs-lang="text"><code>3 undefined class(es):
 
@@ -208,10 +208,10 @@ npx pugna check src app      # or just these</code></div>
             when that is cheaper than reading all of it.
           </p>
 
-          <div class="docs-code" data-docs-lang="bash"><code>npx pugna component --list   # every documented component
-npx pugna component fab      # matched loosely: fab, FAB, "floating action"
-npx pugna tokens space       # token names in one group
-npx pugna rules              # the composition rules</code></div>
+          <div class="docs-code" data-docs-lang="bash"><code>npx pugna-ui component --list   # every documented component
+npx pugna-ui component fab      # matched loosely: fab, FAB, "floating action"
+npx pugna-ui tokens space       # token names in one group
+npx pugna-ui rules              # the composition rules</code></div>
         </section>
 
         <section class="docs-section" id="skill">

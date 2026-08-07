@@ -93,7 +93,7 @@ export function nextSteps(pageName) {
     `  1. Read node_modules/pugna-ui/llms.txt before writing any pg- class.`,
     pageName
       ? `  2. Edit the page above. Its pg- classes are Pugna's; its app- classes are yours.`
-      : `  2. npx pugna page ${templates()[0] ?? "<name>"}   — a starting page, if you want one.`,
-    `  3. npx pugna check          — before you call the work done.`,
+      : `  2. npx pugna-ui page ${templates()[0] ?? "<name>"}   — a starting page, if you want one.`,
+    `  3. npx pugna-ui check          — before you call the work done.`,
   ];
 }

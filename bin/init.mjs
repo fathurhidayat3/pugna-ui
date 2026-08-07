@@ -54,8 +54,8 @@ Before writing or changing any \`pg-\` markup:
    which native element each component is built on.
 2. Find the component in \`node_modules/pugna-ui/llms-full.txt\` and quote its
    markup, keeping the element structure and class names exactly as written.
-   \`npx pugna component <name>\` prints one section.
-3. Run \`npx pugna check\` before you are done. It reports every \`pg-\` class in
+   \`npx pugna-ui component <name>\` prints one section.
+3. Run \`npx pugna-ui check\` before you are done. It reports every \`pg-\` class in
    the project that Pugna does not define, which is the only way this class of
    mistake surfaces.
 

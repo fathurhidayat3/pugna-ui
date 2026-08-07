@@ -44,17 +44,22 @@ function parse(argv) {
   return { positional, flags };
 }
 
-const HELP = `pugna ${version}
+// Spelled `pugna-ui` rather than `pugna`, which is also a bin this package
+// installs. `npx pugna` only resolves once pugna-ui is a dependency of the
+// project; outside one, npx goes looking for a registry package called `pugna`
+// and fails with "could not determine executable to run". `npx pugna-ui`
+// resolves in both cases, so it is the only form worth teaching.
+const HELP = `pugna-ui ${version}
 
-  pugna setup [--page NAME]   Install, install the agent instructions, add a page
-  pugna check [paths...]      Report pg- classes this version does not define
-  pugna component <name>      Print a component's markup
-  pugna component --list      List every documented component
-  pugna tokens [group]        Print token names
-  pugna rules                 Print the composition rules
-  pugna init [--agent NAME]   Install agent instructions and the skill
-  pugna page <name> [--out F] Write a starter page built from shipped classes
-  pugna page --list           List every starter page
+  npx pugna-ui setup [--page NAME]   Install, add the agent instructions and a page
+  npx pugna-ui check [paths...]      Report pg- classes this version does not define
+  npx pugna-ui component <name>      Print a component's markup
+  npx pugna-ui component --list      List every documented component
+  npx pugna-ui tokens [group]        Print token names
+  npx pugna-ui rules                 Print the composition rules
+  npx pugna-ui init [--agent NAME]   Install agent instructions and the skill
+  npx pugna-ui page <name> [--out F] Write a starter page built from shipped classes
+  npx pugna-ui page --list           List every starter page
 
 Agents for init: ${Object.keys(TARGETS).join(", ")}.
 Starter pages: ${templates().join(", ") || "none"}.
@@ -117,7 +122,7 @@ const commands = {
       const hint = suggest(use.name, defined);
       console.error(`  ${use.file}:${use.line}  ${use.name}${hint ? `  → did you mean ${hint}?` : ""}`);
     }
-    console.error(`\nThese render unstyled with no error. \`pugna component <name>\` prints the real markup.`);
+    console.error(`\nThese render unstyled with no error. \`npx pugna-ui component <name>\` prints the real markup.`);
     return 1;
   },
 
@@ -134,7 +139,7 @@ const commands = {
     const { match, alternatives } = findSection(positional.join(" "));
     if (!match) {
       console.error(`No component matches "${positional.join(" ")}".`);
-      console.error(`\`pugna component --list\` prints every documented one.`);
+      console.error(`\`npx pugna-ui component --list\` prints every documented one.`);
       return 1;
     }
 
@@ -188,8 +193,8 @@ const commands = {
         ``,
         `Next, in this session:`,
         `  1. Read node_modules/pugna-ui/llms.txt before writing any pg- class.`,
-        `  2. npx pugna page ${templates()[0] ?? "<name>"}   — a starting page, if you want one.`,
-        `  3. npx pugna check          — before you call the work done.`,
+        `  2. npx pugna-ui page ${templates()[0] ?? "<name>"}   — a starting page, if you want one.`,
+        `  3. npx pugna-ui check          — before you call the work done.`,
       ].join("\n")
     );
     return 0;

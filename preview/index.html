@@ -29,20 +29,6 @@
 
         <section class="docs-section" id="install">
           <h2>Install</h2>
-          <p>
-            From an empty project, one command does the whole setup: it installs Pugna, writes
-            the instructions your AI assistant reads, and leaves a starting page behind.
-          </p>
-          <div class="docs-code" data-docs-lang="bash"><code>npx pugna-ui setup --page shop</code></div>
-          <p>
-            The page it writes is yours. Its <code class="pg-code-inline">pg-</code> classes are
-            Pugna's; the <code class="pg-code-inline">app-</code> classes in its own
-            <code class="pg-code-inline">&lt;style&gt;</code> block are not, and are there to be
-            renamed or deleted. <code class="pg-code-inline">npx pugna page --list</code> prints
-            the other starting pages.
-          </p>
-
-          <h3>Or take the pieces</h3>
           <p>The stylesheet is the whole design system. The behaviors are optional and only needed for components that have interaction.</p>
           <div class="docs-code"><code>npm install pugna-ui</code></div>
           <p>Or <code class="pg-code-inline">pnpm add</code>, <code class="pg-code-inline">yarn add</code>, <code class="pg-code-inline">bun add</code> — the package name is the same.</p>
@@ -57,6 +43,13 @@ autoInit();</code></div>
 const modal = Modal.attach(dialogElement);
 // later
 modal.detach();</code></div>
+
+          <p>
+            Starting an empty project with an AI assistant? <a href="ai.html#setup">One command</a>
+            does the install, writes the instructions the assistant reads, and can leave a page
+            behind to edit. It is a convenience, not a requirement — nothing below assumes you
+            used it.
+          </p>
         </section>
 
         <section class="docs-section" id="principles">

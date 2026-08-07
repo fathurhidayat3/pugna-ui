@@ -125,6 +125,65 @@ describe("pugna page", () => {
 });
 
 /**
+ * Every command this project prints or documents has to run where it is read.
+ *
+ * The package installs two bins, `pugna` and `pugna-ui`. `npx pugna` resolves
+ * only once pugna-ui is already a dependency, because npx matches the bin to
+ * the spec name; outside such a project it goes looking for a registry package
+ * called `pugna` and fails with "could not determine executable to run". Every
+ * command was documented in that form, including the ones a reader meets
+ * before installing anything.
+ *
+ * `npx pugna-ui` resolves in both cases, so it is the only form worth
+ * teaching, and the difference is invisible from inside this repository —
+ * which is why it is asserted rather than remembered.
+ */
+describe("documented commands", () => {
+  const sources = [
+    "README.md",
+    "bin/pugna.mjs",
+    "bin/init.mjs",
+    "bin/setup.mjs",
+    "scripts/build-llms.mjs",
+    "preview/ai.html",
+    "preview/index.html",
+    "llms.txt",
+    "llms-full.txt",
+    "skills/building-with-pugna/SKILL.md",
+  ];
+
+  // Quoted deliberately, as the form that does not work — the same treatment
+  // DELIBERATE_COUNTEREXAMPLES gets in llms-reference.test.ts, and excluded by
+  // exact line rather than by loosening the pattern, so a real instruction
+  // written in the broken form still fails.
+  const EXPLAINS_THE_BROKEN_FORM = [
+    "// installs. `npx pugna` only resolves once pugna-ui is a dependency of the",
+  ];
+
+  it("never tells a reader to run `npx pugna`", () => {
+    const offenders: string[] = [];
+
+    for (const file of sources) {
+      const path = resolve(ROOT, file);
+      if (!existsSync(path)) continue;
+
+      const contents = readFileSync(path, "utf8");
+      for (const [at, line] of contents.split("\n").entries()) {
+        if (EXPLAINS_THE_BROKEN_FORM.includes(line.trim())) continue;
+        // `npx pugna` followed by anything that is not the `-ui` suffix.
+        if (/npx pugna(?![-\w])/.test(line)) offenders.push(`${file}:${at + 1}  ${line.trim()}`);
+      }
+    }
+
+    expect(
+      offenders,
+      "`npx pugna` fails in any project that has not installed pugna-ui yet. " +
+        "Write `npx pugna-ui` instead — it resolves in both cases."
+    ).toEqual([]);
+  });
+});
+
+/**
  * The directory has to be in `files`, or every one of these passes here and the
  * command throws ENOENT in the only place it runs.
  */

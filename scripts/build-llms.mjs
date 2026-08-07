@@ -266,7 +266,7 @@ function build() {
     "`pg-` class produces. Take the `pg-` markup and write your own layout",
     "around it.",
     "",
-    "To start from something copyable instead, run `npx pugna page <name>`. It",
+    "To start from something copyable instead, run `npx pugna-ui page <name>`. It",
     "writes a whole page whose every class is either one this stylesheet ships",
     "or one defined in the file itself, so nothing in it can fail this way.",
     ""
