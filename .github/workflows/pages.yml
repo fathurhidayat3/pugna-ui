@@ -29,11 +29,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      # Node 24 here as well as in the release, deliberately. This workflow
+      # runs the same build, tests and typecheck that `prepack` runs during a
+      # publish, so if anything in the suite dislikes Node 24 it fails here —
+      # where the worst case is a docs deploy to re-run — instead of during a
+      # release, where it fails after the version has already been tagged.
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - run: npm ci
@@ -56,7 +61,10 @@ jobs:
       - name: Assemble site
         run: node scripts/build-site.mjs
 
-      - uses: actions/upload-pages-artifact@v3
+      # Upgraded with deploy-pages below, not separately: v5 uploads through
+      # upload-artifact v7 where v3 used v4, and the deploy side has to be
+      # reading the same artifact format it was written in.
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -68,4 +76,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
