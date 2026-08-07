@@ -108,9 +108,17 @@ node_modules/pugna-ui/llms-full.txt</code></div>
         <section class="docs-section" id="setup">
           <h2>Setting an assistant up</h2>
           <p>
-            One command writes the instructions into the file your assistant already reads, and
-            installs the skill beside them. Run it again after upgrading; it rewrites its own
-            block in place rather than appending a second copy.
+            From an empty project, one command covers all of it — install, instructions, skill,
+            and a page to start from. It works before Pugna is a dependency, because the first
+            run is by definition in a project that does not have it yet.
+          </p>
+
+          <div class="docs-code" data-docs-lang="bash"><code>npx pugna-ui setup --page shop</code></div>
+
+          <p>
+            In a project that already has Pugna, or to point the instructions at a different
+            tool, the pieces are still separate commands. Run them again after upgrading; the
+            block is rewritten in place rather than appended a second time.
           </p>
 
           <div class="docs-code" data-docs-lang="bash"><code>npx pugna init                    # AGENTS.md, the file most tools read
@@ -122,6 +130,38 @@ npx pugna init --no-skill         # instructions only</code></div>
             The instructions it writes point at <code>node_modules/pugna-ui/</code> rather than
             inlining the reference, which is what makes a version bump a no-op: the files those
             paths name ship inside the package, so they already describe whatever is installed.
+          </p>
+
+          <div class="docs-note">
+            <p>
+              An assistant reads its instruction file when the session starts, so the session
+              that installs one will not act on it. <code>init</code> prints the three steps
+              that matter for exactly that reason — the run that wrote the file can still use
+              what it says.
+            </p>
+          </div>
+        </section>
+
+        <section class="docs-section" id="page-command">
+          <h2>Starting from a whole page</h2>
+          <p>
+            The patterns in these docs are for reading, not copying: they carry
+            <code>pat-</code> classes from this site's own stylesheet, which ships nowhere, so a
+            pattern lifted into a project renders half-styled with an empty console — the same
+            silent failure a wrong <code>pg-</code> class produces, arriving by a different
+            route.
+          </p>
+
+          <div class="docs-code" data-docs-lang="bash"><code>npx pugna page --list        # every starting page
+npx pugna page shop          # writes shop.html
+npx pugna page shop --out src/pages/storefront.html</code></div>
+
+          <p>
+            A starting page carries no <code>pat-</code> class. Every class in it is either one
+            the stylesheet ships or one the file defines in its own
+            <code>&lt;style&gt;</code> block, and a test runs <code>check</code> over them so
+            that stays true. It refuses to overwrite an existing file unless passed
+            <code class="pg-code-inline">--force</code>.
           </p>
         </section>
 

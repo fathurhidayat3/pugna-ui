@@ -202,6 +202,18 @@ body:has(.bottom-bar) {
 ```
 
 
+## Starting from a whole page
+
+The patterns in these docs are for reading, not copying:
+
+Docs: ai.html#page-command
+
+```html
+npx pugna page --list        # every starting page
+npx pugna page shop          # writes shop.html
+npx pugna page shop --out src/pages/storefront.html
+```
+
 
 ## Contrast is enforced, not hoped for
 
@@ -803,9 +815,15 @@ dialog.addEventListener("pg:modal:request-close", (event) => {
 
 ## Install
 
-The stylesheet is the whole design system.
+From an empty project, one command does the whole setup:
 
 Docs: index.html#install
+
+```html
+npx pugna-ui setup --page shop
+```
+
+### Or take the pieces
 
 ```html
 npm install pugna-ui
