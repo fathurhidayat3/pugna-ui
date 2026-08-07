@@ -9,6 +9,43 @@ before it can have broken anyone.
 
 [semantic versioning]: https://semver.org
 
+## 1.2.0
+
+### Added
+
+Four more starter pages, so every screen the documentation shows now has a
+copyable twin: `dashboard`, `content-list`, `sign-in` and `property-landing`
+join `shop`. `npx pugna-ui page <name>` writes any of them into a project.
+
+`property-landing` is the first that is not an admin screen. A property site's
+hero *is* its search, which is the one arrangement that needs controls nothing
+else here exercises — a range for budget, a switch for a real boolean, a radio
+group, tabs for Buy / Rent / New builds, a tooltip, an accordion built on native
+`<details>`. It is also the first page written as a template with the
+documentation's copy generated from it, rather than the two being maintained
+separately.
+
+### Fixed
+
+`pg-badge--neutral` does not exist, and the content-list pattern had been
+rendering an unstyled badge with it since it was added. The class was built at
+runtime as `pg-badge--${intent}`, where `pugna check` cannot see it — which is
+why the templates write their rows out instead. A bare `pg-badge` is already
+the neutral one.
+
+The sign-in screen marked both the email and the password `aria-invalid` when a
+credential was rejected. The message is deliberately vague, because saying which
+one was wrong tells an attacker which addresses have accounts — but marking both
+fields claims the opposite, and asks a screen-reader user to fix two controls
+when one of them may be perfect. A malformed field is now a field error with a
+message beside it; a rejected credential is carried by the alert alone.
+
+A section of the AI page shipped inside `llms-full.txt` as a component called
+"Starting from a whole page", carrying three shell commands fenced as `html`.
+The filter that separates components from prose strips `<code>` before looking
+for a `pg-` class, and matched only the bare tag — so a `<code class="pg-code-inline">`
+in a sentence carried the very class being tested for.
+
 ## 1.1.1
 
 ### Fixed
