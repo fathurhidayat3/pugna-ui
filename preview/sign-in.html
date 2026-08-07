@@ -49,16 +49,23 @@
           <div class="pg-field">
             <label class="pg-field__label" for="email">Email</label>
             <div class="pg-field__control">
-              <input class="pg-input" id="email" name="email" type="email" required
-                     autocomplete="username" placeholder="you@example.com">
+              <input class="pg-input" id="email" name="email" type="email" required autofocus
+                     autocomplete="username" placeholder="you@example.com"
+                     aria-describedby="email-error">
             </div>
+            <!-- `novalidate` suppresses the browser's own message, so the form
+                 owes the reader one of its own. -->
+            <p class="pg-field__error" id="email-error" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.5v.5"/></svg>
+              Enter a complete email address.
+            </p>
           </div>
 
           <div class="pg-field" style="margin-block-start: var(--pg-space-4)">
             <label class="pg-field__label" for="password">Password</label>
             <div class="pg-field__control">
               <input class="pg-input" id="password" name="password" type="password" required
-                     autocomplete="current-password">
+                     autocomplete="current-password" aria-describedby="password-error">
               <span class="pg-field__affix" data-pg-affix="end">
                 <button type="button" class="pg-btn pg-btn--icon pg-btn--sm pg-btn--ghost pg-btn--neutral"
                         aria-controls="password" aria-label="Show password" data-pg-password-toggle>
@@ -66,11 +73,18 @@
                 </button>
               </span>
             </div>
+            <p class="pg-field__error" id="password-error" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.5v.5"/></svg>
+              Enter your password.
+            </p>
           </div>
 
           <div class="pat-auth__row">
             <div class="pg-choice">
-              <input class="pg-checkbox" type="checkbox" id="remember" checked>
+              <!-- Unchecked by default. A session that outlives the visit is a
+                   choice to make, not one to undo — the machine may not be
+                   theirs. -->
+              <input class="pg-checkbox" type="checkbox" id="remember">
               <label for="remember">Keep me signed in</label>
             </div>
             <a href="#" class="pat-auth__link">Forgot password?</a>
@@ -91,27 +105,58 @@
     autoInit();
 
     // A sign-in form that always succeeds teaches nothing. The failure path is
-    // the one worth showing, so the wrong password produces the real error
-    // state — alert, aria-invalid, and focus moved to the field at fault.
+    // the one worth showing — and there are two of them, which is the part
+    // worth getting right.
+    //
+    // A malformed field is a FIELD error: this form knows which control is
+    // wrong, so it says so with `aria-invalid` and a message beside it.
+    //
+    // A rejected credential is a FORM error: the response deliberately does not
+    // say whether the address or the password was wrong, because saying would
+    // tell an attacker which addresses have accounts. Marking both fields
+    // invalid claims knowledge the form does not have, and asks a screen-reader
+    // user to fix two controls when one of them may be perfect. So the alert
+    // carries it alone, and neither field is marked.
     const form = document.getElementById("signin");
-    const error = document.getElementById("signin-error");
+    const alert = document.getElementById("signin-error");
     const email = document.getElementById("email");
     const password = document.getElementById("password");
 
+    function setFieldError(field, message, on) {
+      field.setAttribute("aria-invalid", String(on));
+      message.hidden = !on;
+    }
+
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const valid = email.value.trim() !== "" && password.value === "pugna";
 
-      error.hidden = valid;
-      for (const field of [email, password]) {
-        field.setAttribute("aria-invalid", String(!valid));
+      const emailError = document.getElementById("email-error");
+      const passwordError = document.getElementById("password-error");
+
+      // `checkValidity()` reads the type and `required` the markup already
+      // declares, so the rule lives in one place rather than in a regex here.
+      const emailOk = email.checkValidity();
+      const passwordOk = password.value !== "";
+
+      setFieldError(email, emailError, !emailOk);
+      setFieldError(password, passwordError, !passwordOk);
+
+      if (!emailOk || !passwordOk) {
+        alert.hidden = true;
+        (emailOk ? password : email).focus();
+        return;
       }
 
-      if (valid) {
+      if (password.value === "pugna") {
+        alert.hidden = true;
         location.href = "content-list.html";
-      } else {
-        (email.value.trim() === "" ? email : password).focus();
+        return;
       }
+
+      // Neither field is at fault as far as this form can tell.
+      alert.hidden = false;
+      password.focus();
+      password.select();
     });
   </script>
   <script type="module" src="./_preview.js"></script>
