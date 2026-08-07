@@ -108,9 +108,27 @@ function summarise(body) {
  * description of a component, not an instance of one, and stripping the block
  * form alone let the page explaining this file back into the reference as a
  * component named "Check whether yours needs this".
+ *
+ * Including a `<code>` that carries attributes. `<code class="pg-code-inline">`
+ * is how prose sets a term in monospace, and matching only the bare tag left
+ * that `class="pg-…"` in the body — which is the whole test. A section of the
+ * AI page shipped as a component called "Starting from a whole page", carrying
+ * three shell commands fenced as `html`.
  */
 const documentsComponent = (body) =>
-  /class="[^"]*\bpg-/.test(body.replace(/<code>[\s\S]*?<\/code>/g, ""));
+  /class="[^"]*\bpg-/.test(body.replace(/<code\b[^>]*>[\s\S]*?<\/code>/g, ""));
+
+/**
+ * Sections kept although they document no component.
+ *
+ * Install is prose and qualified only by accident, through the `pg-code-inline`
+ * on a word in a sentence — so tightening the test above dropped it. It had
+ * been in the reference since the first release, and it is where an agent
+ * learns that the stylesheet is imported as `pugna-ui/css`, which is not
+ * derivable from any component's markup. Named here rather than left to a
+ * coincidence, so it stays for a reason that survives an edit to the prose.
+ */
+const KEEP = new Set(["install"]);
 
 const SAMPLE_PATTERN = /<div class="docs-code"[^>]*><code>([\s\S]*?)<\/code><\/div>/g;
 
@@ -227,7 +245,7 @@ function build() {
     let section;
     while ((section = pattern.exec(html))) {
       const [, id, body] = section;
-      if (!documentsComponent(body)) continue;
+      if (!documentsComponent(body) && !KEEP.has(id)) continue;
 
       const title = text(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(body)?.[1] ?? id);
 

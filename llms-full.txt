@@ -202,18 +202,6 @@ body:has(.bottom-bar) {
 ```
 
 
-## Starting from a whole page
-
-The patterns in these docs are for reading, not copying:
-
-Docs: ai.html#page-command
-
-```html
-npx pugna-ui page --list        # every starting page
-npx pugna-ui page shop          # writes shop.html
-npx pugna-ui page shop --out src/pages/storefront.html
-```
-
 
 ## Contrast is enforced, not hoped for
 

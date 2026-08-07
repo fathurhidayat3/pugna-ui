@@ -131,6 +131,33 @@ describe("llms-full.txt paths", () => {
     }
   });
 
+  it("fences no shell command as markup", () => {
+    // A prose section that qualifies as a component ships its shell commands
+    // as ```html, and an agent quoting the reference emits `npx pugna-ui page`
+    // into a template. It happened: `<code class="pg-code-inline">` in a
+    // sentence carried a pg- class past the filter, and a section of the AI
+    // page shipped as a component called "Starting from a whole page".
+    // Install is kept deliberately although it documents no component, and a
+    // command is what it is for. Everywhere else, a command is the symptom.
+    const PROSE = new Set(["Install"]);
+
+    const commands: string[] = [];
+    for (const [, title, body] of full.matchAll(/^## (.+)$\n([\s\S]*?)(?=^## |\Z)/gm)) {
+      if (PROSE.has(title.trim())) continue;
+      for (const [, block] of body.matchAll(/```html\n([\s\S]*?)```/g)) {
+        if (/^(npx|npm|pnpm|yarn|bun|node) /.test(block.trim())) {
+          commands.push(`${title.trim()}: ${block.trim().split("\n")[0]}`);
+        }
+      }
+    }
+
+    expect(
+      commands,
+      "These are shell commands fenced as markup. The section they belong to " +
+        "is prose that the component filter let through."
+    ).toEqual([]);
+  });
+
   it("says the patterns carry classes the stylesheet does not ship", () => {
     // Copying one wholesale is the failure this section invites if unqualified:
     // `pat-` comes from the docs stylesheet, so the page renders half-styled
