@@ -23,7 +23,14 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: The existing version tag to publish, e.g. v1.0.0
+        # Run this from the DEFAULT BRANCH, not from the tag. GitHub takes the
+        # workflow definition from the ref the run is started on, and only the
+        # source from `ref:` below. Started on a tag, an old copy of this file
+        # runs — 1.1.0 failed three times with ENEEDAUTH that way, because the
+        # tag predated trusted publishing and still expected a token that no
+        # longer exists. The `Run workflow` dropdown defaults to the branch;
+        # the tag belongs in this box.
+        description: Version tag to publish, e.g. v1.0.0. Run from main, not from the tag.
         required: true
 
 permissions:
@@ -45,12 +52,11 @@ jobs:
       # Node 22.14 and later. This is the runner only — `engines` still says
       # Node 18, and that is what consumers are held to.
       #
-      # No `registry-url`, deliberately. It writes an .npmrc holding
-      # `//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}`, and with the
-      # token gone that interpolates to an empty string — npm then sees a
-      # configured but blank credential, reports ENEEDAUTH, and never reaches
-      # the OIDC path. registry.npmjs.org is the default registry anyway, so
-      # the line bought nothing and cost the release.
+      # No `registry-url`: registry.npmjs.org is the default, and the line only
+      # writes an .npmrc naming a token this workflow no longer has. It was
+      # briefly blamed for the ENEEDAUTH failures — wrongly. 1.1.0 published
+      # from a commit that still had it. The cause was the run being started
+      # on the tag, which is now documented where the mistake gets made.
       - uses: actions/setup-node@v6
         with:
           node-version: 24
