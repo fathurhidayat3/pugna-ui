@@ -9,6 +9,26 @@ before it can have broken anyone.
 
 [semantic versioning]: https://semver.org
 
+## 1.1.1
+
+### Fixed
+
+Every documented command said `npx pugna`. That resolves in exactly one place:
+a project that has already installed pugna-ui, where `node_modules/.bin/pugna`
+exists. Anywhere else — a fresh directory, the moment before the first install
+— npx looks for a registry package named `pugna`, finds nothing, and fails with
+`could not determine executable to run`.
+
+The package declares both `pugna` and `pugna-ui` as binaries, and `npx
+pugna-ui` resolves in both cases, so the short form bought nothing and broke
+the first command a new reader ran. Corrected in the README, on the
+documentation site, in `--help`, in the two error messages `check` prints, and
+in the instructions `init` writes into a project.
+
+A test now asserts it across the documentation and the CLI. The difference is
+invisible from inside a checkout that has both bins on `PATH`, which is why
+remembering it was not going to work.
+
 ## 1.1.0
 
 ### Added
