@@ -3,8 +3,8 @@
 Where Pugna is, and what is left.
 
 Status is honest rather than aspirational: "done" means built, tested, and
-verified in a browser. 1.0.0 is published; see [CHANGELOG.md](CHANGELOG.md) for
-what it contains and the limitations it ships with.
+verified in a browser. 1.1.1 is published; see [CHANGELOG.md](CHANGELOG.md) for
+what each release contains and the limitations it ships with.
 
 ---
 
@@ -35,14 +35,28 @@ table, tabs, toast, tooltip.
 - `llms.txt` and `llms-full.txt`, generated from the documentation and shipped
   in the package, so they describe the installed version rather than whatever is
   deployed.
-- An installable skill, and a `pugna` CLI: `init` to set an assistant up,
+- An installable skill, and a CLI: `setup` to do the whole first run in one
+  command, `init` to set an assistant up, `page` to write a starter page,
   `check` to fail a build on a class this version does not define, and
-  `component` / `tokens` / `rules` to look one thing up.
+  `component` / `tokens` / `rules` to look one thing up. Every documented
+  invocation is `npx pugna-ui`, which resolves before the package is a
+  dependency; `npx pugna` does not.
+
+**Starter pages**
+Copyable templates ship in the package and `pugna page` writes them into a
+project: `dashboard`, `content-list`, `sign-in`, `shop`, `property-landing`.
+Unlike the documentation's patterns they carry no `pat-` class, so a page copied
+out of one renders as it looks here. A test runs `check` over the directory and
+fails on a borrowed class, and their rows are written out rather than generated —
+markup built by a loop is markup `check` cannot see, which is how a
+`pg-badge--neutral` sat unstyled on the published site for two releases.
 
 **Infrastructure**
 - Vite library build, ESM + IIFE, with type declarations.
-- 172 tests, including CSS contract tests that compile the stylesheet and assert
+- 189 tests, including CSS contract tests that compile the stylesheet and assert
   on it.
+- Releases publish from a version tag through npm trusted publishing: no token
+  exists to leak or expire, and provenance is attached automatically.
 - Documentation site with a generated search index and scroll-spy.
 - A visually-hidden utility, the one utility Pugna ships, in its own cascade
   layer so it wins without extra specificity.
@@ -124,12 +138,36 @@ that benefits most from the three items above already being in place.
 - Per-component API tables generated from the TypeScript declarations rather
   than written by hand, so they cannot drift.
 
-### 5. Post-1.0 publishing work
+### 6. Starter pages and patterns
+
+**Record detail.** The last screen archetype missing, and the canonical partner
+to `content-list`: a list leads somewhere. It is also the only honest home for
+the five components no page exercises — `progress`, `skeleton`, `spinner`,
+`tooltip` and `kbd` — because a detail view is where something is actually
+fetched. Everything else in the set renders complete.
+
+**Settings was considered and skipped.** It would have covered `tabs`,
+`accordion`, `switch`, `radio`, `range`, `file input` and `divider`, but the
+property landing took all but `file input` while being a screen someone would
+actually ship. Coverage is a reason to choose between candidates, not a reason
+to build a page nobody asked for.
+
+**Collapse patterns into templates.** `preview/property-landing.html` is
+generated from `templates/property-landing.html` by a short transform — paths,
+title, and the docs shell. The older four are still two hand-maintained copies
+of one idea, and `_pattern.css` exists only to serve them. Finishing this means
+the thing a reader sees and the thing they copy are the same file, and the
+`pat-` trap stops being something the reference has to warn about. Worth doing
+before more patterns are added, since each one added first doubles the work.
+
+### 7. Post-1.0 publishing work
 
 - Changesets for versioning. The CHANGELOG exists and starts at 1.0.0.
-- The release workflow exists (`.github/workflows/release.yml`): it publishes on
-  a version tag, checks the tag against `package.json`, and attaches provenance.
-  It needs an `NPM_TOKEN` repository secret before it can run.
+- Release automation is done: `.github/workflows/release.yml` publishes on a
+  version tag, checks the tag against `package.json`, and authenticates through
+  trusted publishing, so `git push origin vX.Y.Z` is the whole release. Run it
+  from the default branch — a run started on the tag executes that tag's copy of
+  the workflow, which is how 1.1.0 failed three times.
 
 1.0.0 shipped ahead of the accessibility and visual-regression work above, which
 is a deliberate trade rather than an oversight: the limitations are listed in the
