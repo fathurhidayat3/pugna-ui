@@ -9,6 +9,43 @@ before it can have broken anyone.
 
 [semantic versioning]: https://semver.org
 
+## 1.1.0
+
+### Added
+
+`pugna setup` — the composition of the four commands someone had to know to ask
+for. From an empty project:
+
+```bash
+npx pugna-ui setup --page shop
+```
+
+It installs the package if it is not there, writes the agent instructions and
+the skill, and copies in a starting page. Reachable through `npx` before Pugna
+is a dependency, because the first run is by definition in a project that does
+not have it yet.
+
+`pugna page <name>` — writes a starter page into the project. `--out` chooses
+the path and creates directories on the way; it refuses to overwrite without
+`--force`, since the caller is usually an assistant running unattended.
+
+`templates/` ships with the package, and is the answer to "give me a starting
+point" that the documentation site's patterns were being used for and are not
+suited to. Every class in a template is either one the stylesheet defines or
+one the file's own `<style>` block defines, so a page copied out of it cannot
+render half-styled the way a pattern does. `templates.test.ts` runs `check`
+over the directory and fails on a `pat-` class, so both halves are enforced.
+
+### Changed
+
+`pugna init` now prints the three next steps. An assistant reads its
+instruction file at startup, so the session that installs `CLAUDE.md` is
+precisely the session that will not act on it; printing the steps is what makes
+the run that installed them able to use them.
+
+`pugna --version` still reports the version. `pugna setup --version 1.0.1` now
+pins what gets installed rather than printing the version and exiting.
+
 ## 1.0.1
 
 ### Fixed

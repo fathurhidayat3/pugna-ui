@@ -1,6 +1,6 @@
 {
   "name": "pugna-ui",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A framework-agnostic design system: themeable CSS, design tokens, and headless behaviors that work in any SSR or CSR app.",
   "author": "Fathur Hidayat",
   "license": "MIT",
@@ -33,6 +33,7 @@
     "src/styles",
     "bin",
     "skills",
+    "templates",
     "llms.txt",
     "llms-full.txt"
   ],

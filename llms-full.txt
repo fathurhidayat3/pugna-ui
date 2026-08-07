@@ -1194,6 +1194,10 @@ wholesale renders half-styled, which is the same silent failure a wrong
 `pg-` class produces. Take the `pg-` markup and write your own layout
 around it.
 
+To start from something copyable instead, run `npx pugna page <name>`. It
+writes a whole page whose every class is either one this stylesheet ships
+or one defined in the file itself, so nothing in it can fail this way.
+
 - https://fathurhidayat3.github.io/pugna-ui/preview/app.html
 - https://fathurhidayat3.github.io/pugna-ui/preview/content-list.html
 - https://fathurhidayat3.github.io/pugna-ui/preview/shop.html

@@ -9,7 +9,25 @@ server-rendered or client-rendered app.
 Five themes — `default`, `comfort`, `candy`, `sport`, `mint` — each in light and
 dark, switchable at runtime from a single stylesheet.
 
+## Start a project
+
+One command, from an empty project. It installs Pugna, writes the instructions
+your AI assistant reads, and drops in a starting page:
+
+```bash
+npx pugna-ui setup --page shop
+```
+
+Then open `shop.html`. Its `pg-` classes are Pugna's; the `app-` classes in its
+`<style>` block are yours to rename or delete. `npx pugna page --list` prints
+the other starting pages.
+
+Nothing below is skipped by this — it is the four commands in the rest of this
+file, run in the order that works.
+
 ## Install
+
+Already have a project, or want the pieces yourself:
 
 ```bash
 npm install pugna-ui
@@ -103,6 +121,7 @@ checker sees inside one.
 npx pugna check              # every pg- class you use is one that exists
 npx pugna init               # set your assistant up (AGENTS.md, CLAUDE.md, .cursorrules)
 npx pugna component fab      # print a component's markup
+npx pugna page shop          # a whole page to start from, no invented classes
 ```
 
 `check` exits non-zero, so it belongs in CI whether or not an assistant wrote

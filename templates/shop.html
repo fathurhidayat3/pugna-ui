@@ -1,0 +1,291 @@
+<!doctype html>
+<!--
+  A shop homepage, and yours to edit.
+
+  Unlike the pattern on the documentation site, nothing here is borrowed from
+  that site's stylesheet. Every class is either one Pugna ships (`pg-`) or one
+  defined in the <style> block below (`app-`), which is now your code — rename
+  it, move it into your own sheet, delete what you do not need.
+
+  The arrangement is the only thing Pugna does not give you: a catalogue grid
+  and a hero are layout, not components. They are written here with Pugna's
+  tokens rather than fixed values, so they re-theme with everything else.
+
+  Product imagery is a gradient. Pugna ships no binary assets, and a
+  placeholder that is obviously a placeholder beats one pretending to be a
+  photograph.
+-->
+<html lang="en" data-pg-theme="comfort">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop</title>
+
+  <!--
+    Plain HTML, no build step. With a bundler, delete this and put
+    `import "pugna-ui/css";` in your entry file instead.
+  -->
+  <link rel="stylesheet" href="node_modules/pugna-ui/dist/pugna.css">
+
+  <style>
+    /* Yours. Pugna owns `pg-`; everything below is `app-` and is not. */
+    .app-page {
+      background: var(--pg-surface-canvas);
+      color: var(--pg-text-default);
+      min-height: 100vh;
+    }
+
+    .app-wrap {
+      margin-inline: auto;
+      max-width: 72rem;
+      padding-inline: var(--pg-space-4);
+      width: 100%;
+    }
+
+    .app-bar {
+      background: var(--pg-surface-default);
+      border-block-end: 1px solid var(--pg-border-subtle);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 10;
+    }
+
+    .app-bar__inner {
+      align-items: center;
+      display: flex;
+      gap: var(--pg-space-4);
+      min-height: 4rem;
+    }
+
+    .app-brand {
+      color: inherit;
+      font-size: var(--pg-text-lg);
+      font-weight: 700;
+      margin-inline-end: auto;
+      text-decoration: none;
+    }
+
+    .app-hero {
+      border-block-end: 1px solid var(--pg-border-subtle);
+      padding-block: var(--pg-space-12);
+    }
+
+    .app-hero__title {
+      font-size: var(--pg-text-4xl);
+      line-height: 1.1;
+      margin: 0 0 var(--pg-space-3);
+    }
+
+    .app-hero__lede {
+      color: var(--pg-text-muted);
+      font-size: var(--pg-text-lg);
+      margin: 0;
+      max-width: 44ch;
+    }
+
+    .app-section {
+      padding-block: var(--pg-space-10);
+    }
+
+    .app-section__head {
+      align-items: baseline;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--pg-space-3);
+      margin-block-end: var(--pg-space-6);
+    }
+
+    .app-section__title {
+      font-size: var(--pg-text-2xl);
+      margin: 0;
+      margin-inline-end: auto;
+    }
+
+    .app-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--pg-space-2);
+      margin-block-end: var(--pg-space-6);
+    }
+
+    .app-grid {
+      display: grid;
+      gap: var(--pg-space-5);
+      grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    }
+
+    /* The card is Pugna's; only the media block above it is ours. */
+    .app-product__media {
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, var(--pg-accent-200), var(--pg-primary-300));
+      border-end-end-radius: 0;
+      border-end-start-radius: 0;
+      border-start-end-radius: var(--pg-radius-lg);
+      border-start-start-radius: var(--pg-radius-lg);
+    }
+
+    .app-product__name {
+      font-size: var(--pg-text-md);
+      margin: 0 0 var(--pg-space-1);
+    }
+
+    .app-product__meta {
+      color: var(--pg-text-muted);
+      font-size: var(--pg-text-sm);
+      margin: 0 0 var(--pg-space-3);
+    }
+
+    .app-product__price {
+      font-size: var(--pg-text-lg);
+      font-weight: 700;
+    }
+
+    .app-foot {
+      border-block-start: 1px solid var(--pg-border-subtle);
+      color: var(--pg-text-muted);
+      font-size: var(--pg-text-sm);
+      padding-block: var(--pg-space-8);
+    }
+
+    @media (max-width: 40rem) {
+      .app-hero { padding-block: var(--pg-space-8); }
+      .app-hero__title { font-size: var(--pg-text-3xl); }
+    }
+  </style>
+</head>
+
+<body class="app-page">
+  <a class="pg-skip-link" href="#content">Skip to content</a>
+
+  <header class="app-bar">
+    <div class="app-wrap app-bar__inner">
+      <a class="app-brand" href="/">Aksara</a>
+
+      <button class="pg-btn pg-btn--ghost pg-btn--neutral pg-btn--sm">Sign in</button>
+      <button class="pg-btn pg-btn--sm">
+        Cart
+        <span class="pg-badge pg-badge--pill pg-badge--solid">3</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="app-hero">
+      <div class="app-wrap">
+        <h1 class="app-hero__title">Everyday things, made well</h1>
+        <p class="app-hero__lede">
+          A small catalogue of objects we use ourselves. Free delivery over
+          Rp 500.000.
+        </p>
+      </div>
+    </section>
+
+    <section class="app-section">
+      <div class="app-wrap">
+        <div class="app-section__head">
+          <h2 class="app-section__title">Catalogue</h2>
+          <div class="pg-field">
+            <label class="pg-field__label" for="sort">Sort</label>
+            <div class="pg-field__control">
+              <select class="pg-select pg-select--sm" id="sort">
+                <option>Newest</option>
+                <option>Price, low to high</option>
+                <option>Price, high to low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-filters">
+          <button class="pg-btn pg-btn--sm" aria-pressed="true">All</button>
+          <button class="pg-btn pg-btn--sm pg-btn--outline pg-btn--neutral" aria-pressed="false">Kitchen</button>
+          <button class="pg-btn pg-btn--sm pg-btn--outline pg-btn--neutral" aria-pressed="false">Desk</button>
+          <button class="pg-btn pg-btn--sm pg-btn--outline pg-btn--neutral" aria-pressed="false">Storage</button>
+        </div>
+
+        <div class="app-grid">
+          <!--
+            One card per product. Duplicate this block; the classes stay as
+            they are, only the content changes.
+          -->
+          <article class="pg-card">
+            <div class="app-product__media" aria-hidden="true"></div>
+            <div class="pg-card__body">
+              <h3 class="app-product__name">Stoneware mug</h3>
+              <p class="app-product__meta">Kitchen · 350ml</p>
+              <span class="app-product__price">Rp 145.000</span>
+            </div>
+            <div class="pg-card__footer pg-card__footer--actions">
+              <span class="pg-badge pg-badge--success">In stock</span>
+              <button class="pg-btn pg-btn--sm">Add to cart</button>
+            </div>
+          </article>
+
+          <article class="pg-card">
+            <div class="app-product__media" aria-hidden="true"></div>
+            <div class="pg-card__body">
+              <h3 class="app-product__name">Linen apron</h3>
+              <p class="app-product__meta">Kitchen · One size</p>
+              <span class="app-product__price">Rp 320.000</span>
+            </div>
+            <div class="pg-card__footer pg-card__footer--actions">
+              <span class="pg-badge pg-badge--warning">Low stock</span>
+              <button class="pg-btn pg-btn--sm">Add to cart</button>
+            </div>
+          </article>
+
+          <article class="pg-card">
+            <div class="app-product__media" aria-hidden="true"></div>
+            <div class="pg-card__body">
+              <h3 class="app-product__name">Walnut desk tray</h3>
+              <p class="app-product__meta">Desk · 30 × 18cm</p>
+              <span class="app-product__price">Rp 410.000</span>
+            </div>
+            <div class="pg-card__footer pg-card__footer--actions">
+              <span class="pg-badge pg-badge--success">In stock</span>
+              <button class="pg-btn pg-btn--sm">Add to cart</button>
+            </div>
+          </article>
+
+          <article class="pg-card">
+            <div class="app-product__media" aria-hidden="true"></div>
+            <div class="pg-card__body">
+              <h3 class="app-product__name">Canvas storage bin</h3>
+              <p class="app-product__meta">Storage · 40L</p>
+              <span class="app-product__price">Rp 185.000</span>
+            </div>
+            <div class="pg-card__footer pg-card__footer--actions">
+              <span class="pg-badge">Back in June</span>
+              <button class="pg-btn pg-btn--sm pg-btn--outline pg-btn--neutral" disabled>Sold out</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-section">
+      <div class="app-wrap">
+        <!--
+          Links, not buttons: each page has its own URL, so it stays
+          shareable, bookmarkable and openable in a new tab.
+        -->
+        <nav class="pg-pagination" aria-label="Pagination">
+          <a class="pg-pagination__item" aria-disabled="true" aria-label="Previous page">‹</a>
+          <a class="pg-pagination__item" href="?page=1" aria-current="page">1</a>
+          <a class="pg-pagination__item" href="?page=2">2</a>
+          <a class="pg-pagination__item" href="?page=3">3</a>
+          <span class="pg-pagination__gap" aria-hidden="true">…</span>
+          <a class="pg-pagination__item" href="?page=9">9</a>
+          <a class="pg-pagination__item" href="?page=2" rel="next" aria-label="Next page">›</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-foot">
+    <div class="app-wrap">
+      <p>&copy; 2026 Aksara. Built with Pugna.</p>
+    </div>
+  </footer>
+</body>
+</html>

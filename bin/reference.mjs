@@ -19,6 +19,7 @@ export const paths = {
   reference: resolve(PACKAGE, "llms-full.txt"),
   stylesheet: resolve(PACKAGE, "dist/pugna.css"),
   skill: resolve(PACKAGE, "skills/building-with-pugna"),
+  templates: resolve(PACKAGE, "templates"),
 };
 
 /**

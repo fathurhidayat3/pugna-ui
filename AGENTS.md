@@ -63,6 +63,10 @@ scripts/             Build scripts, including the colour-ramp generator
 preview/             The documentation site (plain HTML + the shell in _shell.js)
                      Patterns load _preview.js instead: the harness that keeps
                      theme and scheme controls OUT of the pattern's own chrome.
+templates/           Starter pages `pugna page` copies into a consumer project.
+                     Unlike preview/, these carry no `pat-` class: every class
+                     is either one the stylesheet ships or one the file defines
+                     itself. templates.test.ts enforces both.
 tests/               Contract tests that compile the CSS and assert on it
 docs/adr/            Architecture decision records
 CONTEXT.md           Glossary. The vocabulary is enforced; read it before naming things.

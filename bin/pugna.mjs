@@ -17,6 +17,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { check, suggest, definedClasses } from "./check.mjs";
 import { init, TARGETS } from "./init.mjs";
+import { page, templates } from "./page.mjs";
+import { setup, nextSteps } from "./setup.mjs";
 import { findSection, sections, tokenGroups, paths, shipped, PACKAGE } from "./reference.mjs";
 
 const { version } = JSON.parse(readFileSync(resolve(PACKAGE, "package.json"), "utf8"));
@@ -44,19 +46,47 @@ function parse(argv) {
 
 const HELP = `pugna ${version}
 
+  pugna setup [--page NAME]   Install, install the agent instructions, add a page
   pugna check [paths...]      Report pg- classes this version does not define
   pugna component <name>      Print a component's markup
   pugna component --list      List every documented component
   pugna tokens [group]        Print token names
   pugna rules                 Print the composition rules
   pugna init [--agent NAME]   Install agent instructions and the skill
+  pugna page <name> [--out F] Write a starter page built from shipped classes
+  pugna page --list           List every starter page
 
 Agents for init: ${Object.keys(TARGETS).join(", ")}.
+Starter pages: ${templates().join(", ") || "none"}.
 
 The reference read by these commands ships inside the package, so it always
 describes the installed version.`;
 
 const commands = {
+  setup({ flags }) {
+    const pageName =
+      flags.page === true
+        ? templates()[0]
+        : typeof flags.page === "string"
+          ? flags.page
+          : undefined;
+
+    const steps = setup({
+      agent: typeof flags.agent === "string" ? flags.agent : "agents",
+      pageName,
+      out: typeof flags.out === "string" ? flags.out : undefined,
+      force: flags.force === true,
+      install: flags["no-install"] !== true,
+      version: typeof flags.version === "string" ? flags.version : undefined,
+    });
+
+    console.log("");
+    for (const entry of steps) console.log(`${entry.action}  ${entry.file}`);
+    console.log("");
+    console.log(nextSteps(pageName).join("\n"));
+    return 0;
+  },
+
   check({ positional, flags }) {
     const targets = positional.length > 0 ? positional : ["."];
     const result = check(targets);
@@ -148,6 +178,54 @@ const commands = {
 
     for (const entry of written) console.log(`${entry.action}  ${entry.file}`);
     console.log(`\nRun again after upgrading Pugna; it rewrites in place.`);
+
+    // The instructions were just written, and an assistant already running
+    // read its instruction file at startup — it will not pick these up until
+    // the next session. Printing the three that matter is what makes the run
+    // that installed them also able to act on them.
+    console.log(
+      [
+        ``,
+        `Next, in this session:`,
+        `  1. Read node_modules/pugna-ui/llms.txt before writing any pg- class.`,
+        `  2. npx pugna page ${templates()[0] ?? "<name>"}   — a starting page, if you want one.`,
+        `  3. npx pugna check          — before you call the work done.`,
+      ].join("\n")
+    );
+    return 0;
+  },
+
+  page({ positional, flags }) {
+    const available = templates();
+
+    if (flags.list) {
+      for (const name of available) console.log(name);
+      return 0;
+    }
+
+    const [name] = positional;
+    if (!name) {
+      console.error(`Which page? Available: ${available.join(", ") || "none"}.`);
+      return 1;
+    }
+
+    const written = page(name, {
+      out: typeof flags.out === "string" ? flags.out : undefined,
+      force: flags.force === true,
+    });
+
+    const relative = written.slice(process.cwd().length + 1) || written;
+    console.log(`created  ${relative}`);
+    console.log(
+      [
+        ``,
+        `It links node_modules/pugna-ui/dist/pugna.css. With a bundler, replace`,
+        `that <link> with \`import "pugna-ui/css";\` in your entry file.`,
+        ``,
+        `The pg- classes are Pugna's. The app- classes in its <style> block are`,
+        `yours — rename them, move them, delete what you do not need.`,
+      ].join("\n")
+    );
     return 0;
   },
 };
@@ -156,7 +234,11 @@ function main(argv) {
   const { positional, flags } = parse(argv);
   const [name, ...rest] = positional;
 
-  if (flags.version) {
+  // Only the bare `pugna --version` asks what this is. With a command in
+  // front, `--version` is that command's argument — `setup --version 1.0.1`
+  // pins what gets installed, and answering it here would install nothing and
+  // report success.
+  if (flags.version === true && !name) {
     console.log(version);
     return 0;
   }
